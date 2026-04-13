@@ -1,0 +1,2958 @@
+So in the previous class we have started playwright and we have seen how to install playwright Pytest
+
+plugin.
+
+And then we have seen how to write a basic test.
+
+So we have just created one single module and then we have written two different type of test.
+
+One is for verifying the URL and the title of the web page.
+
+So from today we are going to focus on locators.
+
+So throughout the automation there are two important things we need to learn or two important things
+
+we need to focus on.
+
+The first important thing is identifying or locating the elements.
+
+So elements are nothing but what web elements you can call them as elements or web elements or web objects.
+
+So whatever we can see on the web pages, everything is a web element.
+
+Like it's a button or radio button, text box, image dropdowns, links.
+
+So whatever the element we can see on the web page, everything is comes under the web element.
+
+So in the locators part we will talk about this much identifying or locating the web element.
+
+So this is the first activity we will focus on.
+
+The second thing is perform actions or performing actions.
+
+So this is the second thing.
+
+So throughout our automation you can go with any other tool or playwright or selenium whatever.
+
+These are the two important things we need to focus more on.
+
+First thing identifying locating the web elements.
+
+So before performing any action, first we need to locate the web element.
+
+Or we need to identify where exactly that element is located.
+
+So that is important thing.
+
+And once you identify or located the element then we will think of action.
+
+So what kind of action we can perform on that particular element.
+
+Let us say if you have a button.
+
+So first we need to locate that button where exactly it is located on the web page.
+
+And once you locate it then we'll perform certain action on the button.
+
+So what is if it's a button, we will perform the click action.
+
+If it is an input box we will perform some text.
+
+We'll pass some text into the input box.
+
+If it is a link again, we will perform some click action.
+
+Right.
+
+So these are all different actions.
+
+So first thing we need to locate the web elements.
+
+And once you locate the web element on the web page then we will try to perform certain action.
+
+And once you perform these two then we will perform the different validation.
+
+So this is the third part validations or verifications.
+
+So first we need to locate the web elements.
+
+Second thing we will perform certain actions on the web elements.
+
+And then we will talk about the validation.
+
+So these are the three important things we need to focus on throughout our automation classes.
+
+Okay so for today and the next 2 to 3 sessions, we will mainly focusing on how many ways we can locate
+
+the web element.
+
+So there are different approaches.
+
+There are different mechanisms are supported in playwright.
+
+So we will discuss all of them in detail.
+
+Then we will understand how many ways we can locate the web element.
+
+So once you are familiar with this topic, then we will go with the performing action, how to interact
+
+with the different type of web elements, and what type of actions we can perform on different type
+
+of web elements.
+
+And then we will discuss about validations and also called as a assertions.
+
+Validations are called as assertions.
+
+Okay, these are the three things we are going to discuss.
+
+And today we will talk about locating the elements, locating the elements or web elements.
+
+So to locate the web elements.
+
+So what is locating the web element means what we need to just identify the element on the web page
+
+so that we can perform certain action on it.
+
+So to locate the web element on the web page, playwright is provided their own locators.
+
+Built in locators, the first type of locators playwright playwright provided, playwright provided.
+
+Or we can call them as a playwright.
+
+Built in locators.
+
+Okay.
+
+Playwright built in locators.
+
+And the second is a traditional locators like we have an XPath like in selenium we have use XPath.
+
+Similarly here playwright also support XPath and also it support CSS.
+
+So these are the three different approaches which we have to locate the elements.
+
+But playwright especially even if you're using JavaScript or TypeScript Python Java whichever language
+
+you are using especially playwright mostly preferred CSS.
+
+So first priority is always go to either CSS or playwright built in locators.
+
+Playwright built in locators are available, but there are some limitations.
+
+So sometimes we cannot handle complex elements, or especially when you have elements inside the shadow
+
+Dom or inside the iframe nested iframes.
+
+Sometimes you will feel some difficulty when you use built in locators.
+
+So then we will go with the CSS.
+
+So we will use CSS very, very frequently in playwright.
+
+So XPath coming to the next level.
+
+So XPath comes into the next level.
+
+So we will give low priority low importance to XPath especially in the playwright.
+
+So most of the time we will prefer CSS.
+
+We either we go for playwright built in locators or we can use CSS okay.
+
+So we will discuss all these type of locators in multiple sessions.
+
+Today we will focus on the first type of locators.
+
+So playwright built in locators.
+
+So what are the different locators are supported by playwright.
+
+And these locators are specific to playwright.
+
+They are not there in any other automation tool.
+
+But XPath CSS supported almost almost every automation tool.
+
+Even selenium also supported playwright Cyprus in everywhere.
+
+It is supported because these two are universal, commonly available in almost every automation tools.
+
+But playwright built in locators are especially designed for are designed by playwright itself.
+
+Okay, so today we will focus on this playwright built in locators and next classes will focus on XPath
+
+and CSS.
+
+All right.
+
+Now what are the different built in locators are supported by.
+
+So let's go and see their documentation.
+
+Official documentation.
+
+You can just type playwright py test locators.
+
+Just search for it and you will directly navigate to their official web page.
+
+So this is their official documentation locators documentation.
+
+Now you can look at this.
+
+So these are the recommended built in locators provided by playwright.
+
+Like all these methods we can access through page fixture itself page dot get by page dot get by text
+
+get by label get by placeholder.
+
+Get by alt text get by title, get by test ID.
+
+So there are multiple options out there.
+
+These are different methods, the different scenarios.
+
+We will try to use the different methods to locate the web elements.
+
+We will see all the examples one by one.
+
+Okay.
+
+These are the list of locators currently supported by playwright.
+
+These are all called built in locators.
+
+We are not going to use CSS XPath.
+
+In this.
+
+We are directly use this methods to locate the elements and then we will perform certain actions.
+
+Okay.
+
+So now let's see how we can use this locators practically.
+
+By taking some application I will try to demonstrate each and every locator.
+
+And at the end of the session we will see where exactly we use this locator.
+
+So when we have to specify when we have to go for role or when we have to use get by text or when we
+
+have to use label placeholder.
+
+Okay.
+
+I'll show you that.
+
+So now let's go back to PyCharm directly.
+
+And let's create a new directory for today's class.
+
+New directory say De 19.
+
+De 19.
+
+So in this I'm going to create new Python file or Python module.
+
+And I call this module name should always start with what test test underscore I call it as a p w locators
+
+demo.
+
+Playwright locators demo.
+
+So in this example I'm going to show you only playwright built in locators.
+
+We are not going to touch XPath CSS for today's class.
+
+The next classes we will spend more time on CSS and XPath.
+
+Okay, so let us see how we can handle this.
+
+And before that let me show you that application which we are going to automate.
+
+So I'm taking few elements because we cannot see.
+
+We cannot see all kinds of elements in one single page.
+
+So I will try to use multiple pages to demonstrate this methods okay.
+
+So this is the first application I'm going to use to demonstrate uh.
+
+Playwright locators.
+
+Let's go and open.
+
+So this is ecommerce application demo dot e-commerce dot com.
+
+So everybody is able to access this.
+
+This is a free application.
+
+And we can automate certain things on this application okay.
+
+So let us start with the playwright locator.
+
+So I created a new module and we will start with the first one.
+
+So what is the first method is get by alt text.
+
+I'm going to start with one by one.
+
+So get by alt text.
+
+So I will put a method name as well as the functionality so that we will try to use this first method
+
+is what get by alt text.
+
+So or else what I can do is I will directly create a test function test underscore.
+
+Uh, I can name it as test, underscore verify test underscore verify p w uh locators.
+
+And this is my test function.
+
+So whenever you create a new test functions we have to use a def keyword in Python okay.
+
+So this is my test function.
+
+So def test verify p w locators and even the test function name is also should start with.
+
+The test keyword should start with the test keyword.
+
+So def test, underscore verify, underscore p w locators and every function should take one picture
+
+page that fixtures comes from the page class okay.
+
+And whenever you're using this page fixture page class or py test methods, we need to import required
+
+modules and packages.
+
+So I'm trying to import.
+
+So from playwright C from playwright Dot, we have a sync API sync API right.
+
+We are going to prefer sync API especially for web testing.
+
+So from that I'm going to import page class.
+
+And also I'm going to add some assertions.
+
+In that case we will use expect.
+
+Also expect.
+
+So these are the two things we need for now right.
+
+So now we can start writing the test function.
+
+So we need to write a test here.
+
+So what we need to do first we need to launch our application.
+
+So let us start with the first test function which is get by alt text get by alt text.
+
+So this is the first function.
+
+So when I say get by alt text the function name will be like this.
+
+So get underscore buy underscore row get underscore by end text.
+
+And I'm using this one get underscore buy underscore alt text.
+
+Or else I can directly copy this right.
+
+So this is the function I'm going to use.
+
+So what exactly it is by using a get by alt text we can locate the web elements.
+
+I'll put it here or else okay.
+
+This is my first function.
+
+So before using them we need to launch our web page.
+
+So to launch our web page what's the command page dot go to.
+
+And here we need to specify the URL of the application.
+
+So let's go back and get this URL and then specify here.
+
+So this will navigate to that particular web page.
+
+Now when exactly we use this get by alt text.
+
+So alt text is one of the attribute for the element one of the attribute of the element.
+
+But before starting this we need to understand what is an attribute.
+
+What is an element.
+
+So we need to have a basic HTML knowledge.
+
+Okay, so what is a tag?
+
+What are the properties?
+
+What is the inner text.
+
+What is a text?
+
+We need to have some basic understanding of HTML.
+
+So let me just discuss that first and then I will come back and implement the test.
+
+So normally if you look at any web page so you can see like this right.
+
+We can see some button, some element input boxes, some links and everything.
+
+So any web page normally designed by what HTML.
+
+So the back end technology or the back backend language is HTML Hypertext Markup Language.
+
+By using the HTML, we can design only the elements like.
+
+We can place this button input boxes, everything.
+
+We can design by using HTML.
+
+But if we want to add some functionality to these elements, let's say if you want to, uh, if you
+
+want to do some action when you clicking on this button.
+
+So where we can write that a kind of action using JavaScript.
+
+So HTML is provided just a skeleton of the web page.
+
+That means by using HTML we can just design the web elements.
+
+But to add functionality to those elements we will try to use JavaScript.
+
+So by combining HTML and JavaScript we can design the web pages okay.
+
+And if you look at here this is HTML and this is our actual web page looks like.
+
+And in between these two there is something called Dom Document Object model.
+
+So what exactly Dom means?
+
+So whenever you are browsing some particular page, let's say a browser this URL and I got this page.
+
+And this page contains so many elements.
+
+So whenever you are launching any web page by default the Dom will be created by the browser.
+
+Dom will be created at the runtime.
+
+Whenever you are browsing this URL, the Dom will be created by the browser.
+
+So where we can see that Dom.
+
+If I just right click here inspect.
+
+And here in the bottom window here you can see this Dom.
+
+This is actually the Dom structure.
+
+This is actually Dom structure which is generated by the browser itself.
+
+But the actual code of this browser is what if I just go and see view page source.
+
+Here you can see this.
+
+So this is the actual code.
+
+There is a lot of code here but we are not able to see everything.
+
+So this is the actual source code of that particular page which is comes from the server.
+
+When I hit this URL, but we cannot understand this source code, right?
+
+So there should be some representation is needed.
+
+So what our browser will do, our browser will interpret this particular statement and present like
+
+a UI format.
+
+So we are able to understand this.
+
+So we are not talking about this one and this one.
+
+So in between we have something called Dom.
+
+So when you right click and see the inspect here you can see the Dom.
+
+And this Dom will be loaded at runtime.
+
+Whenever you're trying to browse this, this Dom will be loaded according to the UI.
+
+Elements also will be loaded.
+
+Sometimes it may take few seconds.
+
+Also because of that, sometimes you may get synchronization problems when you're working with the selenium.
+
+But in playwright we don't have such type of problems.
+
+Playwright will automatically take care of it.
+
+Okay, we will discuss that later.
+
+So the Dom will be generated at runtime whenever you're browsing certain web page.
+
+But what is the importance of this job.
+
+Because all the locators works based on this only.
+
+Okay, so if you don't have a Dom, even though if you write a locator that cannot identify or locate
+
+the web element on the page.
+
+So the Dom actually looks like this.
+
+It is a hierarchical view.
+
+Or you can say a tree structure.
+
+If I look at the HTML see this HTML is a root tag.
+
+And this is the closing tag.
+
+And between this HTML and HTML closing tag there is a body opening tag and closing tag.
+
+Inside the body the elements are present.
+
+So this is the button element, one is input element, another two are paragraph elements.
+
+This is the HTML pure HTML and this is the Dom view.
+
+In the Dom view, the same HTML representing as a tree format or in hierarchical way.
+
+Let's say HTML contains a header and body, and now body contains a different elements like button input,
+
+paragraphs and so on.
+
+And every element inside the body is having certain attributes.
+
+Even if you look at the HTML, every element selects a button input p.
+
+These are all tags actually.
+
+Body, head, HTML.
+
+These are all called tag names.
+
+Or we can also call them as elements.
+
+So every tag or every element is having certain attributes.
+
+Let us say if you look at the button, button is having one attribute or property which is ID and input
+
+is another element or another tag which is having type.
+
+A type is an attribute of the input.
+
+Similarly there are two paragraphs, are there.
+
+So again first paragraph element id is one, second paragraph id is two.
+
+So when you look at the HTML or Dom, every item or every tag is a element.
+
+Every tag is representing a certain element on the web page.
+
+Or we can also call it as a node.
+
+Node.
+
+Call them as nodes.
+
+Every node is an element and every element is having certain properties or attributes.
+
+So we will able to locate the web elements using these properties.
+
+or we can differentiate the web elements on the page using their own properties.
+
+Okay, just like how we can identify the person with the height weight, color, name.
+
+There is some signals or some are based on some attributes.
+
+Right.
+
+So similarly we will also try to find the elements on the web page based on their attributes and from
+
+where we will get those attributes from the Dom itself.
+
+Okay.
+
+So this is the background.
+
+Now let's go back and see how we can use playwright locators to locate the web element.
+
+Especially CSS and XPath will work directly working on the Dom itself directly interact with the Dom.
+
+But the playwright methods or playwright locators, whatever we are using, they are indirectly interact
+
+with the Dom.
+
+So we don't directly, uh, go with the Dom, but we will get certain properties from the Dom.
+
+We will try to use them in the playwright locators, but ultimately, whichever type of locators you
+
+are trying to use for playwright, all these type of locators needs a Dom.
+
+Every browser will able to create a Dom only at the runtime.
+
+The Dom will be created okay.
+
+And sometimes what will happen is the page will be loaded, but the Dom creation will take some time.
+
+It will be delayed some time.
+
+So in those cases you may not able to locate the elements properly.
+
+So loading the entire web page is not only that important, so only the Dom also should be loaded completely.
+
+So sometimes you will see such type of issues or such type of errors in your automation scripts.
+
+Okay.
+
+Yes we will automatically pick the locators.
+
+No no no locators.
+
+We need to write by using certain attributes.
+
+That's the reason I'm saying we have to use certain attributes.
+
+And we have to tell the locator to identify students element by using so and so attribute.
+
+That is the procedure.
+
+Even selenium is also it is the same process.
+
+Okay.
+
+Now I'll I'll show you how we can look at the elements.
+
+You will understand better.
+
+Now let's come back.
+
+So this is a test function I have written and just launch my page.
+
+Now I want to use a locator called Get by Alt Text.
+
+And what is this alt text actually.
+
+So we need to understand this get by is okay but what is alt text and where we can find this alt text
+
+and what type of elements we can locate by using this alt text.
+
+So most of the times if you want to locate the images on the web page, you can prefer alt text.
+
+Okay.
+
+So whenever you want to locate images on the web page or certain logos kind of thing or product images
+
+are there, especially when you go with e-commerce applications.
+
+So most of the times the images are having this alt text property and such type of images we can easily
+
+locate.
+
+So let me show you, if I go back to this page and I'm just I have some logo here in e-commerce.
+
+And if you right click on this and inspect that element and you can see the Dom here img.
+
+IMG is what it is an element or a tag.
+
+So what are the attributes are there?
+
+Alt is one attribute, src is another attribute.
+
+So there are two attributes are there and do we have alt attribute for this image.
+
+Yes.
+
+So most of the times images contains the attribute.
+
+So if you have this attribute alt attribute for that element you can locate that element using this
+
+alt text.
+
+So alt is an attribute and this is the value of the alt attribute.
+
+And this is also called as alt text.
+
+So if you have this attribute for the element you can easily locate that element.
+
+So not only images.
+
+If you find this kind of alt attribute for any other element.
+
+Also you can easily locate by using alt by text method.
+
+Okay, so now what I'm going to do is I just want to locate this element first, and then I will verify
+
+this element or this logo is present on the page or not.
+
+I want to check this logo is visible or the logo is exist or present on this page or not.
+
+And to check that, first of all we need to locate this element.
+
+So to locate this image locate image.
+
+I am trying to use this alt text property.
+
+So this is a method will be useful.
+
+So how we can use it.
+
+Simple page dot get by.
+
+You can see there are so many methods are there.
+
+So get by alt text.
+
+This is the method we need get by alt text.
+
+And here we need to just provide the text value alt text value.
+
+So where we can find it again in the Dom itself.
+
+Go to the Dom and just double click copy the text alt property text and paste it over here.
+
+So this particular method will find that element.
+
+And what this get by alt text method will return.
+
+Whenever you say get.
+
+This will get you some data or output or some element.
+
+So basically this particular method will return a locator.
+
+It is a return type is what locator.
+
+So we have to store that element in a variable so we can create one variable.
+
+Let's say I'm creating a variable called logo.
+
+Now what this method will do this is capture that element and store that in a variable.
+
+Now this is the type of locator actually now we need to check this particular element is visible or
+
+not.
+
+So to perform the assertion we have a expected method right.
+
+Expect function in playwright.
+
+So inside this you can pass this element logo element which we have identified with this.
+
+And what is the method we can use to check the visibility dot to be visible, to be visible, to underscore
+
+B underscore you can see visible.
+
+All methods will automatically pop up here.
+
+You can check it if even if you forgot.
+
+No problem to be visible.
+
+So this will verify that this particular element is present or not.
+
+Suppose if you don't want to write a separate statement like this, simply what you can do.
+
+You can just copy only this part and you can pass directly inside the expect.
+
+This is also fine single statement.
+
+So this will locate the element.
+
+And once it is located then it will check it is visible or not.
+
+Or else you can directly pass this element first to get that element.
+
+And you can pass it.
+
+Because this get by alt text method will return the web element or it will return the locator.
+
+Basically, in selenium we call as a web element.
+
+But here we everything we call it as a locator.
+
+Okay.
+
+So now this will verify this logo is visible or not right.
+
+Now let us run this.
+
+So to run this what we can do there are multiple ways.
+
+One is what we can just right click directly and you can run from here.
+
+But when you run from here, by default, it will run in headless mode.
+
+What is the default browser and default mode in playwright?
+
+Interview question what is the default browser and default mode of running?
+
+What is the default browser is chromium and default mode of running is headless.
+
+Okay, remember this default mode is headless.
+
+Default browser is chromium.
+
+Okay.
+
+Now when you run this by default, it will use chromium browser.
+
+And also it will try to run in headless mode.
+
+Sometimes when you run your tests in headless mode, sometimes it will fail on some particular browser.
+
+You need to carefully run it.
+
+You need to run multiple times.
+
+So now it is failed because I have run in headless mode.
+
+So better to put in the head mode now.
+
+Okay, so not it will not happen for every website, but this is having some issue.
+
+We are not able to run this in the headless mode.
+
+So let us make it as a headed mode.
+
+But how we can run this in headed mode?
+
+through the command, we can pass it one parameter hyphen hyphen header we can pass, but through UI
+
+how we can pass.
+
+So to run this test through UI, this is the option we are using, right?
+
+Or else we can directly use this option.
+
+You can just right click here.
+
+You can run it in any way.
+
+It will try to run in headless mode using chromium, but I want to pass those parameters in the UI.
+
+Also, there is an option.
+
+What is an option?
+
+When you right click here you see the Run Python test, right?
+
+Instead of choosing this option, just go with the third option Modify Run configuration.
+
+So if I look at this modify run configuration here you can see additional arguments.
+
+There is a small input box.
+
+You can see here we can pass arguments.
+
+So which browser you want to run.
+
+Chromium browser that also you can configure here n number of parameters you can configure.
+
+So as of now I want to configure header mode.
+
+So hyphen hyphen header.
+
+Headed.
+
+And if you want to configure browser again you can configure space hyphen hyphen browser.
+
+So we have used the same parameters in the command line in yesterday class.
+
+Same commands I'm providing in the UI itself.
+
+So I say browser equal to what chromium Firefox or whatever.
+
+So you can configure all the parameters here.
+
+But by default the chromium is a default browser.
+
+So I'm just removing this for now.
+
+So if you specify this and say apply when I say apply, this configuration will be saved.
+
+And the next time when you run the test directly from the UI, this will be considered.
+
+Okay.
+
+Now I'll show you.
+
+So say apply and say okay done.
+
+Now I'm going to run this.
+
+Just observe.
+
+You can run like this or you can directly right click on the file and you can run it.
+
+So you can use first option now.
+
+So this time it will launch my Chrome browser.
+
+And it is went very fast actually.
+
+Now you can see this is got passed.
+
+It went very fast, but if you want to see, we can put some time out also.
+
+So there are multiple ways we can pass our code.
+
+For example, let's say after launching my page, I just want to pass my script for some time.
+
+It is not because of the issue, okay?
+
+Because of I just want to see the UI.
+
+Otherwise it will go very fast.
+
+So just to pass our code for some time, you can use one module called time which is default module
+
+which is there in the Python itself or time dot sleep.
+
+And here you can specify the time in seconds.
+
+So this is one option we have.
+
+We can specify the time in seconds.
+
+And there is another option also we have which is come from the playwright actually.
+
+So other option is what by using page picture itself we have a method called wait for timeout.
+
+Wait for timeout.
+
+And here you can specify the time in milliseconds.
+
+I say 5000 means five seconds.
+
+So here 5000 milliseconds equal to five seconds maximum time.
+
+Or you can specify that's not fixed.
+
+You can also put 10,000 milliseconds, but nothing will happen.
+
+So this is just for parsing my code.
+
+Nothing else.
+
+Okay.
+
+Because most of the times if there is an element is getting delayed or loading late automatically,
+
+the playwright will take care of it.
+
+Waiting mechanism.
+
+So we no need to handle them separately, just like a selenium.
+
+Okay, this is a different mechanism, is there?
+
+So let us see how we can handle this.
+
+So now I'm just trying to enable.
+
+So when I use time we should import the time.
+
+Also import time automatically import it.
+
+So this will wait for five seconds after launching my browser.
+
+And then rest of the code will be executed.
+
+So let me run once again just right click here because we already done the setting.
+
+If I go back and run the configuration, you can still see the hyphen.
+
+Hyphen edit mode.
+
+Now first reason I won't share anything for now.
+
+After completion of the session I will share.
+
+Don't do anything parallely.
+
+Just listen.
+
+Don't practice anything for now.
+
+So just I'm running the test and see this.
+
+So now chromium browser has got launched.
+
+Now URL is opened and later I will show you how to, uh, make how to resize this window.
+
+Okay.
+
+We have something called porting concept.
+
+We can specify the size uh custom.
+
+We can do customization there.
+
+So in whichever way we can customize the size we can do that like, uh, mobile portable or web page
+
+portable or laptop desktops in whichever way we want.
+
+We can put that.
+
+So this is executed in edit mode now.
+
+So one test has got passed.
+
+So that means what it is successfully located this element using alt text.
+
+And we are verifying it is visible or not okay.
+
+So this is the first method.
+
+Now let us go to the next one and through command prompt if you want to run how we can run through command
+
+prompt.
+
+Now go to the command prompt.
+
+So if I want to run Command prompt how we can run Pi test and specify the directory where we have created
+
+this module.
+
+Slash.
+
+What is the name of the file?
+
+Test underscore test underscore p w locators demo dot p y I n s hyphen b.
+
+And do we need to pass headed or headless?
+
+If I don't give any parameter in which mode it will execute?
+
+By default headless mode it will run right.
+
+So we need to provide hyphen hyphen headed head okay.
+
+So this parameter will run the test in headed mode.
+
+It will run.
+
+So this is my browser actually it is opening in the maximizer way.
+
+So big size window but I'm just dragging it another window.
+
+It is minimizing.
+
+Actually the browser will open like this.
+
+Yeah.
+
+Now it is done and one test is got passed.
+
+So if you want to run the test through command prompt this is the procedure okay.
+
+Now So this is a simple test we have done.
+
+So if you want to close the browser uh then we need to go with the context.
+
+So we need to because here we are using existing feature of the page.
+
+Right.
+
+So we're directly working with the page.
+
+So I think we cannot directly uh close okay.
+
+We will try this because if you have a browser context we can use this method along with the browser.
+
+So so far we have not touched the topic.
+
+We will see.
+
+So this will automatically close actually.
+
+So it opens the window and after five seconds it is done the validation.
+
+And then it should close automatically.
+
+We'll see.
+
+Because we have used page feature.
+
+Yeah it is automatically closed.
+
+So now this is what you can also use this page dot close okay.
+
+So this is uh one test.
+
+So here time dot sleep is actually come from the time module which is built in module from Python.
+
+And this is another one actually.
+
+So this is actually come from the playwright, so both are working in the exact same way, but functionality
+
+is different.
+
+It is just for passing the time, parsing the code for five seconds.
+
+But what is the main difference between these is page dot wait for timeout.
+
+This is also do the same thing.
+
+Wait for timeout means it will wait till five seconds.
+
+This will also do the same thing.
+
+Now when I run this code and see.
+
+So after launching the page it will wait for five seconds and after that it will continue the execution.
+
+And finally the browser is got closed.
+
+Okay, so this is how we can simply use alt text.
+
+So when to go with this locator method.
+
+If you if you see the alt attribute for the element like this alt attribute for the element, you can
+
+go with this.
+
+But most of the times we can find this alt attribute, especially for images.
+
+Okay.
+
+So this is the first thing.
+
+So now let us move on to the another method called.
+
+Get to by text.
+
+Get by text.
+
+I will provide the notes later.
+
+You can just read the document.
+
+You will understand the description.
+
+Examples.
+
+Everything I have given for every method.
+
+Next one get by text.
+
+Get by text.
+
+So this method basically we can use to locate the visible text content.
+
+So if you want to uh get any content text content from the web page you can use this visible text content
+
+get by text.
+
+By using text we can get the element okay.
+
+So let's go back to the same page again.
+
+And here in the same page uh, we have some text here.
+
+Let's say welcome to our store.
+
+Now I want to check this is visible or not.
+
+Because as soon as I launch my page I verified the logo, present or not.
+
+Then I want to verify the welcome message is displayed or not.
+
+So if I look at this element, inspect this element.
+
+You can see this is simple text actually And which is a part of header tag.
+
+Right.
+
+H2 is representing some header.
+
+This is a simple text in a text.
+
+We call it as a inner text.
+
+So this element we can capture by using get by text or can locate this element using get by text.
+
+So let us see how we can do this.
+
+So we don't close the page because we will continue this.
+
+I will use this close at the end of the test.
+
+So the next method is what page dot get by text.
+
+So I verified something here.
+
+Verify the logo.
+
+And here I will also put this.
+
+Now the next method.
+
+The next method is what get by text page dot get underscore buy underscore text get underscore.
+
+These are all case sensitive.
+
+You need to carefully use it.
+
+Okay.
+
+Get my text.
+
+Okay, so now I want to capture this text element from this web page.
+
+So copy this entire text and go back.
+
+You go back here and just write page dot get by text.
+
+This is the method get by text.
+
+And here you can provide the full string.
+
+And we can also provide the partial string.
+
+And we can also give the regular expression I'll show you that.
+
+So now I want to check this particular element is visible.
+
+So whenever you want to check visibility the same method you have to use okay.
+
+So this is the element actually if you want to store this element in another variable you can store
+
+it or else you can directly put this inside the expected.
+
+So previously what we have done, we have captured the element located inside the variable.
+
+And then we use inside the expected.
+
+So instead of writing two statements I can simply write a one single statement like expect of this particular
+
+element.
+
+Close the bracket.
+
+This particular element should be visible.
+
+So dot you can continue this to be visible.
+
+That's it.
+
+One single statement.
+
+And similarly I can also provide the partial text.
+
+So instead of giving the full text here I have given the full text.
+
+And if you want to give the partial text simply you can say partial text.
+
+I can say only welcome to this is also correct.
+
+You can simply say partial text, partial text.
+
+And we can also give a regular expression.
+
+So means what we can say page dot get by text.
+
+And if you want to use regular expression in Python we need to import one module called Ari.
+
+Ari is a regular expression.
+
+Now we want to make it just I put here only.
+
+Welcome.
+
+Now before this welcome can be anything after the welcome also can be anything.
+
+So simply what you can do, you can simply say dot star.
+
+And here star dot sorry dot first a dot star.
+
+And the end dot star.
+
+So before and after it can be anything.
+
+But we cannot directly put the stars like this.
+
+We need to use one function here which is r dot compile.
+
+I'll discuss the differences at the last.
+
+First, let us focus on each and every method one by one okay.
+
+We will compare all the methods and I'll discuss when to use which method.
+
+So here I'm just closing this window R dot compile welcome.
+
+And two brackets.
+
+And one more bracket is missing here.
+
+One more bracket.
+
+So this is how we need to put regular expression.
+
+Sometimes it is also needed.
+
+And this will also do the same thing.
+
+So by using regular expression.
+
+Regular expression.
+
+So the difference between alt text and text means alt text is actually not visible on the web page.
+
+See in the previously for the logo, we have used alt text, right?
+
+If I open this, you can see what is the value here in eCommerce demo store.
+
+Can you see this message on the UI here on the logo?
+
+No, you are not able to see the text actually, but it is the part of the property.
+
+This is the value of the property, but you are not able to see this text alt text on the UI.
+
+But when you go and see this one, inspect this element you are able to see in the Dom as well as you
+
+are able to see on the UI.
+
+This is the actual text content.
+
+Alt text is not a text that is a one of the attribute of the element that is not visible on the web
+
+page, but the text is actually visible on the web page.
+
+Okay.
+
+Now go back.
+
+And here for single validation.
+
+I have written three statements actually.
+
+So you can use one of them.
+
+All three will.
+
+Things will do only one job.
+
+Okay.
+
+Now let us run and see.
+
+All three should pass along with the previous ones.
+
+So how to run it?
+
+We already configured that option.
+
+Hyphen.
+
+Hyphen.
+
+And if I go and see the modify run configuration this option is still there.
+
+Okay.
+
+So we can directly run the test now.
+
+So we can directly run and it will open the browser.
+
+See my browser is open and it is started doing the validations.
+
+So now my test is got passed.
+
+Okay so single test I have.
+
+So in the single test I put this.
+
+So this is how we can use get by text.
+
+If you want to capture any text element from the web page you can go with the text method.
+
+Second one.
+
+This is a second one.
+
+Total 6 to 7 methods are there, so I will discuss one by one.
+
+This is one.
+
+This is two.
+
+Okay.
+
+Now the next one.
+
+The third method which we have is get by roll get by roll.
+
+So when to use get by roll.
+
+So what is the roll actually.
+
+So roll is not an attribute of the element.
+
+So we can see all attribute text content in the web pages and Dom.
+
+But roll we cannot see on the Dom or we cannot see on the web page also.
+
+But what is the roll?
+
+Actually every element is having certain roll.
+
+Every element is having certain roll.
+
+Roll is nothing but a like a button.
+
+Or it is a checkbox or it is a header.
+
+These are all the different rolls actually.
+
+Okay.
+
+So there are multiple things in this.
+
+Different rolls roles are there, so I will show you how we can use this role first, and then we will
+
+discuss what are the list of roles, how we can identify.
+
+Suppose if I give one element how we will know what is the role of that element.
+
+Right.
+
+So we have a list available.
+
+So I will share that list.
+
+And based on that we will decide the role of the element okay.
+
+Now uh what I'll do is uh I will try to go to the next one.
+
+Third thing get by role page dot get by role.
+
+Page dot get by role.
+
+So here I'm trying to go to this particular page uh register page directly because I could see different
+
+type of elements here.
+
+And this URL I'm going to launch because as soon as we have done this page will be automatically closed.
+
+So now I'm going to navigate to another page.
+
+So page dot go to I'm using the go to.
+
+Once again I'm navigating different page.
+
+Right.
+
+So in this page I'm trying to locate this heading register.
+
+Okay.
+
+So what is the role of this register is heading is basically every element is having their own role
+
+like input box is also having their own role check boxes buttons.
+
+Every element is having their own role.
+
+Later I will show you I will discuss what are the roles we have.
+
+So for now, this is the element I want to locate this.
+
+So to locate this element normally when inspect this just you can see only header.
+
+And you can also locate this element by using get by text.
+
+You can also see here there is no restriction like we have to use only this particular method for this
+
+particular element.
+
+There is no concept like this okay.
+
+You can use whichever locator you want.
+
+Our ultimate goal is we should able to locate the web element on the web page.
+
+That is our ultimate goal.
+
+You can use whichever method you want, Whichever locator you want, you can use XPath, CSS or locator.
+
+Whatever it may be, that is up to your choice, but ultimately we should able to locate the element.
+
+So if you want to locate element there are n number of ways are there.
+
+So there is no there is no concept like we have to locate the element only in this particular way.
+
+No.
+
+So if I look at this registers we can also locate this sometime using get by text.
+
+Also maybe it may not work with the get by text sometimes.
+
+So you need to try alternate locators.
+
+So now I'm going to show you get by role.
+
+So here we cannot see any role here in the Dom or UI anywhere.
+
+But there is a standard documentation.
+
+And accordingly we have to follow.
+
+If I go back to their official documentation and read the get by role and what they are exactly saying.
+
+See these are the examples they have given.
+
+So for the heading sign up is basically here.
+
+This is the sign up for the sign up they have given role is heading.
+
+And again the subscribe.
+
+Actually, this is a check box actually for the check box they have given role as a check box.
+
+And there is a submit here for the submit button they have given.
+
+The role is a button.
+
+But where and how we will know exactly.
+
+This is the role for this particular element.
+
+Okay.
+
+So to know that there are certain standard W3C specifications are there.
+
+Accordingly, they have designed that the roles have already predefined or pre-designed.
+
+So where we can see those roles, if I go back and see this link area role, and if I go and open this
+
+link, you can find the roles of different type of elements.
+
+But you need to read all the document and somewhere they have given the list, there are different elements.
+
+You can see.
+
+These are the different roles supported for different type of elements.
+
+Okay, so I prepared some list where I found some common elements and you can just go to the list later.
+
+So here this is the HTML element and area rule and for button.
+
+Button is a role for image.
+
+IMG is a role.
+
+Again you can see input tag sometimes in the Dom.
+
+So for that also you can simply use button as a role.
+
+For checkboxes also you can see input wherever you see input.
+
+Most of the times the role is either checkbox or input text box and radio button also for input.
+
+Also radio is a role and you can see these are all input tags and for list items, list item is a role
+
+for tables and table is a role.
+
+So different type of tags or elements a different type of roles are there.
+
+So these are all predefined.
+
+So we have not designed any roles here.
+
+Okay.
+
+So these roles are predefined by the W3C standards.
+
+So that is the information they have given their own documentation here.
+
+We need to follow that accordingly.
+
+And these things are not there in selenium.
+
+As I said before itself these locators are specific to playwright.
+
+These locators, whatever I'm discussing today are specific to playwright itself.
+
+These locators are not there in selenium.
+
+Playwright built in locators XPath and CSS are there for almost in every automation.
+
+But whatever the things we are discussing today purely belongs to playwright built in locators in selenium.
+
+We don't have them.
+
+Okay, so these are the roles.
+
+Based on the role, we can locate the elements.
+
+Any element we can easily identify by using role.
+
+Okay.
+
+Now let me show you this.
+
+Go back to PyCharm.
+
+Now I want to locate this element called register element.
+
+This is element I want to locate.
+
+So for that what I can do.
+
+So what is this actual h1.
+
+H1 is nothing but what heading.
+
+So what is the role for heading.
+
+If I go back and see what is the role name of the heading.
+
+So you can see h1, h2, h3 wherever, whichever the heading you can see heading is a role name heading
+
+is a role name so that we are going to use it here.
+
+So now I'm using page dot get underscore buy underscore role get by role.
+
+And here you just specify the role.
+
+So what is the role we have to provide here.
+
+Heading is a role.
+
+And along with the role you need to also specify the name of the element.
+
+So what is the name of the element here is register.
+
+Simply copy this and you can provide name equal to register.
+
+So this will get you the element.
+
+And again if you want to add a session if this element is visible or not simply you can continue.
+
+You can put this in the expect expect function and dot same to be visible.
+
+So when I use get by role two parameters we need to pass.
+
+One is the role name, second one is a name of the element okay and uh, sometimes get by text may not
+
+work for some elements.
+
+In those cases, you can go with the get by rule.
+
+This is the one option which is available.
+
+Similarly, you can also look at other elements.
+
+Whatever you can see here first name last name email.
+
+So these elements also you can easily locate by using get by rule.
+
+Okay I'm going to show you these elements.
+
+Also by using another locator we will see that next one.
+
+Let's go and execute this.
+
+And these two are we already done.
+
+And these three.
+
+So first and second methods will use this URL.
+
+And the third one get by rule will use this particular URL.
+
+So this is get underscore buy underscore rule.
+
+All should be lowercase characters okay.
+
+Now run this I will also put this timeout to here so that we will able to see the page.
+
+Otherwise it will go very faster.
+
+Okay, I think it is.
+
+When to edit mode again?
+
+Okay.
+
+It is failed.
+
+So let us see the configuration once.
+
+Modify the run configuration header is there okay.
+
+Okay.
+
+So sleep five seconds.
+
+Where is the error is exactly.
+
+So here to be visible is failing waiting for get by alt text.
+
+I think the first one is failing again.
+
+So let us run one more time.
+
+Right click.
+
+Run it.
+
+Yeah.
+
+So now the pages got launched and the first few validations have been done.
+
+And then after that it will go to Register page.
+
+Now it went to register page and it will just you verify this registration is visible using get by role
+
+locator, so 100% passed.
+
+This is one method which we have next one.
+
+The fourth one get by label page dot.
+
+So get underscore buy underscore role.
+
+Actually this is actual name page dot get underscore buy underscore label.
+
+This is also another useful method get by label.
+
+So where exactly we use this labels where we can find the labels on the page.
+
+And for example you can see these are the labels actually gender first name last name email.
+
+These are all labels.
+
+Label is nothing.
+
+But that is actually representing some element.
+
+Beside element.
+
+You can see this is a input box.
+
+And if you don't have this label how we will know whether it is first name or not.
+
+You don't have.
+
+right?
+
+You don't actually.
+
+So if you put this label beside this, then you will know this box will accept the first name.
+
+Similarly this box will accept email.
+
+So that is called label actually.
+
+So if you know the label you can interact with that element.
+
+You no need to directly get this element.
+
+Actually where we need to put the value here, we need to put the value.
+
+But you no need to locate this element.
+
+If you have the label beside it.
+
+You can happily locate this element by using this label.
+
+Okay.
+
+So let us see.
+
+We can also directly interact with this element.
+
+Or if we have a label beside that element, you can still use that labels to interact with this elements.
+
+So for that we use this method called get by label.
+
+This is the method get by label.
+
+So on the same registration page I'm trying to use this get by label okay now page dot get underscore,
+
+get by label, get by label.
+
+And what is the label of the first name?
+
+Same thing we need to copy.
+
+Exactly.
+
+Same thing we need to copy and just provide.
+
+Actually we have not interacted.
+
+We are not locating that input box here, but we are locating the label.
+
+So with this label we can interact with this element.
+
+So that is the beauty of this locator.
+
+So page dot get by label.
+
+And this statement this method will return the element.
+
+And in the input box what is an action.
+
+Normally we do we provide some text.
+
+We will provide certain text on the input box right.
+
+So here we have a method called fill.
+
+Fill.
+
+Fill is a method.
+
+It is just like a sendkeys method in selenium.
+
+So what is the fill method will do.
+
+It will whatever text we have entered that will be added to the input box.
+
+I can say some text here by using label.
+
+Also we can get the element now.
+
+Similarly, I'll also try to locate another element using label last name.
+
+Go to the last name and here I'll just provide another name and email.
+
+So we can also locate this email.
+
+So what is the label.
+
+Email is a label.
+
+And here I can say ABC some email address are just provided.
+
+Okay.
+
+Similarly we can also interact with any of these elements whichever have whichever having labels.
+
+So here password confirm password.
+
+And here also male female.
+
+These two are the labels.
+
+So after that again I will wait for few seconds so that I will able to see the whether it is enter the
+
+values properly or not.
+
+So after keeping this then I'm going to run it once again.
+
+We can just look at it.
+
+I can see the values have been entered in the three input boxes.
+
+Okay, so whenever you can see the labels beside those elements, you can use those labels directly
+
+to locate the elements.
+
+So in those cases it will be very helpful.
+
+Get by label.
+
+So you no need to directly interact with these input elements.
+
+This is another way you can also use another locators to interact with the input boxes directly.
+
+But if you have a label using label also we can locate this elements.
+
+Okay, so you can see the labels directly on the UI.
+
+Beside these elements these are labels.
+
+And now you can see company details.
+
+Is it label how we will recognize whether it is a how we can differentiate.
+
+Is a label or normal text.
+
+So the labels are always associated with some element.
+
+Okay.
+
+And if I look at here company details.
+
+Is it associated with any element specific element.
+
+No it is just representing some section here.
+
+That's it.
+
+But if I look at here company name is having some element representing some element here.
+
+And password confirm password.
+
+These labels are representing some specific elements here.
+
+And company details options.
+
+Password.
+
+These are all not labels.
+
+Actually they are simple text.
+
+By using get by text we can grab those elements.
+
+But if you have labels you can get those elements by using the beside labels.
+
+Okay so this is how we can use get by label.
+
+But next one.
+
+Get by.
+
+Placeholder.
+
+Fifth one.
+
+These are all methods we can access from the page picture itself.
+
+Page dot.
+
+Get by placeholder.
+
+Get by placeholder.
+
+Again, the placeholder is something different, so most of the times you won't see placeholder.
+
+I'll tell you what is a placeholder here.
+
+Placeholder is again a attribute.
+
+So if I go back to the page once again and you can see some search box here, right search store.
+
+And if you inspect this element and you can see something called placeholder.
+
+So placeholder is again an attribute.
+
+Placeholder is an attribute.
+
+So if any element is having this placeholder attribute then you can use this method get by placeholder
+
+okay.
+
+So if you don't have this attribute, then you can try with another type of methods.
+
+But if you have a placeholder, you can directly use get by placeholder to get this search box.
+
+Now my requirement is I just want to locate this input box.
+
+Okay.
+
+Another thing.
+
+So do you have any label for this input box?
+
+The search search box.
+
+Do you have any label for this search box?
+
+Do we have any label for this search box?
+
+Look at this HTML also Dom.
+
+Also do you have any label for this?
+
+No, we don't have any label for this.
+
+This is the button.
+
+Actually this is another element okay.
+
+This is just a an element which doesn't have any label.
+
+Label is nothing.
+
+But it should have something here.
+
+Some text is not there okay.
+
+It doesn't have any label.
+
+These are not labels actually.
+
+So whatever attributes are not labels okay.
+
+So we need to locate this element using placeholder.
+
+So placeholder is nothing but this one.
+
+So the inner this is not search store.
+
+Whatever is showing inside this that is actually placeholder.
+
+So whatever you can see here placeholder search store.
+
+Same thing is appear here inside this.
+
+Suppose if you start typing something it is disappeared.
+
+That is called placeholder until you put some value inside the input box.
+
+That value is still there.
+
+But once you start putting some value here it is disappear.
+
+That is called placeholder.
+
+And that is defined using this particular attribute placeholder.
+
+Okay.
+
+So now by using this placeholder let us try to locate this element and put some value inside it.
+
+So go back and this is the fifth one.
+
+So on the same registration page we are there.
+
+So we no need to navigate to any other page.
+
+So directly you can say page dot get by sorry page dot get by label, right.
+
+So you can directly specify the label.
+
+Whatever.
+
+There.
+
+Sorry.
+
+Get by placeholder dot get underscore buy underscore placeholder.
+
+And now we can directly put this placeholder inside this double quotes okay.
+
+And this will actually get the element.
+
+And what is an action we can do in this input box.
+
+Again fill we can pass some value in it.
+
+So dot fill.
+
+And here I'm passing some text let's say Apple MacBook.
+
+Some text I'm passing I'm just filling the input box with some value okay.
+
+So the placeholder is one attribute will be there for one element okay.
+
+So this is one single element is having one placeholder.
+
+If there is any other element like this, they're having some different kind of placeholder.
+
+The value will be different.
+
+Placeholder value will be different.
+
+Okay.
+
+So for now this element is having only one placeholder.
+
+So that is an attribute we are using.
+
+And if you have a multiple elements are having same attributes that is a different story.
+
+So I think that is your question.
+
+If you have a multiple elements, we want to locate multiple group of elements which are having same
+
+kind of an attribute or same kind of a placeholder.
+
+Yeah, that is a different story.
+
+We have a different methods.
+
+We can filter them or we can use something called first last.
+
+Certain methods are there.
+
+So we will see how we can identify group of elements later.
+
+For now just focus on specific web elements okay.
+
+Yeah.
+
+So get by placeholder.
+
+And this is the placeholder dot fill because this is the input box I'm just filling the some text here.
+
+Now let us see whether it is got filled or not.
+
+Again, I'm putting some time here so that I will able to see whether it is putting the value or not.
+
+So after keeping it and then again, I'm running the test.
+
+Okay, now look at this.
+
+They started doing all the validation.
+
+Now it is went to registration page.
+
+Now we can just look at the search store.
+
+After entering the values.
+
+Now it will go.
+
+It should go to search store and enter some value there.
+
+Yeah.
+
+Now you can see the value is got entered in the input box.
+
+So by using placeholder we located that element okay.
+
+So this is an example.
+
+But if you want to use this placeholder you should have this attribute inside the Dom.
+
+And if you don't have this attribute for the element you cannot use this.
+
+You need to go with any other locators.
+
+Now after placeholder the next one is.
+
+Get by.
+
+Title.
+
+Six one.
+
+Page.
+
+Dot.
+
+Get.
+
+Underscore.
+
+Buy.
+
+Underscore.
+
+Title.
+
+Get.
+
+Buy.
+
+Title.
+
+Even.
+
+Title is also an attribute.
+
+Okay.
+
+So title is also an attribute.
+
+So if you have this attribute for the element.
+
+So we can easily locate this element this title.
+
+So let us see if we have any elements with the title.
+
+Or else we will navigate to some other web page.
+
+Okay.
+
+So let me go to some other web page because most of the times we cannot find everything in one single
+
+page.
+
+We need to deal with multiple applications or we need to deal with multiple pages.
+
+So now let me move on to the next one Get by title.
+
+So for that I'm going to use a different page.
+
+Let me open this.
+
+So we have something called test automation practice Blogspot.com.
+
+So here you can see playwright practice.
+
+So this is the page I'm going to use.
+
+And in this I have a different elements here.
+
+So so many elements.
+
+So later you guys can use this page for practice because all the locators you can use this.
+
+So these are all elements you can locate by using get by role.
+
+Similarly these elements you can locate by using get by text.
+
+And these elements you can locate by using get by label.
+
+So different sections have given.
+
+You can use it for practice purpose later.
+
+Now I'm going to locate an element using uh title okay.
+
+So here you can see the different elements are there.
+
+So now I want to locate these elements.
+
+Let's home HTML some text some button is there.
+
+Right.
+
+So these elements should have a title.
+
+So then only we will able to locate those elements.
+
+So let us inspect this element and see you can see the home.
+
+This is basically link but you having title attribute.
+
+Okay.
+
+Perfect.
+
+Now let us look at the save button.
+
+Yeah this is the save button.
+
+And which is also having the title attribute.
+
+So all these elements are having title attribute.
+
+So these elements we can easily locate using Get by title.
+
+So let's look at this element first one.
+
+What is the title here.
+
+Home page link.
+
+This is the title.
+
+Let me go back and page dot get by label.
+
+Sorry.
+
+Title.
+
+Title.
+
+And simply pass the title of the element.
+
+So this is simple text element right.
+
+So what what we can do on the text element normally.
+
+So in this I can put some different validation.
+
+For example, I located this element.
+
+Sorry, I located this element home element.
+
+Actually by seeing the title will you know what is the text present on this page just by seeing the
+
+title.
+
+So you can see the home.
+
+Right.
+
+So go back to the home here.
+
+So by by seeing the title home page link.
+
+So just by seeing the title we cannot confirm the visible text here which is home.
+
+Right.
+
+So what I want to do is I want to check this particular title should contains home or not or this particular
+
+title is having H home or not.
+
+That's how we can do validation.
+
+Simply.
+
+I will try to use one more type of expert here.
+
+So this will get the element actually.
+
+So what I'm going to verify is expect page dot get by title.
+
+So this will get the element.
+
+But what I want to verify is this element is having text or home h-o-m-e.
+
+How we can verify dot to have text.
+
+So we have method called to have text.
+
+So we will discuss all this assertion in the separate sessions.
+
+Don't worry because it is very difficult to remember all kinds of assertion methods.
+
+We have a list of assertions.
+
+We will have 2 to 3 sessions only on the assertions topic okay.
+
+But here it is needed.
+
+So that's the reason I'm just trying to use some of the assertions randomly.
+
+So to have text.
+
+So what's the text we are expecting in this home I'm expecting okay.
+
+And similarly suppose if you want to verify another thing let's say HTML.
+
+And I want to if I look at this title what is the title contains Hypertext Markup Language.
+
+But do we have HTML inside this?
+
+HTML?
+
+No, but still we can validate by using this title.
+
+We can grab the element and we can verify this title is having HTML text or not.
+
+Same thing.
+
+First get the element page dot get by.
+
+Text get by.
+
+Title.
+
+Sorry.
+
+Get by title.
+
+Specify the title.
+
+But by seeing this title we don't know what is actual text is presenting on the page.
+
+So we need to add one assertion.
+
+For this I can say expect and dot again.
+
+See a method to have text to have text of what is the text we are expecting in this HTML we are expecting.
+
+Okay, so this is how we can validate the elements.
+
+If you have a title attribute.
+
+If you do not have a title attribute, you should go with another type of locators.
+
+We cannot use this okay.
+
+Certain methods required.
+
+An attribute should be present in the Dom, so especially alt text and a label and a placeholder title.
+
+These things should be part of the Dom role, except the role rest of all things you can see in the
+
+Dom, but role is not present in the Dom.
+
+Okay, so look at this now.
+
+So you can look at this or two elements.
+
+We have captured and verified something.
+
+And now let us run this.
+
+So I'm just running this again.
+
+Locate by.
+
+Title or get by title.
+
+Sorry this is the first test.
+
+So because first few tests we have launched this particular page.
+
+And after completion of this test then it will go to another URL.
+
+We have written only one single test function.
+
+Inside this I'm just showing you all the locators and if you want you can split them into multiple test
+
+functions.
+
+Now it has got failed.
+
+So let's see why it has got failed.
+
+You can just go back.
+
+All these things are fine.
+
+Yeah.
+
+Now you can see.
+
+Expected to have text with the timeout.
+
+5000 milliseconds waiting for get by title home page link.
+
+Get by title home page link.
+
+So it is trying to get the home page link title, but it could not find it.
+
+You can see elements not found.
+
+It is clearly saying assertion error locator expected to have text home.
+
+So there is some problem in the expected value.
+
+So let's see.
+
+We missed something there.
+
+Yeah.
+
+So we haven't specified the go to actually.
+
+Right.
+
+We haven't navigated to the page.
+
+So it is just verifying these things are on the same page whatever you open previously.
+
+So we need to navigate to the page page dot go to.
+
+And we need to provide the new URL.
+
+This is the new application URL okay Done.
+
+Let's go and run it again.
+
+So you can write multiple tests.
+
+Not a problem.
+
+Okay.
+
+So you can write multiple test functions for every method.
+
+So now these tests are completed on this particular page.
+
+Now.
+
+After that it will navigate to another page.
+
+Now we can look at this.
+
+So navigation is very simple in playwright but in selenium it is again a little bit complex because
+
+we need to create another WebDriver instances there.
+
+For every application URL we need to create a different WebDriver instances.
+
+But in playwright we can easily navigate from one application to another application.
+
+So now it is get passed.
+
+So this is get by title.
+
+And there is one more method which we have.
+
+The last one get by test ID is very rare case.
+
+Most of the times you don't find it, but sometimes you can find test ID so page dot get by underscore
+
+get by test ID.
+
+So test id is also attribute of the element.
+
+If we have this test id so then only you will able to use this locator for that element.
+
+So test id.
+
+So if I look at this same page again we have certain elements here.
+
+These are all having test ID if I suppose if you want to look at this email inspect this email address.
+
+You can see this data test ID.
+
+So this is the actual attribute data test ID and similarly name John Doe.
+
+And this name profile name is also having data dot test ID.
+
+So all these elements whatever is there inside this box having test ID data and test ID.
+
+So we have such property or attribute.
+
+We can look at this element.
+
+So let's say I want to verify this profile name is John.
+
+Do not simply go back and use it.
+
+So page dot get underscore by test ID, simply specify the test ID of the element test id in the sense
+
+data test id.
+
+Again inspect this element.
+
+So profile hyphen name data hyphen test id value is what profile hyphen name.
+
+Just provide this.
+
+So after that I just want to verify this particular element is having the right name or not.
+
+So what is the name it is actually displaying John Doe.
+
+That's correct or not I want to verify.
+
+And you can use dot name to have text.
+
+But we have to put this in the expect assertion right.
+
+Expect page dot get by test id dot Dot to have text and specify the text value here.
+
+Don't copy everything, just specify the test ID value.
+
+John Doe.
+
+Okay.
+
+That's it.
+
+So now this will verify this particular element is having the text or not.
+
+Same thing email ID.
+
+Also we can verify same thing.
+
+So expect email is also having same test ID attribute.
+
+And the value is profile email the profile name profile email.
+
+And that value is this one.
+
+This is the value.
+
+These are two validations using test id.
+
+Also we can locate the elements.
+
+Now let us run it again.
+
+Because I put wait times right.
+
+So that's the reason it is taking time to complete the test.
+
+If I don't put the time, if I don't put the time within few seconds, it will able to finish everything,
+
+which is very faster than selenium.
+
+Playwright is very, very faster when compared with selenium.
+
+Okay, so now it will try to get everything from this page and then it is got closed and every test
+
+is got passed okay.
+
+So these are the few methods which we have.
+
+These are all playwright locators.
+
+Playwright specific locators.
+
+So all the text is a property.
+
+If you have this attribute or property in the Dom then only you can use this for any element.
+
+Same thing.
+
+Text element and role is only the different part.
+
+So other than all other methods get by, role is different because this role is defined by a third party.
+
+Okay.
+
+Some other W3C standard based on that the roles are designed and rest of all the things we should depend
+
+on the Dom itself.
+
+Okay.
+
+So get by text get by role.
+
+Get by label.
+
+Placeholder.
+
+Get by.
+
+Title.
+
+Test id test id data.
+
+Test id attribute title is also attribute.
+
+Placeholder is also attribute and the label is actually not an attribute actually.
+
+So label is also a kind of a text beside the element and get by role.
+
+Okay.
+
+No no no.
+
+In the get by role not only heading, there are many things come into picture in the get by role okay,
+
+not only heading, even buttons.
+
+Also we can use get by role okay.
+
+So I'll show another example so that it will be clear.
+
+So so far everything is clear.
+
+I will show another example quickly.
+
+Another five minutes we will able to finish.
+
+How we can differentiate is headed or headless mode.
+
+If you are able to see the UI, that is a header mode.
+
+If you're not able to see the UI, that is headless mode.
+
+I think this is not the new thing today.
+
+So in the previous classes also we have done this headless mode and headed mode.
+
+Okay, so now I'll show you some more examples especially get by role.
+
+We will see line number 47.
+
+Yeah this is get by title actually.
+
+So we are getting the element using title.
+
+And we are checking the title element.
+
+Is having this text or not HTML or not.
+
+So that is a validation.
+
+Actually these two are the validations.
+
+First we are getting the element using get by titles.
+
+And once we get this element we are just checking this element is having this text or not.
+
+If I go back and see the page uh look at this title.
+
+Right.
+
+So you can just go back and see here home is a actual value.
+
+HTML is also value.
+
+But if I look at the title of this HTML home that is different, you can see this title is different.
+
+Okay, so label is different.
+
+Title is different.
+
+Title is a attribute.
+
+Label is not an attribute.
+
+Label is not attribute.
+
+As I said, the label is representing a specific element.
+
+Label is.
+
+Suppose you can look at this email address.
+
+Is it label or text?
+
+Is it label or text?
+
+It is a label because it is representing some input box.
+
+Similarly, password is a label.
+
+Age is a label standard.
+
+These are the labels and this is the button.
+
+This is the image.
+
+And these are all text.
+
+Again, home is a text.
+
+HTML is a text.
+
+These are all texts.
+
+Okay.
+
+So if different web URL is used in one test, then new chromium browser or new tab in the same browser
+
+will be open.
+
+Uh, it's not like that.
+
+Actually, what will happen is internally, first we are launching this URL, right.
+
+And after that, I have done some validation and just go to the next page.
+
+It is basically, uh, navigating to the new page.
+
+It is not going to create any new browser.
+
+Okay.
+
+Whenever I say page dot go to it will launch the new page.
+
+Because here, as soon as these validations are done this page is automatically closed.
+
+So this is open the new page actually new page not the new tab.
+
+New tab is different.
+
+New page is different.
+
+So once we started the new page the previous page is already closed.
+
+So now when this new page is alive still we completed all this validation.
+
+This page is alive.
+
+And again we have opened another page here.
+
+So till that time still the old page is alive.
+
+So as soon as you navigate to the again next page, the old page is gone.
+
+That is automatically closed again.
+
+The new browser is open.
+
+New page is open.
+
+So whenever you say page dot go to that is that is going to open the new page every time Okay.
+
+And that page is alive till you open another page.
+
+Another go to command.
+
+So in one single test you can open multiple URLs.
+
+In multiple applications you can work on.
+
+But if you want to open multiple applications in multiple tabs, that is a different concept.
+
+We will discuss that in the coming sessions.
+
+How to handle multiple windows, how to switch between the tabs.
+
+How to switch between the windows.
+
+There's a different story okay, but for now, whenever you're opening this page dot go to that is opening
+
+the new page on the browser, and the previous page will be closed.
+
+And after closing the previous page, the new page will be opened.
+
+That is the functionality.
+
+So nested windows, incognito mode.
+
+All these things will be supported in playwright.
+
+Okay.
+
+In upcoming sessions I will cover all these topics.
+
+We have all these topics.
+
+These are all upcoming topics, frames everything we need to ask you guys.
+
+I know what I should tell, okay?
+
+Don't worry, I'll cover each and everything after completion of the course.
+
+If you still there anything pending, then you can ask.
+
+Okay, fine.
+
+So now let me.
+
+Okay.
+
+I can do one thing, guys.
+
+I will give you an assignment.
+
+You guys can try.
+
+If you're not able to.
+
+Tomorrow's session, I will explain this based upon today's concept only I will provide the solution
+
+also.
+
+Uh, let's go to the page.
+
+Um, orange HR login.
+
+So my test case is just I want to launch this particular URL.
+
+Okay.
+
+Now here I want to log in using admin and admin 123.
+
+This is my page okay.
+
+So I should open username and I should put the username admin admin 123 is my password.
+
+And then I click on the login.
+
+And once you successfully log in then I want to verify the visibility of the dashboard.
+
+So this dashboard the text is visible or not I want to verify that this is a simple test, and you have
+
+to use playwright locators so you can use up to you choice is yours.
+
+What are the locators you will use among the seven locators?
+
+Whichever locator you want you can use it.
+
+But ultimately I want to automate this from the login.
+
+Just launch the page and enter the username.
+
+Enter the password.
+
+Just click on the login.
+
+Only three elements you need to interact here.
+
+Click on admin username password, clicking on the login and then once it's successfully login then
+
+you need to verify the dashboard page.
+
+That's it.
+
+So dashboard is there or not.
+
+This is the test case.
+
+You guys can try this as an assignment.
+
+Tomorrow we will continue with the rest of the things.
+
+Okay so that's all for today's class.
+
+Yeah you need to use a click method.
+
+So to click on the button you need to use a click method.
+
+And if you want to fill the text on the input box you have to use fill method.
+
+Only two methods you need to use.
+
+Okay.
+
+Only two methods.
+
+Anyway, tomorrow's session I will introduce those methods.
+
+But for now I'm just giving.
+
+So if you want to perform some task here, you need to use click method.
+
+Just identify this element button either by using role or any other locator whatever.
+
+I provided list of locators and just perform the click action on this.
+
+Once you perform the click action, it will navigate to the next dashboard page and then verify the
+
+dashboard.
+
+That message or text is visible or not.
+
+So that is your assignment for today's class.
+
+You try this and apart from this you guys can also try this one.
+
+This is the page.
+
+So automation testing uh you can just go to this URL.
+
+I will also ping in the chat box.
+
+I will provide the solutions also guys so you can see get by row locators get by text locators.
+
+All these elements we can locate using get by text.
+
+Similarly all these elements we can locate using Get by label.
+
+These are all playwright specific locators who have designed a separate page only for playwright practice.
+
+Playwright locators practice.
+
+Okay, you can deal with all these elements.
+
+So I will provide the solution for this as well as this orange.
+
+Both the things.
+
+And you guys can start practicing from today onwards.
+
+Okay.
+
+Yes.
+
+So yeah go to the assignment.
+
+So the first assignment is what?
+
+Orange test automation.
+
+This is the one.
+
+And the second assignment is orange.
+
+Okay.
+
+So I will provide the solutions for these two.
+
+I will also upload the solutions in the drive.
+
+You can get it from there.
+
+And before that just try to practice this one round of practice and get familiar with this.
+
+And then go and practice these two assignments.
+
+Okay.
+
+So that's all for today's class.
+
+We will stop here and we will continue tomorrow session.
+

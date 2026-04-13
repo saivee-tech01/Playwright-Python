@@ -1,0 +1,3257 @@
+So in the previous class we have started seeing about dropdowns, how we can handle single select and
+
+multi-select dropdowns.
+
+And we have certain methods are available.
+
+So today we'll see a bootstrap dropdown.
+
+So which is also called as hidden dropdown and auto suggestion.
+
+So by covering all these things I'm just going to show you one example.
+
+And in this everything will be covered.
+
+So bootstrap auto suggestions and also hidden elements.
+
+So by covering all these things I'm going to introduce you one dropdown element.
+
+And we will try to see how we can handle them.
+
+So what are the different methods are provided by playwright.
+
+So first of all let us try to understand what is bootstrap dropdown.
+
+Simple definition.
+
+So bootstrap element doesn't have a selector tag.
+
+So if you look at the dropdown or if I go back to the page previous class.
+
+So we have seen these two dropdowns.
+
+So if I inspect this element.
+
+So by default you can see this selector tag.
+
+So this is normal select element.
+
+Drop down element.
+
+But if you look at the bootstrap element bootstrap dropdown elements you don't see the selector tag.
+
+Okay you can see button tag.
+
+Or sometimes you can see div tag.
+
+So other than select you can see different type of tags for bootstrap element.
+
+Okay.
+
+That is the one difference.
+
+Another thing is here you can see these suggestions.
+
+Whatever you can see these are all static okay.
+
+They won't change every time when you open the dropdown.
+
+Every time you can see the same options.
+
+But sometimes what happens is uh, in some dropdowns you need to search for something.
+
+Here we can provide some input value accordingly.
+
+The suggestions will automatically display here.
+
+So that is auto suggestion dropdowns okay.
+
+So for example if you go and see Google.
+
+So here I'm typing playwright.
+
+So you can see these are all auto suggestions.
+
+These are dynamic options.
+
+Dynamic elements depends upon the keyword we provided.
+
+So they will display.
+
+This is auto suggestions.
+
+Okay.
+
+So these elements we can inspect.
+
+You can just right click here I can inspect.
+
+And these elements we can inspect.
+
+Even if you look at the normal dropdown.
+
+Also if you right click on this element, even if you're not able to right click on this element, you
+
+can simply inspect.
+
+And in the HTML or Dom you can see all the option tags here.
+
+So from the HTML or Dom you can capture the CSS and other locators.
+
+This is straightforward, but hidden dropdown is totally different because we cannot inspect those options
+
+and we cannot see those options in the Dom itself.
+
+So Dom cannot produce those options.
+
+Okay.
+
+So that is the type of dropdown we call as a hidden dropdown.
+
+So let me show you this.
+
+Let's go to our application.
+
+So here I'm logging in as an admin.
+
+Admin 123 let's say login.
+
+So once you successfully login and here I'm going to PM tag.
+
+So once you click on this PM you can see there are different dropdowns.
+
+You can see the job title, employment status, sub unit and include.
+
+There are multiple dropdowns are there.
+
+And if I inspect this element just right click here.
+
+And trying to inspect this element you can see there is a different tags here.
+
+Okay.
+
+So even if you inspect the dropdown properly here you don't see the select tag.
+
+This is a bootstrap dropdown.
+
+And also if I if I just expand this.
+
+So there are multiple options are showing like account assistant automation tester.
+
+And if you try to inspect these elements you can just right click on it.
+
+It will disappear.
+
+And even if you want to see those options inside the Dom you cannot see those options actually.
+
+So those options won't come here only at the time of clicking that element dropdown element these options
+
+are appeared.
+
+But even though it is appeared on the UI, they are don't display on the Dom here.
+
+So in the Dom you cannot get these options.
+
+but we need to write proper CSS to get these options from this drop down.
+
+So that's the main.
+
+So get.
+
+Yesterday we have used one method to get the options from the dropdown.
+
+So what is the method we have used.
+
+Get options method.
+
+So set select option method we have used which will select the option from the drop down right.
+
+But here it is not like that.
+
+So if you want to capture all the options again we have written some CSS and capture all the options
+
+in case of normal drop down.
+
+But in this particular drop down.
+
+So if you want to capture all these options by using CSS, we need to write CSS properly.
+
+Right.
+
+So to write the CSS what we need Dom.
+
+But these options won't display in the Dom.
+
+So that is a major challenging here okay so there are multiple tips are there.
+
+So how we can get these options even though they have not displayed on the Dom.
+
+So we will look at that.
+
+So this is basically bootstrap and also hidden drop down.
+
+So these elements are hidden from the Dom.
+
+These options or elements are hidden from the drum, but you can see this particular drop down in the
+
+div tag, but not the selector tag.
+
+So this is a bootstrap and also hidden drop down.
+
+Okay, so we'll see how we can handle this.
+
+So for that there are multiple options.
+
+One of the option is using Selector Hub.
+
+We can do that.
+
+Selector hub is also provided one component debug component.
+
+With that we can do it.
+
+And there is another option in the dev tools itself.
+
+So we can see bottom.
+
+There are multiple options right.
+
+These are all options comes from the dev tools of the particular browser.
+
+So we can also use this option.
+
+So there are two tips are there I will get to know that.
+
+But before that let me start writing the code for the login part.
+
+Then we will see how we can handle the hidden drop down element.
+
+Okay, now go back and create new directory.
+
+I say day 24 and I'll call it as new Python file test underscore Bootstrap.
+
+Drop down.
+
+Okay.
+
+Now here.
+
+As usual.
+
+So we need to import everything.
+
+So I say py test and sync API and everything.
+
+And then I'm going to write a test function.
+
+Def test underscore bootstrap drop down post tab drop down.
+
+And here we need to specify the page.
+
+And this should come from the page class.
+
+And that we need to import this page.
+
+Also we need to import if you specify from the sync API okay.
+
+All right.
+
+So now let us see how to write this.
+
+So what is the first thing we need to do launching the application.
+
+So I say page dot go to okay.
+
+So the login part we have already done earlier.
+
+So we can just copy paste the same code whatever I have given in the previous classes.
+
+So I'm just copying that piece of code here.
+
+So this is for login page.
+
+So page dot go to.
+
+And after that this is the CSS for the username input box.
+
+And I'm filling the data called admin.
+
+Then this is the CSS for the password input box.
+
+And again providing admin 123.
+
+And then this is the CSS for the login button.
+
+And then I'm clicking on the login button.
+
+If you want to use you can also use playwright locator.
+
+But most of the times we'll prefer to use CSS.
+
+So these are the CSS I have written using tag and the attribute okay.
+
+So if I go back and see let me log out from this.
+
+Yeah.
+
+Now if I look at this inspect this element so you can see input is a tag and also name available.
+
+So I'm just using combination of tag and attribute.
+
+So we don't have ID directly.
+
+So I'm just taking the help of tag and name.
+
+So name equal to username is a attribute.
+
+So tag and attribute combination.
+
+We have written two of the CSS for all three elements.
+
+So this particular these particular three steps will be successfully logging into the application.
+
+So once you login into application what's the next thing we need to click on Pim tab.
+
+So we need to click on the PIM.
+
+So we can just go back and just type admin and admin 123 login.
+
+So once you successfully login so we need to go and click on this PIM.
+
+So this is simple text right.
+
+If I want to write a CSS uh you can see this is the span tag actually.
+
+So we don't have much property.
+
+Span class is also very lengthy.
+
+And if I use this class and this is same class attribute which is there for all these options actually
+
+for admin PIM, leave time for all these options.
+
+The same class attribute is provided.
+
+So we cannot use span and class combination.
+
+So I'll try to use playwright locator here because this is the inner text basically.
+
+Right.
+
+So we can use get by text.
+
+So I'm trying to use playwright locator here.
+
+So I can say page dot get by text.
+
+So simply say PM.
+
+It is again case sensitive.
+
+So on this I want to perform the click action.
+
+So once you click on this PM then it will navigate and show you a personal information Management page.
+
+So here employee information will be displayed.
+
+This is the page you will get.
+
+So in this we need to select something so we can take any one of the dropdown.
+
+So I'm just going to show you one of the dropdown.
+
+Then rest of them you guys can try.
+
+So I'm taking job title.
+
+So here this is the dropdown I want to click here first.
+
+And then all options will be displayed.
+
+So then I want to uh capture these options.
+
+All options I want to capture.
+
+Then I will do further actions.
+
+Like first of all I want to count how many are there and that I will validate.
+
+And after that, I want to select one of the option from this job title.
+
+And after that I want to print all these options in my console window.
+
+So there are multiple things we can do it.
+
+But before that the major challenging here is we cannot get the locators of these options.
+
+We cannot see these options in the Dom structure.
+
+So that is a major challenge with the bootstrap dropdowns and hidden dropdowns, especially now here,
+
+if you try to right click on this one of the option, it is disappeared.
+
+And even if you inspect this whole dropdown you can look at this.
+
+I'm inspecting this whole dropdown and there is a div tag.
+
+But if I expand this div tag nothing is there.
+
+Here the options are not displayed.
+
+Okay.
+
+So even if you try to expand this, even if you try to expand this, here it is showing.
+
+But in the Dom you cannot see those options.
+
+So to get these options we need to freeze this page for some time.
+
+So there are two options, are there?
+
+I'll tell you carefully on this one.
+
+Option by using Selector Hub we can get it.
+
+And without using selector Hub also we can get it.
+
+So first I will show you with Selector Hub how we can get these options, how we can locate these options
+
+using CSS from the Dom.
+
+But as of now these options are not there in the Dom.
+
+So we cannot write CSS directly.
+
+So once they are available in the Dom then we can start writing the CSS.
+
+Okay.
+
+Now so let us uh go back and see the inspect.
+
+And by default this is a page.
+
+Right.
+
+So we don't have any option selected in the job title dropdown.
+
+Anyway we are going to click on this element.
+
+So click on this drop down.
+
+So this we can inspect the dropdown.
+
+We can inspect okay.
+
+So how to inspect this drop down.
+
+Again if you inspect this drop down because there are multiple drop downs are having same kind of an
+
+attribute.
+
+So if I go back and see all this are in the form of in the form tag, actually if I go to parent of
+
+form in the form.
+
+There are multiple dropdowns.
+
+All these elements are part of the employee information form.
+
+So I'm just starting writing one CSS using form here.
+
+And just say form C.
+
+One element is matching.
+
+The whole form is maintaining.
+
+It is matching with the whole form inside the form.
+
+So what is the tag name of this particular drop down?
+
+If I look at this what is the tag I'm just clicking on this one.
+
+This upper triangle okay.
+
+So I is my tag name.
+
+So I'm just giving form space.
+
+I now can see four dropdowns are matching.
+
+Exactly.
+
+But again in those four dropdowns I want to select which one, one two and three third drop down I want
+
+to select exactly.
+
+So the third one I want to select.
+
+So again here the index will start from zero.
+
+Uh so this is we here we don't provide any index because CSS won't support any indexing, but XPath
+
+will support the index.
+
+But even.
+
+Though if CSS is not supporting an index, playwright is provided in indexing concept.
+
+So I'll introduce one new method.
+
+Just observe.
+
+So as of now this particular CSS is matching for dropdowns.
+
+So let me use it first.
+
+Go back.
+
+And here after clicking on Pam.
+
+So I'm just trying to click on the drop.
+
+Down right.
+
+So click on the job title drop down.
+
+So this is crucial step clicking on the drop down job title dropdowns.
+
+How we can get we have written uh one locator right.
+
+So page dot locator.
+
+And this is a normal CSS we have written.
+
+So this particular locator of form of I returning for dropdowns for dropdowns.
+
+But which one we want to capture here 1234 third one we want.
+
+So here we have a one playwright method dot enter method enter.
+
+So this is pointing to multiple elements.
+
+Among those elements.
+
+We want to get whichever element you want.
+
+So when I use nth method, the index will start from zero.
+
+So index will start from zero.
+
+You can see returns a locator to the nth matching element.
+
+It is zero based.
+
+So we need to provide index starting from zero.
+
+So accordingly this is the zero.
+
+This is second.
+
+This is the third.
+
+So here I can provide three.
+
+Now this is actually providing the drop down.
+
+So third dropdown.
+
+So what we need to do on this we need to perform the click action.
+
+Dot click.
+
+So this will actually opens the option.
+
+So this will opens or this will open options from the drop down.
+
+Okay.
+
+So this will open all options from the dropdown.
+
+So once you click on this drop down.
+
+So now here the challenging thing.
+
+So how to write a CSS to capture all these options.
+
+So here general methods won't work because yesterday we have seen by using label.
+
+By using a value by using index we have selected options right.
+
+But here and the bootstrap dropdown the methods won't work.
+
+So those methods are available only for select type of dropdown.
+
+So here those methods won't work.
+
+I'll show you how to select option from this dropdown by writing a proper logic.
+
+But before that I want to get all these options from this hidden dropdown.
+
+So to get them first of all I'm going to show you Selector Hub option.
+
+Okay.
+
+So just go to Selector Hub in the selector hub.
+
+Okay.
+
+So let me resize the page.
+
+Yeah.
+
+Now in the selector hub if I look at it this is the dropdown I want.
+
+Okay job title.
+
+So in the selector hub you can see in the right side there are multiple options are there.
+
+So you can see the third option what is you can see the fourth option turn on debugger.
+
+You can see the fourth option called turn on debugger.
+
+So you need to use this option.
+
+So how to use this option I'll tell you.
+
+So whichever uh okay.
+
+So first we need to click on this star node debugger.
+
+As soon as you click on this within five to 10s you need to open this window.
+
+Open this dropdown.
+
+So let me show you.
+
+So just clicking on the turn on debugger and immediately try to expand this window.
+
+And in few seconds your screen will be freezed.
+
+Now you can look at this my screen.
+
+Our screen will be completely freezed.
+
+The options are opened and my screen is completely freezed.
+
+So once it is freezed then go to elements.
+
+Now inspect this drop down options.
+
+You can inspect this.
+
+Now see I want to get Accounts Assistant.
+
+Just click on it.
+
+You can see Account Assistant.
+
+See.
+
+In every div tag there is an option.
+
+So all options are part of div tags only.
+
+There is no option tag in the bootstrap dropdown okay so you can see all options are there.
+
+So if I expand every div tag you can see the Chief Financial officer.
+
+You can see the Chief Technical officer.
+
+So once the screen is got freezed then only you will able to see all these options.
+
+Now by using this can we write a CSS properly to get all these options now?
+
+Yes.
+
+So let us try this.
+
+So if I go back and see uh, this particular box.
+
+Right.
+
+Uh, let's inspect one of the element again.
+
+So I'm just trying to inspect one of the element.
+
+So these are the options account assistant.
+
+And where exactly all these new tags are present.
+
+We need to find out.
+
+So every div is representing one option in the drop down.
+
+So if I go a little bit up you can see something called this is a div tag actually.
+
+So this is a div tag.
+
+And inside this all div tags are there.
+
+So every div is representing one option in the drop down.
+
+So now we need to write a CSS from the parent.
+
+So what is a parent tag is div.
+
+So from the div I'm trying to use something called role attribute role equal to list box.
+
+So I can say role equal to I'm saying list box.
+
+So this is actually matching with what the whole dropdown element whatever the list is there.
+
+So all the options which is in the frame.
+
+Now from this we need to get each and every option.
+
+So in which tag all the options are present in the div tag.
+
+But if you specify just a div tag here 29 elements are matching.
+
+But we want to exactly match with the text, not the whole thing, because inside the div tag.
+
+If I look at here, uh, if I inspect the div tag from the second day, we can see there is one more
+
+tag called span.
+
+Actually, inside the span the value is there or option is there.
+
+So we need to use a span tag.
+
+So instead of writing div tag you can also directly right after div span you can write.
+
+But anyway we are giving the spaces.
+
+So we need to avoid the div tag.
+
+Now if I inspect this C 28 elements exactly matching D2.
+
+Have you seen the difference here?
+
+When I say div tag c we are getting 29 which is also matching with this first one select.
+
+We don't need that, but if you say only span tag C, exactly 29 exact options are matching all 2928.
+
+So this is the CSS we need to use.
+
+So once you have used the CSS go back.
+
+And now once you click on this dropdown we need to capture those options.
+
+How to capture those options.
+
+Capture all the options from dropdown.
+
+So to get them what we can do page dot locator and specify the CSS.
+
+Whichever you capture.
+
+Now store them in a variable okay.
+
+Later we will do some further activity on this options.
+
+Now go back again.
+
+Still our screen is featured right?
+
+If I want to go back again if you want to go back to the normal state, simply you can stop the parsing.
+
+Debugger is the right you need to click on this run button.
+
+Resume script execution.
+
+Once you click on it now, it will come to normal state.
+
+So again, if you try to inspect this element you cannot.
+
+So they're already gone.
+
+You need to refresh the page.
+
+So once you refresh it is already gone now.
+
+So now you cannot inspect because the debugger we have already closed.
+
+So I think still it is there.
+
+So after few seconds it will automatically disappear.
+
+Okay so this is one option which we have.
+
+So using this debugger we can do it.
+
+But there is a prerequisite for this.
+
+So if you are trying to do this using debugger it won't work directly.
+
+So you need to do some settings in the dev tools.
+
+So what are those settings I'll show you.
+
+You need to do that.
+
+You need to go to settings here.
+
+So look at carefully.
+
+So there is a dev tools right.
+
+So how we'll get the dev tools just right click and inspect.
+
+And these are the options in the tab you can see.
+
+Right.
+
+So here the last there is a settings option gear icon.
+
+Just click on it.
+
+And then here you can see Ignore list.
+
+So go to Ignore List under the settings option.
+
+So by default if you look at your browser settings this is enabled by default.
+
+You can check in your browser also.
+
+So by default this option is checked by default.
+
+If this option is checked, the Selector Hub debugger option won't work.
+
+If this option is selected, your Selector Hub debug option will not be working.
+
+And the screen will not be reached.
+
+You need to uncheck this.
+
+This is a prerequisite.
+
+Okay, if you uncheck this then only debugger will work.
+
+Otherwise not so you can cross check this first of all okay, so without setting that option without
+
+unchecking that option, if you start doing using this debugger won't work properly.
+
+This is the prerequisite.
+
+This is one option which we have.
+
+I'll show you once again listen carefully.
+
+So go to settings once again and go back to Ignore list.
+
+By default, this is the state.
+
+Okay, now you try and use the debug option or not.
+
+So let's see how we can use it.
+
+Go back to the kernel debugger.
+
+What I'm doing here is I'm just clicking on this and immediately I try to open this.
+
+Actually our screen should be freezed right.
+
+But it won't be freezed.
+
+Your screen is not freezed.
+
+And what it is saying is saving saying go to dev tool settings, click on ignore list, uncheck content
+
+script.
+
+The same thing we have done actually.
+
+So what we need to do now we need to go to settings and go to Ignore list.
+
+And you need to uncheck this option.
+
+And then you can go back to the kernel debugger and then open this box.
+
+Now it will be freezed and after few seconds now we can see freezed.
+
+After freezing.
+
+Go back to elements.
+
+Now you can inspect whichever way you want okay, so this is the process you have to follow through.
+
+Selector hub.
+
+Suppose if I have don't have a selector hub.
+
+So then how we can do that.
+
+So let me show you now.
+
+So without having selector hub so without having selector hub again we will depend on the dev tools.
+
+Just open window by pressing inspect.
+
+And here there is a tab called sources.
+
+So go to the sources.
+
+And in the sources there is an option called parse.
+
+Here you can see the parse icon pass script execution.
+
+You need to click on this.
+
+So when to when you have to click on this you need to just open and immediately just open the box like
+
+this and immediately parse it again.
+
+Your screen is parsed, automatically parsed or freezed.
+
+Again go back to elements and now we can start inspecting those elements.
+
+All options will be appeared on the Dom itself.
+
+So we can use debugger option from the selector hub.
+
+Or we can go to the sources and you can just go to this option.
+
+And until unless you start running here the screen keep frozen.
+
+So again if you want to come to the normal state you can click on this element.
+
+Or you can just click on this option directly.
+
+Pass in debugger.
+
+You can just try to click on this.
+
+So before freeze the dropdown should show or not.
+
+So dropdown will always display even options.
+
+Also you can see in the UI but those options won't be displayed on the Dom.
+
+That is our problem okay, these options won't be displayed on the Dom until unless you stop it.
+
+So let me show you once again.
+
+So go back to inspect.
+
+Now.
+
+Currently these options won't appear in the Dom.
+
+You cannot inspect them because I already, uh, passed my code.
+
+So you're able to see that.
+
+But if I go back and see it is still running.
+
+But once you refresh the page, the settings won't be available by default.
+
+Okay.
+
+So what you need to do is just refresh it and after refreshing again it is.
+
+We need to just open like this.
+
+And then you need to stop it.
+
+Once you open then you need to stop it like this okay.
+
+Now it has got freezed.
+
+And if you want to stop again, if you want to come to normal state again, click on this arrow mark.
+
+Then again come to the normal state okay so the freezing the screen is important guys.
+
+Whichever option you use doesn't matter.
+
+The screen should be freezed.
+
+Then only you will be able to get these options from the Dom.
+
+Otherwise not so try to use.
+
+These are the two techniques.
+
+If Selector Hub is not working then you need to go directly.
+
+Go to sources and open the box and just pass for few seconds.
+
+And once you return the proper locator and you can stop it.
+
+So after the freezing you cannot do anything except the dropdown okay, because you need to come back
+
+to the normal state.
+
+Then only you can work with the drop down.
+
+So once you started freezing, you just capture the CSS for those options.
+
+Once you capture the CSS, then you can come back to the normal state.
+
+So that's the procedure.
+
+But once you freeze the screen you won't do anything.
+
+Any action you cannot perform on the UI.
+
+Okay.
+
+So why you ask why we are freezing the screen?
+
+Just getting the locator.
+
+Proper locator from the Dom.
+
+That's it.
+
+Once you get the locator, then you can stop it and then come to the normal state and then continue
+
+with the drop down.
+
+That is the procedure okay.
+
+Right.
+
+So now we have written CSS for what all the options.
+
+We captured all the options from the drop down.
+
+So now we will proceed to do further actions.
+
+How we can count the number of options.
+
+So I want to count the number of options how we can count.
+
+So take this options and we can use one method called count.
+
+So this will return the number of integer value.
+
+But we cannot assert that value.
+
+So to assert the value, we need to write another type of assertion.
+
+So this is simple count right.
+
+So I can just print the count equal to.
+
+And then you can print them.
+
+So I can say print number of options.
+
+In the drop down simply say count.
+
+So it is just for printing purpose.
+
+But if you want to validate the count then you need to add a validation part.
+
+So we can use expect.
+
+Take all the options because options are what locators only right options.
+
+Yeah.
+
+Now can you tell me the method how we can verify the count of this options.
+
+What is the assertion for this count.
+
+So we have done many many times.
+
+Can anyone tell me what is the method to find the number of options.
+
+Yes.
+
+Dot to have count how many times we have used.
+
+Right.
+
+So this is our session for counting the option assertion for counting the option because we don't have
+
+a value assertion.
+
+So we cannot put any assertion on this counter.
+
+So we need to put this method on the option.
+
+So this is the assertion right.
+
+Perfect.
+
+Now let us try to run till here.
+
+So whatever we have done so far.
+
+So what I'll do is after submitting this, I will try to wait for few seconds so that we can see all
+
+the options properly.
+
+Page dot wait for timeout.
+
+I'll just wait for three seconds.
+
+And also here I'll try to wait for three more seconds.
+
+So let's run this test.
+
+So I'm just setting the header option here.
+
+Hyphen hyphen header.
+
+And then apply say okay now I'm running this test.
+
+So we just completed the login.
+
+And then we have captured all the options from the dropdown.
+
+And then we have answered them.
+
+Okay.
+
+Yeah.
+
+So now we got some error.
+
+So let us see.
+
+What is this.
+
+Click on Pam and type error.
+
+You can see locators assertions dot two have counter and one missing required positional argument counter.
+
+Okay so we have done some mistake in the counter.
+
+Yeah.
+
+So we have missed it.
+
+The count we are expecting right.
+
+We need what is the count we are expecting.
+
+We have to specify that.
+
+So we already counted here right.
+
+So the same parameter we can pass because here we expected some count.
+
+So whatever the count we are captured here the same value we are passing.
+
+But if you already aware of how many counts how many values we have that hard coded number, let's say
+
+28, 29 are there that you can pass it or dynamically.
+
+If you want to pass, you can get the count to dynamically.
+
+Then that variable you can pass it here.
+
+So this is another way we can do it.
+
+So not all the dropdowns options will be hidden.
+
+Okay.
+
+Some bootstrap dropdowns options you can still see in the Dom, but some dropdowns you won't see.
+
+Okay, now I can see my session has got past.
+
+So let me tell you something guys.
+
+So don't confuse here.
+
+So I'll tell you there are multiple dropdowns right?
+
+So let me just categorize them so that you won't have any confusion dropdowns.
+
+So first type of dropdown is what selector dropdown that we have seen yesterday.
+
+Single select or multi select whichever.
+
+So whatever the dropdowns have seen in the previous class they are called selector dropdown.
+
+So these selector dropdowns are having select tag okay.
+
+These all selector dropdowns are having selector tag.
+
+So if you have such type of drug terms you can easily handle them.
+
+Because we don't have any problem with options.
+
+Everything will be displayed on the Dom everywhere.
+
+Another type of drop down is called bootstrap drop down.
+
+Okay.
+
+So what is a bootstrap drop down.
+
+So it is just like a normal drop down only.
+
+But what developers will do is the developer will add something on top of this normal drop down to make
+
+visibility like a more attractive.
+
+So the design, the web elements in more attractive way in the web pages.
+
+For that, they use this kind of technology to design the elements.
+
+So bootstrap dropped down.
+
+Most of the times you don't see the selected.
+
+Instead of that you can see div, tag div, or sometimes you can see button tag also.
+
+Okay that's a major difference.
+
+And here in the selector tag every option will be embedded with the option tag okay.
+
+Options are embedded in option tag option tag every option or option tags.
+
+Remember this okay, every option embedded inside the option tag.
+
+But in the bootstrap options also embedded in the div tag okay.
+
+So options are embedded.
+
+Inside the div only.
+
+So div tags inside the div tag.
+
+So you can easily identify.
+
+So which one is a normal search dropdown.
+
+Which one is a bootstrap dropdown okay now it is clear.
+
+Now there is another type of dropdowns called hidden dropdown.
+
+Hidden dropdown means what.
+
+In this dropdown options are hidden from the Dom.
+
+Hidden from the Dom, not on the UI.
+
+In the UI you can see the options, but you cannot see those options in the Dom.
+
+So that particular dropdown is called hidden dropdown which is hidden dropdown okay.
+
+Now whatever dropdown currently we are handling it is Satisfying the both.
+
+The thing because it is a bootstrap dropdown because it is having a div tag.
+
+Also the options are hidden from the Dom.
+
+So this is also hidden dropdown.
+
+So it is satisfying the both the properties.
+
+So that's the reason I'm taking this dropdown.
+
+So now you understood my point.
+
+Select the dropdown is completely different.
+
+So sometimes if you look at the only bootstrap dropdown sometimes still you can see the options in the
+
+Dom.
+
+You can see some bootstrap dropdowns but still you can see the options in the Dom in certain dropdowns.
+
+But some dropdowns you may not see.
+
+The options in the Dom depends on how the developer is designing the page.
+
+Okay.
+
+So displaying the options on the Dom is optional.
+
+Again, sometimes it may display, sometimes it may not display.
+
+Depends on how the developer is designed.
+
+The page.
+
+Okay.
+
+Even it is a bootstrap dropdown or not.
+
+If it is a not a bootstrap obviously it's a select option.
+
+Definitely those options will be displayed on the web on the Dom, but a bootstrap dropdown is optional.
+
+It may display the options or it may not display the options.
+
+Vice versa.
+
+Okay, so currently this drop down whatever we are handling which is supporting both actually.
+
+So it is a bootstrap and also hidden drop down both okay.
+
+All right.
+
+So now come back.
+
+So we have put one assertion on the count.
+
+And then we will proceed further.
+
+So what else we can do here.
+
+Now I want to print all the options.
+
+So we have captured all the options right.
+
+So let's print them.
+
+Print all the options which we have captured okay.
+
+So we have already captured all the options into this variable.
+
+Right.
+
+So to get the text of all these options how to get it text of all the options, all text contents.
+
+Right.
+
+So just print options dot all text contents options dot all text content, so this will give you all
+
+the options from the drop down.
+
+I'm just printing all the options from the drop down.
+
+All the options from the drop down.
+
+Just printing them.
+
+Okay.
+
+So let's see.
+
+So I see index not options which are hidden index.
+
+What is that.
+
+Can you repeat.
+
+No, no the options are hidden from the drop down itself.
+
+So as soon as you debug your option is opened then only you can see them in the drop down actually.
+
+So here all index also won't work okay.
+
+So here first of all that method itself is won't work.
+
+So yesterday from the normal selector box or normal selector drop down we have used one method called
+
+select option of what select option of what label.
+
+Then we have used value and by using index.
+
+Right.
+
+So first of all, this method, whatever I'm using, this itself is not supported because there's not
+
+a selector drop down.
+
+If it is select dropdown we can use this and we can pass index.
+
+But that is not the normal dropdown.
+
+So even we cannot directly pass index or label or value okay.
+
+Don't compare both.
+
+So both are totally different.
+
+So here yeah if you want to capture individual option element then you can pass an index.
+
+That's a different story I'll show you in the next example.
+
+Hold on.
+
+So this is the first capture all options.
+
+And we have successfully printed all the options by using what all text content.
+
+So basically this all text content will return the list.
+
+So that list contains what all the option text.
+
+So let us run this till here we'll go step by step I'll show you all the combinations one by one.
+
+Now launching the page.
+
+And login And then go to Pam.
+
+And now it is open.
+
+Yes.
+
+Now you can see we got some options here.
+
+See, these are the options from the drop down.
+
+You can look at here.
+
+So these are the different options from the drop down we capture from this.
+
+And number of options in the drop down is zero.
+
+It is saying why it is giving zero.
+
+We need to put some weight there.
+
+So um it is not properly captured actually.
+
+Yeah I think the options have captured from another drop down.
+
+Just hold on.
+
+So we just click here right.
+
+So after clicking on this just wait for few seconds here.
+
+Just put some time.
+
+Yes.
+
+Uh zero sorry.
+
+It should be two guys actually.
+
+Okay.
+
+Because we are handling the job title.
+
+So this is wrong which we given to actually Right job title is what to this is A012.
+
+Yeah that's correct.
+
+So here we pass it to uh we can wait for some time here.
+
+Then options will be listed.
+
+Capture because it is not giving count actually.
+
+So I just put some wait and then it is able to capture all the options.
+
+Then it will properly give the count.
+
+Okay, let's run it once again.
+
+So this page is more dynamic.
+
+Now color is got changed.
+
+Yeah.
+
+So now yeah it is successful.
+
+Click on the proper drop down job title.
+
+Yes.
+
+Now.
+
+Yes.
+
+Now you got the exact 27 options and all of them printed in the form of list.
+
+So till here everything is fine.
+
+So now I want to capture each and every value one after another.
+
+By using looping statement we can extract one after another.
+
+So let us write a looping statement.
+
+So here you can just print all the options texts one by one using loop.
+
+Okay.
+
+So how we can do this.
+
+You can say for I'm writing one index print I in because we already counted the range.
+
+Right.
+
+So oh sorry we have already counted number of options here.
+
+We have a counter.
+
+Can we use that count?
+
+Instead of using range or inside the range function we can use this counter.
+
+So take this because count is what value actually is.
+
+Right value.
+
+So if you want to specify the value use range I in range of option counter sorry counter.
+
+So what is the value of the count 28.
+
+So from the 28 first it will store in I.
+
+Second round two I value become two.
+
+Third round I value three.
+
+So how many times this will repeat?
+
+28 times it will repeat.
+
+Now this is important.
+
+So it will just return.
+
+The number count is 28.
+
+So when I say 28 what is the range from 0 to 28 or 1 to 28.
+
+Range function start from 0 or 1.
+
+Do you guys remember range function start from 0 or 1.
+
+Count from zero.
+
+So 28 count is this.
+
+It will read one by one.
+
+So it is just return the number.
+
+What is I contains I contains only number.
+
+So by using that number you can consider that I as an index.
+
+Now.
+
+So we already captured all the options right.
+
+So take this options dot options dot I'm using n.
+
+We cannot directly use options of I okay.
+
+This is not correct.
+
+We cannot use like this because option is what options are the elements group of elements.
+
+All options are there in this variable.
+
+So we cannot directly pass index like this.
+
+So from the options which option you want to get in the end of I.
+
+Because here options is what which contains the elements not the text.
+
+Understood.
+
+My options is what options are the elements.
+
+See if I look at here all the options we captured into one variable.
+
+And then we have counted them.
+
+And also we captured the text all options text from the options.
+
+But what is an options here.
+
+Options is a group of elements.
+
+So from the options we are getting the first element.
+
+And again if we want to capture the text of that element how we can capture dot text of single element
+
+text of group of elements.
+
+We use all text contents.
+
+Now I want to text of single element.
+
+What is the method.
+
+Text content.
+
+Simple okay.
+
+Text count.
+
+So this will actually return the text so that I'm printing print options dot text contents.
+
+So after completion of this loop, every time I value keep increment one by one and it will print 28
+
+options.
+
+So this is one way.
+
+This is another way using looping statement.
+
+What is the difference here.
+
+Get all text contents method.
+
+Return all the option text in the form of list.
+
+But here we can print everything in individually so one after another, right?
+
+Let's run it now once again.
+
+And now successfully admin login.
+
+Perfect.
+
+So if I look at this all options are successfully printed one after another okay.
+
+So now the final thing.
+
+So far we have just seen few options.
+
+What is the main action we have to do on the dropdown?
+
+So how to select the option from the dropdown.
+
+So this is a bootstrap dropdown.
+
+So we cannot use select options.
+
+In the previous class we have used one method for normal selector.
+
+So what is that one select option.
+
+Method is there.
+
+But this time we don't have that method because this is a bootstrap dropdown.
+
+So if you don't know count in advance you need to find the count.
+
+So we have already find out the count here.
+
+There's a prerequisite.
+
+So here we have already counted.
+
+So after capturing all the options we have counted storing in one variable.
+
+So that variable we are using it.
+
+So if you don't know count first we need to count it.
+
+Then only you can start retrieving the options.
+
+Okay.
+
+Right.
+
+So now we want to select the option from the dropdown.
+
+So that is the final action.
+
+So how we can do that?
+
+So what if we don't know?
+
+Count in advance.
+
+See, this is a statement I have written for count.
+
+Have you looking it or not?
+
+So here this is the statement.
+
+So I have captured all the options from the drop down.
+
+First of all this is a locator for the drop down options.
+
+Capture all the options into this variable.
+
+By using this options I have counted them dynamically, so this will give you how many options are there.
+
+This is a prerequisite until.
+
+Unless you know this count, you cannot get it.
+
+So this is the procedure to get the count I have written them get the count of options okay.
+
+So once you get this you can use this count either in the expectation here in the session and also to
+
+get the options.
+
+That's the prerequisite okay.
+
+Now So what is the final action?
+
+What we need to do.
+
+We need to select the option from the drop down.
+
+So that's the main important here.
+
+Select option method is not there.
+
+But what we need to do now we need to again get each and every option and compare with your expected
+
+one okay.
+
+So now select or click on specific option.
+
+So again same looping statement we have to use.
+
+But here we need to change the logic.
+
+So we're getting this element instead of writing the text content.
+
+So this is the text content right.
+
+Options dot and dot text content.
+
+So here we instead of printing we have to just store that in a variable called text okay.
+
+Now we need to compare this.
+
+So whichever the option we want to select from the drop down we need to compare this text with the dropdown
+
+text equal to.
+
+So now I want to select something called automation tester.
+
+This is the value I want to select automation tester.
+
+Okay.
+
+So you can just put colon.
+
+So if a text equal to automation tester.
+
+So then what we should do now we should take that option.
+
+So from the same options same element in the phi dot click.
+
+So when we have to click if the text is matching automation tester as soon as you click do you want
+
+to compare the next value.
+
+No.
+
+We need to break the loop.
+
+So break the statement.
+
+So this is a looping statement we need to write like this.
+
+So first time it will get one.
+
+And get the first element.
+
+Capture the text of the first element.
+
+Compare it.
+
+If it is equal it will go and click.
+
+If it is not equal, then again go up and get another element like this.
+
+This loop will repeat for all the options, and wherever the match is successful, that option will
+
+be clicked.
+
+Okay, so this is how it will work.
+
+So let's go and see how we are going to select.
+
+So also I will put some weight here uh so that we will see whether this automation tester value is selected
+
+or not okay.
+
+Right.
+
+So now I'm running it.
+
+Okay I think it is not properly selected.
+
+So let us try.
+
+Once again it is not clicked.
+
+it.
+
+Actually it is not selected automation tester.
+
+So I'll tell you what is the reason.
+
+So instead of text content we will try to use inner text.
+
+Inner text.
+
+So I'll tell you the difference between inner text and text.
+
+And inner text means inner underscore text.
+
+So the next example I will discuss what is the difference between inner text and text content okay.
+
+So let's use inner text instead of text content.
+
+So here we just use text.
+
+Content is successfully printed all the options.
+
+But at the time of comparison it is not happening.
+
+The proper comparison is not matching actually.
+
+So that's the reason it's not selected.
+
+So after execution, I'll show you what is the difference between text content and inner text.
+
+Let's run it once again.
+
+It should select automation Tester if the value is present in the drop down.
+
+Okay, actually it is selected, but somehow it is not able to see.
+
+So text options dot inner text.
+
+Okay.
+
+Let us print here.
+
+Are we getting text or not first of all.
+
+So before starting so that we will know exactly it is matching or not okay.
+
+So if automation tester is not there then it won't select.
+
+We will check it once it is there.
+
+Actually you can see here there are two options are there.
+
+So let's automation tester let us write this properly.
+
+Just go back and check once again text equal to.
+
+If text equal to automation tester.
+
+So then options dot n dot click and then break.
+
+So that is fine I don't have any issue.
+
+Okay, so let us comment this for now and let us run one more time.
+
+So if I use the text content you have to use a strip.
+
+But for inner text we no need strip.
+
+I'll show you when and what where we need to use strip.
+
+So options dot phi dot click and then immediately we'll be okay.
+
+Sorry.
+
+So I'm just trying to print actually what is the text option.
+
+Um.
+
+Option to be selected.
+
+So let us check what is the value you are getting here option to be selected.
+
+I'm just printing it okay.
+
+Option to be selected is text so that we will see what is the text.
+
+It is returning accordingly.
+
+It is matching or not.
+
+We will check it.
+
+And also I will write here.
+
+Something called matching successful.
+
+If match is successful then only it will enter inside the if condition.
+
+So I'm writing matching success.
+
+Okay.
+
+There is some logical issues.
+
+Okay.
+
+So you can see every time we are getting all the options one after another account assistant are you
+
+getting any automation tester inside this?
+
+I think I don't see automation tester in these options.
+
+Did you see anywhere automation tester in this?
+
+You can see all the options are displayed except that automation tester.
+
+Okay so let's try another one finance manager.
+
+And then we will see.
+
+Okay so maybe sometimes the same session won't be open okay.
+
+This is when you run the automation through automation test.
+
+Even though it is using admin admin 123, it may not see the same options because this is the open source
+
+application.
+
+Many people accessing Relaxing parallelly.
+
+So on the UI we are able to see here.
+
+But when you're launching the page through our automation, you may not see the same options.
+
+So again, these options are more dynamic.
+
+So I'm just change this value finance manager.
+
+And then we will see in selecting or not.
+
+Yeah.
+
+Now you can see finance manager successfully selected.
+
+And after five seconds it is exited.
+
+So matching success finance manager has got selected.
+
+Okay.
+
+So this is how we can simply select the option from the bootstrap dropdown.
+
+So these are the options which we have currently.
+
+Okay.
+
+So now when we can use text content when we have to use inner text.
+
+And what is the difference between text content and inner text?
+
+So I'll show you now in the next example.
+
+So everybody is clear so far.
+
+So how to handle bootstrap drop down and how to capture the CSS for the hidden elements.
+
+That is important.
+
+That is a challenging thing okay.
+
+So even if you go to this, uh, some web pages you can see the hidden elements.
+
+Let's go to Flipkart page I'll show you them.
+
+So in the Flipkart page this is my search box right?
+
+So if I just type something let's say I'm typing something called smart.
+
+You can see these options.
+
+And if you want to inspect these options they cannot display in the Dom.
+
+So these auto suggested options are there.
+
+Right.
+
+So these options won't display on the Dom if you try to inspect one of the option let's say I want to
+
+inspect this smart TV.
+
+As soon as you right click on this it is disappeared.
+
+It is disappeared.
+
+So now we want to capture these options.
+
+So for that again we have to use debugger option.
+
+So to do this again what we should do we can just right click go to inspect.
+
+And even if you don't want to use Selector hub what we need to do just you can just any browser you
+
+can use.
+
+Okay.
+
+So I'm just saying inspect.
+
+This is my browser.
+
+So my Dom is coming in the right side.
+
+Even you can see the Dom in the right side.
+
+You can see all the options are available here.
+
+So you need to go to sources.
+
+Do you see sources here anywhere.
+
+It should be actually.
+
+So in the Chrome browser you can see the sources actually here also it should come okay.
+
+Yeah here it is.
+
+Can you see.
+
+Source is somewhere here.
+
+Search recorder.
+
+Uh no.
+
+No, I think this is my edge browser.
+
+You can try on the, uh, Chrome browser.
+
+So if as soon as you type something these options you cannot directly inspect even these options won't
+
+display on the Dom.
+
+So you need to freeze the screen.
+
+Then it will be like this.
+
+And then you can inspect all the options.
+
+So I'll give this as an assignment.
+
+You guys can try this okay.
+
+So this is this is auto suggest.
+
+This is the drop.
+
+This is also drop down we can say but auto suggested drop down.
+
+And if you inspect the search box I can simply say as an input element input box.
+
+But when you type something it is giving all the options like this.
+
+You can say mobile it will auto suggestion.
+
+So these are dynamic.
+
+So you should be able to capture all of them.
+
+And after capturing all of them you can count how many suggestions are displayed.
+
+And then we can click on one of the option, whichever you based upon your choice and accordingly it
+
+will display all the details.
+
+Okay.
+
+So from the drop down, if you want to print the selected value, you can use one method called input
+
+text.
+
+So there is a method called input text.
+
+Here I have introduced in yesterday class.
+
+So once you specify the drop down and you can use input value.
+
+Sorry not input text input value.
+
+So this will actually give the value which we have selected.
+
+I'm not sure for the bootstrap drop down.
+
+We'll see once again.
+
+So what is our drop down here.
+
+The drop down element we have already captured.
+
+So where it is.
+
+So this is the drop down actually.
+
+Right.
+
+So let me capture this.
+
+So let us use.
+
+So this is our drop down input value and selected value.
+
+I'm just printing the selected value here.
+
+Okay.
+
+We'll see I'm not sure about this uh bootstrap dropdown but select a drop down normal selector dropdown.
+
+We can get it.
+
+So what is the value we captured.
+
+It's taking some time.
+
+So let me rerun once again sorry this is the one I want to run.
+
+Yeah.
+
+Okay, so yeah it is returning some error so we cannot get it.
+
+So page dot locator input value we cannot get.
+
+So this you can use with the normal selector dropdown but in bootstrap dropdown.
+
+So this method won't work.
+
+And you can try the same thing for normal dropdown.
+
+Okay.
+
+This won't work.
+
+Okay.
+
+So this is all about the dropdown.
+
+So I'll give some assignment on dropdown.
+
+You guys can try.
+
+And after that the next concept we will discuss the differences between few methods actually.
+
+So let me write down here.
+
+So there are few methods for integer perspective.
+
+They are very important.
+
+So let me share something.
+
+So these are the methods I'll give the notes later.
+
+You guys can go to them.
+
+So in a text versus text content.
+
+Another method is all inner text versus all text contents.
+
+And there is one more method called all.
+
+I'll discuss about this separately.
+
+So in perspective these are very important in text and text content.
+
+Both are doing the same job.
+
+But there is some difference.
+
+And all inner text versus all text contents also doing the same job.
+
+But there is some difference we will try to understand.
+
+So most of the training applications or latest trending applications are mostly the developers are using
+
+bootstrap dropdowns guys.
+
+Okay.
+
+All AngularJS applications are currently people are developing.
+
+So most of the times you can see bootstrap dropdowns.
+
+So you need to handle them properly.
+
+Even if you go and see the e-commerce applications or any application CRM applications, most of the
+
+times you can see bootstrap dropdowns.
+
+They are more attractive and more interactive.
+
+So that is the main thing.
+
+They're using something called angular JS technologies at the back end side.
+
+So they want to make the elements more attractive.
+
+So from the development perspective there are so many advantages are there for them.
+
+So select underscore option is one of the method which we can use to select the option from the dropdown.
+
+Normal selector dropdown.
+
+So in the last class I have shown you that method select option.
+
+There is only one method which we have.
+
+We can use select option along with the label value index for normal select options.
+
+But bootstrap dropdowns we don't have such type of options.
+
+We need to write a logic for that.
+
+We need to write a proper CSS for all options, and accordingly we will able to capture the options
+
+and get each and every option and whichever is matching, you can select that option by using click
+
+method.
+
+There's only one option click method.
+
+We can select the option if it is a bootstrap drop down.
+
+Okay.
+
+So let's go with this inner text and inner inner text and text content.
+
+All inner text and all text content.
+
+And we will see all method later.
+
+So very important interior perspective because it seems very similar in text and text content.
+
+Even all inner text and all text content also very similar.
+
+So we have also used this method very many places.
+
+Text content.
+
+We have used all text contents.
+
+Also we have used.
+
+So if you want to get the text of the element we use text content.
+
+Similarly, if you want to get the text of multiple elements or group of elements, then we go for all
+
+text contents.
+
+Alternatively, we can also use inner text.
+
+All inner text also.
+
+And also most preferable methods are.
+
+Inner text.
+
+All inner text.
+
+So why they are preferable I'll tell you.
+
+So first let us understand the differences and then we'll come to the conclusion.
+
+So which one is more useful in our automation.
+
+Go back and create new Python file.
+
+Test underscore and I'll name it as a playwright.
+
+You can say shortcut.
+
+So p w methods okay.
+
+So to demonstrate this quickly I'm just going to use one application here.
+
+So before that let me import and dev test underscore comparison.
+
+Of methods taking page feature.
+
+Page dot go to.
+
+So I'm trying to use one application here another e-commerce application which you already used earlier.
+
+Take this Okay.
+
+So I'm also trying to open this application.
+
+Okay.
+
+So now let us see what are the differences between these methods.
+
+So before discussing the differences now I want to capture titles of all these products, titles of
+
+all the products.
+
+Or I want to locate all the product titles.
+
+So let us inspect one of the option or one of the title, and we'll write one CSS selector.
+
+And if I look at here uh so the anchor tag is having actual title.
+
+This is holding inside the H2 which is having class attribute.
+
+So the class title is a common for all the titles.
+
+So I just try to use this class product title.
+
+So how to use class in CSS dot dot representing the class.
+
+Now exactly it is pointing all the titles of the products.
+
+So let us capture all the titles into a variable here.
+
+So I say page dot locator specify them.
+
+So this is actually returns all the titles.
+
+Or we can say products.
+
+It will return all the products.
+
+So how many products are there in the home.
+
+Page six products is returning totally six products.
+
+Okay.
+
+Go back and say six elements.
+
+So six products are there now.
+
+So the first thing is the difference between.
+
+These two.
+
+So inner text and the text content.
+
+So in the text versus text content so practical I'll show you you can easily understand about this.
+
+See we already captured all the products.
+
+Right.
+
+So from the products from the products I want to capture the first product title, first product.
+
+How to access the first one?
+
+In the previous example I have shown you.
+
+So we already captured all the products.
+
+Now we want to access the first one n dot n.
+
+So first product, second product whichever.
+
+So here n will start from zero right.
+
+So zero.
+
+So I want to capture the second one let's say 14.1in laptop or some other thing.
+
+Whichever you want you can I want select this one.
+
+Then you can start with the one.
+
+You can also give zero one to up to six up to you.
+
+So whichever you want you can give so nth of one.
+
+And if you want to capture the text text the title products are contains all the titles in the form
+
+of elements in the form of locators.
+
+From that I'm capturing the first element.
+
+From that I want to capture the text.
+
+So here I'm using inner text.
+
+See the difference?
+
+I'm using inner text so that I'm going to print.
+
+So print products dot n I in the text.
+
+Same thing I'll repeat with the text content.
+
+So instead of in text, I'm using text content.
+
+Now we'll see the difference.
+
+Okay so here I'm just writing using inner text.
+
+Using inner text I'm printing the value.
+
+And here using text underscore content printing the value okay.
+
+So now we'll see the difference between these two.
+
+So I'm just going to run it hyphen hyphen headed mode apply okay.
+
+And then run it.
+
+See by seeing the output you can notice what is the difference between text content and inner text.
+
+Yes.
+
+Now you can look at this when I say using in a text, it is exactly capturing the value.
+
+When I use a text content, there are some spaces before and after.
+
+After there is no space, but there are some spaces.
+
+Actually there are some spaces before the value, but if you capture the inner text using inner text,
+
+there is no space before and after.
+
+This is exactly capture the value, but the text content is returning the same value, but along with
+
+some spaces.
+
+So sometimes what happens is if I look at this element, inspect the title.
+
+This is the title.
+
+Sometimes there will be some hidden characters, some spaces right and left side.
+
+So when I use a text content, what will happen?
+
+It will also capture that information.
+
+Okay.
+
+But if I use inner text it will actually capture the information exact value you will get.
+
+That is the difference between text content and inner text content.
+
+Okay, so currently we don't have any special characters here, so text, content and text both are
+
+returning the same thing.
+
+But there are some hidden things out there that we are not able to see here.
+
+But when you get the multiple options, you will see those options.
+
+You can see the hidden items.
+
+So you can look at this.
+
+This is a inner text.
+
+This is a text content.
+
+So inner text will return actual text whereas inner text content returns.
+
+Inner text returns content with.
+
+Special characters and spaces.
+
+So that's the reason.
+
+If you want to avoid these special characters and spaces, we can use strip method along with the text
+
+content.
+
+Okay so this is a one difference.
+
+So what I will do is I will try to get them uh, for all the products because we captured all the products.
+
+So I want to get the titles of all the products using inner text.
+
+And also I want to get the titles of all the products using text content.
+
+So then you will see the difference.
+
+So what I'm going to do is I'm just commenting this.
+
+Let me write a looping statement then.
+
+So we already captured the products.
+
+How we can count them products dot count.
+
+So this will actually give the count.
+
+So if you know the count we can start writing the looping statement for I range of count for I range
+
+of count in in range of count.
+
+And inside this again I'm using the same thing, same statement.
+
+I'll keep inside this.
+
+Inside this for loop.
+
+So I'll put this later.
+
+So here using inner text I'm trying to print the titles.
+
+I think one more bracket is needed.
+
+No.
+
+Just print.
+
+Yeah.
+
+So products dot inner text.
+
+So this I will comment for now.
+
+Because if you try to capture multiple elements then you will see the difference.
+
+Okay I'll put both the things but I will comment the first one.
+
+Actually this I will comment first.
+
+Let us start with the inner text and then I will come to the text content okay.
+
+So let's comment this right.
+
+So I've just put this count.
+
+And now this time I want to read each and every product.
+
+So this I we have to pass inside the N because every time I will keep incrementing.
+
+Right.
+
+So text content I'm just getting only the text content and then you will see how we can print this.
+
+I'm using text content.
+
+Remember this or else you can use some other variable or else you can say product underscore name.
+
+And then you can use print print product name okay.
+
+So now just observe.
+
+So we can just remove this.
+
+We will put this later.
+
+So I'm just getting each and every count number.
+
+And then accordingly I'm just getting the element product element and getting the text content storing
+
+into variable and then immediately printing it.
+
+Now you can see the difference I'm using inner text here.
+
+Text content.
+
+So first we have started with the text content.
+
+See the difference.
+
+See here.
+
+The first product is displayed.
+
+But there are lot many spaces are there.
+
+And between product to product.
+
+Also there is a lot of space you can notice here and before also there is a lot of spaces.
+
+So this is the output of the text content.
+
+You just notice here now, instead of text content, I'm trying to use inner text and see the difference.
+
+So I just comment the first one and instead of text content I'm using inner text.
+
+See, when I use text content what happens?
+
+It is printed the content.
+
+But there are a lot of spaces and special characters in invisible characters are there.
+
+But when you use inner text exact text values, it will capture.
+
+See this?
+
+This is the exact output we want.
+
+There is no special spaces, no hidden characters, nothing.
+
+So it will actually return the plain text of all the elements.
+
+That is the difference between text content in a text.
+
+Okay, but still I want to use a text content, but I want don't want any spaces or any hidden elements
+
+or any hidden characters.
+
+Then what you should do is you should apply strip method.
+
+Okay.
+
+We should apply strip method.
+
+How to apply it?
+
+Simple.
+
+So I just comment here at the time of printing this product names okay.
+
+Gypsy strip.
+
+So there is a method called strip s t r s t.
+
+R p okay.
+
+This is a function which we have.
+
+So when I use this function it will strip all the hidden characters spaces and everything.
+
+So now you will get the output exactly similar to inner text.
+
+So let us run it and see.
+
+It will remove all the special characters hidden elements.
+
+Nothing.
+
+So now we can see the output.
+
+It is exactly the same way how we got from inner text.
+
+Okay, so the text content will return the text along with the hidden character spaces and everything
+
+is included, but if you want to avoid them, you have to use strip function along with this output.
+
+But if I use inner text, you will directly get the text values complete text values without having
+
+any spaces or hidden characters.
+
+This is the difference.
+
+Is this clear?
+
+Everyone, please confirm in the chat box the difference between inner text and text content.
+
+So whenever you are using text content, it's better to use a strip function along with the text content.
+
+So instead of using two functions directly, go with the inner text.
+
+That is a better option every time.
+
+Okay, so same difference is applicable for all inner text.
+
+All text contents.
+
+All inner text.
+
+All text content.
+
+Same difference is applicable.
+
+Okay.
+
+So now let me show you how we can differentiate all inner text versus all text contents.
+
+Same difference is Indifference is applicable.
+
+Next one all inner text versus all text contents.
+
+Again.
+
+So we have captured the products.
+
+I'm using the same thing products.
+
+I want to capture the text of all the products.
+
+Then how we can capture all text contents.
+
+This is a common method.
+
+Most of the time we have already used right?
+
+So from the single element, if you want to capture the text, we use single text content.
+
+And if you want to capture text contents of multiple products or multiple elements, then we have to
+
+use all text contents.
+
+So what this will return actually it will actually return the list of product names product underscore
+
+names list.
+
+It will return list collection.
+
+If I just print here product names and printing I'll comment this for now okay.
+
+So Mhm.
+
+Okay.
+
+We are using this product information.
+
+Product names.
+
+Can we print like this product name so directly.
+
+Um all inner text products dot on inner text I think indentation is not correct.
+
+Just a moment.
+
+It should be here okay.
+
+So now we capture the text contents of all the products into this variable.
+
+I'm just printing them.
+
+Later I will show you all inner are all inner text contents.
+
+So let me run this first.
+
+So whenever you use all text content, obviously the special characters spaces, everything is included.
+
+Now you can look at the output.
+
+See before this actual text there are lot many things are there is one new line is there.
+
+And again there are some multiple lines.
+
+Spaces are there.
+
+This is another product I can see this is another product between them.
+
+There are a lot of lines differences there.
+
+So it is captured everything along with the spaces and hidden characters.
+
+So instead of this, if I use uh, instead of use instead of all inner text, instead of using all text
+
+contents, I'm using inner text, all inner all inner texts.
+
+So again same difference.
+
+All inner text.
+
+So this will actually this will actually print all the product names properly.
+
+So I can just comment this.
+
+Now you can see the difference.
+
+Now you will get the exact values in the form of list.
+
+Okay so something wrong.
+
+Product names equal to all inner text.
+
+So I think the method is not correct.
+
+Sorry.
+
+This method.
+
+Uh.
+
+Something wrong?
+
+All inner underscore text spelling mistake.
+
+So, do we have a products here?
+
+Yes.
+
+Products dot all inner text.
+
+So this will actually returns the product names.
+
+And then I'm just printing the product names.
+
+Okay.
+
+Let's run one more time.
+
+Something wrong.
+
+We are getting this output from somewhere else.
+
+We have already commented this.
+
+Okay, so we will do one thing.
+
+Just a second.
+
+I'm just running once again.
+
+Let's see.
+
+Yeah.
+
+So now we can look at that output.
+
+So this is the actual text.
+
+There are no slashes right.
+
+Previously you can see slashes when I use alt text contents.
+
+And this is the second one.
+
+Third one.
+
+Fourth one.
+
+Exact text is returned.
+
+Now I'm just again I'm putting all text contents and run it once again.
+
+And when I use alt text content, it is also returning some spaces along with the lines.
+
+And both are returning the list only so you can look at this.
+
+So before putting this title there is a space here and the lines and spaces are added, right?
+
+So have you noticed the difference between these two?
+
+All text contents all in text, but both are returning the list collection only, so both are returning
+
+the list collection.
+
+But the difference is all text contents return the list along with the spaces and hidden characters,
+
+but all in a text will actually return the text, and this is applicable for group of elements and the
+
+text content in the text is applicable for specific element.
+
+Okay.
+
+But again if you want to use all text contents still I want to use, but I want to avoid hidden characters
+
+and spaces and all.
+
+So then how we can use it?
+
+We need to apply script.
+
+Operator.
+
+So what I can do is.
+
+Before printing.
+
+So let us keep up here.
+
+So still I want to use text contents.
+
+But my requirement is I want to avoid the hidden characters and spaces.
+
+So before printing this product names before printing this product names you need to trim all the spaces
+
+and lines.
+
+So for that what you can do is you can use one list collection and use for loop inside this for use
+
+one variable called text inside this Us product names, and from the product names, it will read each
+
+and every product name into this text.
+
+And after that, getting into the text, we have to strip it.
+
+So to strip it again use the same variable text to dot strip a strip right after stripping, then store
+
+them in a variable so products products I can say product names, trim and just giving some different
+
+name.
+
+So now you need to print this.
+
+Actually I can put this here.
+
+Now you need to print this next line.
+
+Just print products names trim.
+
+That's it.
+
+So this is before trimming and this is after trimming.
+
+Before trimming it is printing all the names and after trimming.
+
+So to trim it or to trim all the stuff.
+
+Then we have to use a special method called strip.
+
+So whenever you use a text content or text content, strip method is mandatory because to avoid all
+
+the spaces and hidden characters.
+
+Okay.
+
+So now you can see this is the output from the this particular statement before trimming.
+
+And this is after trimming exact text.
+
+We have got it from all the options.
+
+Okay.
+
+So this is how we can use this method.
+
+So first one inner text versus text content.
+
+And this is an example for all inner text versus all text content.
+
+And one last one more method which we have called all method.
+
+So let me just comment this.
+
+So everything is clear so far.
+
+Everyone please can you please confirm in the chat box?
+
+All so because you don't have any confusion in future because we are going to use these methods very
+
+frequently.
+
+All method.
+
+So when to use all methods.
+
+So basically this all method converts the locator into a list of locators.
+
+Okay so let me tell you something.
+
+So we have already captured the products here.
+
+So we have a captured all products.
+
+And in which format.
+
+What is this products format actually.
+
+What is the type of this.
+
+This is a locator type.
+
+If I look at here the type of this product is locator.
+
+Locator is a predefined class okay.
+
+So the type of the product is what locator.
+
+It is not a list actually we capture the six products.
+
+All the products are available in this variable in the form of what locator type not in the list type.
+
+So if there are in locator type then if you want extract one by one each product.
+
+Then we have used nth method here from the products we are using nth method to extract one by one.
+
+But another way is from the same products because it is in locator format, we can convert this into
+
+list format.
+
+Then the list contains all the elements one by one.
+
+We can read each and every element.
+
+So to convert this locator type to list type we can use all method all function.
+
+So currently this product is what in the locator format.
+
+Now what I'll do is I can use one method here called all all.
+
+And then this will actually return all the products in the form of list.
+
+So I can see product underscore locators.
+
+Product underscore locator.
+
+So now if I look at here in the products there are multiple elements.
+
+But each element is having a locator again.
+
+But instead of specifying the locator we are just using N-th method to access the specific element from
+
+all the products to accessing individual product.
+
+We are using nth method here, but instead of using this nth method, we just directly converted this
+
+products from locator format to list format.
+
+Now if I use all method, look at this variable type product location.
+
+What is the type of this?
+
+This is a list type.
+
+Actually you can see this.
+
+This is a list type.
+
+So what.
+
+This list contains the locators of each and every product.
+
+The locators of each and every product.
+
+Now you can use index concept here.
+
+See this from the product locators which product you want first product.
+
+Then I can pass the index zero index.
+
+You can start from zero indexes start from zero according to the list.
+
+So zero.
+
+So this is pointing to the first product.
+
+Then you can capture the inner text inner underscore text.
+
+So this is the procedure because until unless they are in the list format we cannot use index.
+
+So I'm just printing it.
+
+Product dot locators of zero dot inner text.
+
+Okay.
+
+So what exactly this method is doing converting the single into multiple parts.
+
+So to understand this better, let me explain this.
+
+So when I use when I capture the all the products right.
+
+Let's say I have multiple products in my web page okay.
+
+Now I have written one single locator that means one CSS locator which is pointing all the products.
+
+So for all the products we have written only one single CSS and that is actually written a variable
+
+that is a locator type of variable.
+
+And this locator type of variable contains all the elements, all the products.
+
+Again to access individual products.
+
+What we have done, we have used nth method N-th of one nth of two nth of three.
+
+Like this.
+
+We have extracted one by one.
+
+Now instead of doing this, what I have done this locator, I will convert it into list form.
+
+So when I convert it into list form then each element locator will be saved in the form of a list like
+
+this.
+
+Okay, now all the elements will be split into multiple parts in the list.
+
+Now, if you want to access the first element on the page, I can use index zero.
+
+Second element one.
+
+Third element two.
+
+Like this.
+
+You understood my point.
+
+The difference between this one and this one.
+
+Here we use nth method when all elements are in the form of locator.
+
+But here we converted locator in the form of list.
+
+Once they have converted into list then we can use index to access the elements.
+
+This is more preferable way instead of using this nth method and all.
+
+Once you get all the elements in the form of list, we can access whichever element you want by using
+
+index concept.
+
+Okay, so this is how we can use all method all method in a text.
+
+Now can we print any text of all elements using index?
+
+Yes.
+
+So we can simply write a looping statement also.
+
+Right.
+
+So let me write a looping statement in a text of all the elements.
+
+Simply I can say for.
+
+So we already captured this product locators all product locators.
+
+So we can specify them.
+
+And each and every locator we want to get it in some variable.
+
+So I'm just giving product underscore locator in operator I'm using.
+
+And now we got the product locator individual product locator.
+
+And now once we get an individual product locator then you can use this product locator dot inner text.
+
+So by using inner text we can capture it.
+
+So product locators I think this is the variable we have to use.
+
+So for product log in products underscore this is product locators right.
+
+Then the product locator dot inner text white is giving an error.
+
+I think again there is an indentation problem.
+
+So here we are not able to access this product locators.
+
+So what we can do is we can put it here itself.
+
+Yeah.
+
+So now we are capturing each and every product locator.
+
+And then we are printing it locator inner text.
+
+And we cannot directly put in a text product locator.
+
+We are getting it from the product locator.
+
+We need to pass we can a product locator.
+
+And this is one approach by using index.
+
+Also we can write another for loop.
+
+Suppose if you want to use index you can also do like this from the product locators.
+
+Uh you can find a number of product locators using length right.
+
+So I can use length here.
+
+Length of product locators.
+
+This will give the actual length and we can put that length in the range function.
+
+Right.
+
+So I can also use along with the range I'm just combining multiple things into one single shot.
+
+Now this is a range.
+
+Accordingly this product locator will right now I can use one variable called I sum index.
+
+Now I is an index actually.
+
+So how to use how to get individual product using this index instead of inner text products locators
+
+here products locators of I dot inner text okay, this is another way to get the elements.
+
+Either go for this one or go for this one.
+
+So first let me run the first one.
+
+This is the one.
+
+Yeah.
+
+So now you got all the product titles.
+
+Perfectly fine.
+
+This loop is working.
+
+Now the other way is this one.
+
+So we can use index.
+
+So in the first one I have not used index.
+
+But here I'm using index.
+
+Let's run this now.
+
+Okay.
+
+Now the same titles we capture from the products.
+
+So this is all about three methods.
+
+I have given the detailed notes about these three products in the text versus text content.
+
+We compared it.
+
+So what is the method what it does.
+
+What are the key points and when to use.
+
+And I have given examples also.
+
+Same thing whatever we seen in the class and all inner text versus all text content.
+
+Again methods what it does and key points examples are given.
+
+And then finally Lal method.
+
+It will convert the locator to list of locators.
+
+So again I've given some example and final comparison table.
+
+So here each and every method what this will actually return.
+
+And white spaces will remove or not.
+
+So in a text will automatically remove white spaces, but text content cannot.
+
+And here in a text will remove text content cannot.
+
+It is not applicable for all so including head and text or not.
+
+And best use case.
+
+So just go to the document I've explained in detail all about these methods okay interior perspective.
+
+These are important.
+
+So I hope you don't have any confusion between these methods now in that text and text content.
+
+So whenever you use the text content you also must use strip method okay.
+
+To avoid the multiple line spaces and all.
+
+But if I use inner text we don't need to use strip method.
+
+We can directly use inner text method.
+
+Okay, so do one round of practice and go to the document.
+
+Try to understand them.
+
+And based on this uh, this is an assignment you have to read.
+
+This is a previous class assignment.
+
+This is the Flipkart assignment.
+
+Open the Flipkart page And locate the search box and type smart and whatever search results are displayed.
+
+Just get all the suggestions element and find the number of suggestions.
+
+And fifth one whichever suggestion is there in the fifth place, get it.
+
+And finally select the fifth suggestion.
+
+Okay, because there is a list of options will be shown when you search something, and fifth one,
+
+whichever is displayed, just select it and after that, print all the suggestions one by one.
+
+And here select the specific suggestions using looping statement and one assertion you can put.
+
+At least one suggestion should be present when you search for some item.
+
+So this is assignment and I'll also upload the solution for this.
+
+You can just go through and try to understand.
+
+So in the next class if you have any questions again we will discuss one more time okay.
+
+So this is all about uh dropdowns concept.
+
+So we'll stop here for today's class.
+
+And tomorrow we will continue further.

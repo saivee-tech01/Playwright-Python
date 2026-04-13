@@ -1,0 +1,2678 @@
+So in the today's class, we'll see how we can handle date pickers.
+
+So sometimes we can see the calendar control or date picker elements on websites.
+
+Again this is a customized element right.
+
+So it is not a standard element.
+
+So date picker sometimes you will see different kind of designs and different type of websites.
+
+So we can we will also have a different types like jQuery date picker, bootstrap drip date picker,
+
+drop down date pickers.
+
+So you can see the different type of designs, uh, on date pickers.
+
+So I'll show you a few designs, like 1 or 2 date pickers.
+
+Or I'm going to show you how we can handle because the same automation code won't work for every type
+
+of date picker elements, okay.
+
+But most of the times, 99% of the times you can directly input the value into the date picker.
+
+By using fill method, we can directly pass the date inside the date picker element.
+
+But sometimes if it is not allowed to provide the value directly, then you have to use the date picker
+
+calendar element.
+
+So, for example, let me show you a few designs.
+
+Go to this page.
+
+And here you can look at this.
+
+So there are different type of date picker.
+
+So you can see this is the one type of date picker.
+
+If I just click on this it seems very similar to input element input box.
+
+You can see input element.
+
+So if you look at this input element you can directly use fill method or to pass the date inside this.
+
+And if I look at the second one here you can see drop down.
+
+So you can select the month from this drop down.
+
+And here from this drop down.
+
+And the first one we don't have any drop down.
+
+So we need to navigate forward and backward like this.
+
+And then we can select the date like this.
+
+But here you can select the date and month from the year directly.
+
+And sometimes you can see this type of design.
+
+So here we have upper arrow and bottom like this.
+
+So this is a different type of dropdowns okay.
+
+So sometimes if I go back to some other applications so we can look at this.
+
+This is another type of drop down.
+
+See this is two windows at a time.
+
+It can open so you can select checking data on check out check out date.
+
+So for example if I select one check in check in date.
+
+And then immediately you have to select check out date somewhere like this.
+
+So this is one type of date picker.
+
+This is purely bootstrap type of date picker.
+
+So depends on the design how you have to write our automation code.
+
+So based on the design our automation code will be changing.
+
+Okay.
+
+So the logic is most important while handling this date pickers.
+
+Now first let us see the basic like jQuery date pickers.
+
+Most of the application you can see this.
+
+Also, I will show you how we can handle these type of dropdowns.
+
+Apart from this, I will also provide some more assignments based on the date pickers.
+
+You guys can try your own.
+
+Okay, so first let us start with this particular date picker.
+
+So the basic jQuery type of date picker.
+
+So if it is a input box directly we don't need to bother about this date picker.
+
+If I click on it you will see this.
+
+So if it is allowing using film method, you no need to write any logic for this.
+
+You can directly use film method.
+
+If it is not allowed, then you need to write a proper logic to handle this date pickers.
+
+Okay, now.
+
+So let's go back to PyCharm and create a new directory for today's class day 27 and create new Python
+
+file.
+
+I'll name it as a test underscore jQuery date picker jQuery date picker.
+
+Now inside this.
+
+So I'm directly writing one function.
+
+First of all, we need to import required stuff and then write a one method like say def test, query,
+
+date picker and passing page.
+
+And then the first thing we need to navigate to the page.
+
+So page dot go to and pass this particular URL.
+
+So once you launch your application.
+
+So the first approach is we can directly pass the value into the date picker and we will able to get
+
+it.
+
+Yes.
+
+So here you can see the input tag by default.
+
+So it seems very similar to input box.
+
+When I inspect it you can see input also.
+
+So whenever you see input element then you can directly use fill method okay.
+
+So here input is a tag.
+
+So date picker jQuery type of date pickers.
+
+Most of the times are having input tag itself.
+
+So if you look at the input tag directly you can use fill method.
+
+So that is one approach.
+
+After that I'll also show you how we can select the date by using date picker element.
+
+Okay this is the box.
+
+Go back.
+
+Yeah.
+
+So now we'll see how we'll get the date picker element.
+
+We need to perform.
+
+Click action on this right.
+
+We need to perform the click action on this.
+
+Then only you will able to get this.
+
+So before uh doing this let me just directly pass the date inside this particular input box.
+
+So how we can locate this simple input.
+
+This is simple input box.
+
+Okay.
+
+So we can go to selector hub and you can use this date picker ID is available.
+
+So I can take the help of this ID.
+
+So inside this I'm locating page dot locator.
+
+Pass this.
+
+This is actually called as a date input element.
+
+Now to get the uh okay so first approach I'm going to show you let's say approach one.
+
+So in the approach one we can directly fill the text into it.
+
+So take this date input because that is an element right.
+
+So first dot date input dot fill.
+
+So we can directly pass the text.
+
+But when you pass the test you need to make sure exactly you need to pass the format.
+
+So here this particular date picker followed this particular standard.
+
+Hmm DD why why why why.
+
+So the same format we need to provide here.
+
+Right here.
+
+Ma'am.
+
+DD why why why?
+
+This is the format.
+
+So exact.
+
+Same format I'm passing.
+
+Let's say you can put whichever date you want.
+
+Let's say I'm passing something called month date 2025.
+
+Some randomly.
+
+I'm just giving some date.
+
+So this is one approach.
+
+We can directly fill the date into the input box.
+
+So then I can just wait for some time and see page dot wait for timeout five seconds.
+
+And again if you want to validate this I can put one assertion on this.
+
+You can put expect and whatever date input we have take this element.
+
+And how we can verify the text inside the input box to have text or to have value value.
+
+So here we can pass.
+
+So whichever the value we provided it should be same value.
+
+So this is simple validation.
+
+Okay.
+
+So 99% of the time.
+
+So jQuery or jQuery date pickers allow us to use fill method.
+
+So we can handle directly like this.
+
+If it is not allowed then we can implement the logic.
+
+And one more advantage is.
+
+Suppose if you are working with some application like Salesforce or any CRM type of applications throughout
+
+the application or throughout all the pages, you can see same design of date picker.
+
+Okay, because that is as per the UX design.
+
+Every page, whenever you wherever you see the date picker element having same kind of design.
+
+So once you write your code, the same code you can reuse for every date picker.
+
+So actually we will write a implementation of some function reusable function.
+
+I'll show you how to implement that.
+
+So once you written reusable function which will handle the date picker, just we need to pass the parameters
+
+to the reusable function like we need to pass year, date and month.
+
+And accordingly that particular function will select the date appropriate date from the date picker.
+
+The same function can be used for all kinds of date pickers in throughout the application, so that's
+
+one advantage.
+
+So even if you implement the logic that is not only for one date picker, it is applicable for multiple
+
+date pickers which are similar, which are belongs to the same kind of application or same application.
+
+Okay.
+
+So because throughout the all the pages they follow the same kind of a design.
+
+They never use different designs on the different web pages.
+
+So that's a web UX standards.
+
+Okay.
+
+So simply what I have done I just take the input element, fill the text and verify something here and
+
+then waiting for five seconds.
+
+Okay.
+
+So let's go and execute this this and see let's go modify run.
+
+And then I'm passing hyphen hyphen edit mode.
+
+And then apply okay.
+
+Let me run it.
+
+Okay, so now it is launched on my page.
+
+So look at this date picker one.
+
+Now it is straight forward is enter the value.
+
+We have just filled the value.
+
+Perfect.
+
+So my test is also passed.
+
+So this is just one approach.
+
+So if it is allowed we can directly check it okay.
+
+So I will just comment this for now.
+
+Now let me show you another approach.
+
+So using function.
+
+So if the fill method is not allowed then we have to create our own function.
+
+And whenever you see the date picker we have to just call that particular function.
+
+So what I'm going to do is first I will create a function later.
+
+But here I'm directly call that function by passing some data.
+
+So let's say this is approach two.
+
+So this is a user defined function.
+
+We need to create our own function.
+
+So this is an approach here.
+
+So first of all we need to maintain three different variables.
+
+Or else we can directly pass the value uh inside the method.
+
+So let's say I will create this method later.
+
+So I call it as a selected data.
+
+This is the function I'm going to create in this whatever page we are using.
+
+In the same function test function, we need to pass that page as a parameter.
+
+And after that we will pass here in the string format let's say 2025 comma.
+
+And after that we need to pass date year month and date.
+
+So month also we need to pass let's say month in the sense uh, we need to pass in the string format.
+
+So why.
+
+Because if I look at this date picker this month is displayed here in the string format, okay.
+
+But once you select it you can see the month is in number.
+
+Right.
+
+So there is a difference here.
+
+So we have to pass the data only in the string format full form of the month.
+
+So here I'm passing something.
+
+Let's say October 2025 is a year October.
+
+And then finally uh I'll pass date.
+
+Also comma date is also in string format.
+
+Let us say I'll pass 15.
+
+And one more tag is important here.
+
+That is for example in this date picker, if you want to select by default it display the.
+
+Suppose if you refresh the page.
+
+So by default when I open this display, the current month current year and the current date is highlighted.
+
+Okay.
+
+And uh, if you want to select future date or past date, future date or past date.
+
+So we need to specify that also in the form of tag because accordingly we need to navigate here because
+
+if you want to select the future date, you need to keep clicking on this next button till we get the
+
+month here.
+
+And if you want to select the past year and past month, then we have to go to the previous button.
+
+We can keep clicking on this previous button till you get the past month and past here.
+
+So this is very crucial step okay.
+
+And for that we need to pass one tag also.
+
+For that we need to pass one tag also.
+
+So what is that either future or past.
+
+Future or past.
+
+So I will take one variable here.
+
+You can say I'll maintain one variable here.
+
+Let's say is underscore future.
+
+So this value could be either true or false okay.
+
+That is the value we need to pass.
+
+Currently I'm taking true which is representing let's say future.
+
+Now I'm passing here.
+
+That is a value we are passing.
+
+So even if you maintain these values in a variable, that is also fine.
+
+Okay, you can maintain or else if you are confusing by passing directly data, you can put a different
+
+variable, let's say here equal to 2025.
+
+And then because all of them, all of them are string only, we can just specify like this October and
+
+date.
+
+You can also take this input from the user at runtime randomly if you want.
+
+So three variables I mentioned.
+
+Now these are the values I will directly pass it inside the function.
+
+So this is the way we can do it.
+
+So every time we need to touch this function.
+
+So we just change the data only here.
+
+So this is also easy future.
+
+Also I will pass as a parameter.
+
+So this function we have still not implemented.
+
+We are going to implement this.
+
+So before calling the function for selecting the date we need to get ready with the data.
+
+So what type of what date we are going to select okay true.
+
+Representing future, false representing past.
+
+So I'm taking one variable to maintain the future date or past date.
+
+Accordingly, we need to pass it.
+
+Okay.
+
+Now we maintain this.
+
+Now we need to implement this function okay.
+
+So after implementation when I call this function it will automatically select the date and everything.
+
+After that what we can do.
+
+We can add this validation one more time here okay.
+
+This function still we have not implemented.
+
+Now we are going to implement.
+
+So this is the test function right.
+
+So now we are going to implement this function as a separate Python function.
+
+That is not a test function.
+
+Remember guys okay.
+
+So test function is different.
+
+Python function.
+
+So Python function name can be anything.
+
+But the test function should always start with the test underscore.
+
+So py test will always recognize this function as a test function if you have test underscore.
+
+So this function I'm going to implement.
+
+So how many parameters we are passing here 12345 parameters we are passing.
+
+So with these five parameters I'm going to create one more function here.
+
+So how to create a function again using def keyword.
+
+So def for select a date.
+
+So these are the parameters.
+
+Now we need to implement.
+
+So whatever the data we are passing here five parameters I'm receiving again into the same five parameters.
+
+These are the local parameters to this function okay.
+
+Now let us implement this.
+
+So small logic is needed here.
+
+Let's go back to the page.
+
+Once again.
+
+Suppose uh I just open this the first number one.
+
+As soon as I open this date picker the first thing is what is we need to check.
+
+We need to capture this information.
+
+So we need to capture this information.
+
+Month and year later we will think about the data.
+
+So first we need to decide the month and year.
+
+So once we capture this data so September 2025 we need to check if this is our current.
+
+Is this your expected month and expected year?
+
+Then what I have to do immediately go and select the data.
+
+And suppose this is not your expected month and expected year.
+
+Then what we should do?
+
+You need to go to the next one and again capture this information and compare with your expected month
+
+and expected year.
+
+So what you are expected.
+
+So these are the values you're expected actually.
+
+So even if they are not matching then again go to the next.
+
+Again capture them and compare.
+
+So how many times we have to we need to go next year.
+
+How many times we have to click on the next year.
+
+Do we know exactly how many times we have to click?
+
+Suppose I have given 2020 6th October.
+
+So to get 2020 6th October, how many times you have to click here?
+
+Do we know that information?
+
+Actually actually we don't know right.
+
+Because this is random.
+
+So once you click on this after few clicks you will get the your expected month and year.
+
+But you don't know exactly when you will get expected month.
+
+India.
+
+Okay, that is one thing.
+
+Similarly, if you want to select the past date and past month even that case, also you need to click
+
+on the previous button.
+
+So how many times you have to click here till you get your expected month and year?
+
+So here also you don't know the exit condition, but we have to rely only on this particular value,
+
+right?
+
+We need to compare this.
+
+If matching is done then we have to exit.
+
+Otherwise you need to keep continue clicking on this previous mark or next button.
+
+This is the logic.
+
+So for that to get this particular window first we need to perform the click action.
+
+On this we need to perform the click action on this.
+
+So let's go back.
+
+And we already captured this input element right.
+
+First take that element.
+
+And before calling the function we need to perform the click action dot click.
+
+Okay dot click.
+
+Or else you can also do that action inside the function.
+
+So instead of doing here we can also get this locator.
+
+Here it is not needed actually.
+
+So this is needed approach one.
+
+Let me comment this okay.
+
+So.
+
+This validation I'll remove it for now.
+
+Later I will put that validation okay.
+
+So now we are in the second approach.
+
+So we maintain the data.
+
+And also we're just calling the function which will open the date picker and should select the date.
+
+So depends on the parameter is the future or past.
+
+We need to specify here.
+
+Now let us implement here the what is the first activity.
+
+To get this date picker element.
+
+We need to click on this element.
+
+Then only will get this box.
+
+So to click on this we have already captured here right.
+
+So same thing we need to specify here the first step date input equal to page dot locator okay.
+
+And uh so you don't need to store into this variable.
+
+You can directly dot click.
+
+So this will actually opens the date picker.
+
+So instead of writing here if you maintain here what is an advantage is you can do validation in the
+
+test function only.
+
+Right.
+
+So when you do the validation this particular variable you can refer in the same test function.
+
+So better to keep this inside the test function itself.
+
+That is a recommended thing okay.
+
+So here make it as a open for both approaches.
+
+So now this date same input I can use it here.
+
+After selecting the date I can put one assertion on this.
+
+Expect same assertion.
+
+Whatever I put here I can put it here.
+
+Okay.
+
+Same assertion for both.
+
+So this is approach one and this is approach two.
+
+So after selection I'm just expecting here.
+
+All right let's implement this method.
+
+Okay, now it is giving an error because we haven't implemented this function.
+
+Yeah.
+
+Now let us implement this function.
+
+So we are passing 12345 parameters.
+
+So we already we need to click on this element right date input.
+
+We have to click when we have to click before passing the selected date we have to click.
+
+So date input dot click.
+
+So this will actually opens date picker element okay.
+
+Date picker element.
+
+It will open right.
+
+So now go back here.
+
+So once the date picker element is open like this what's the first activity.
+
+We need to write a looping statement.
+
+Because do we know exactly how many times we have to click this and this one previous and last button.
+
+We don't know exactly.
+
+Right.
+
+So in that particular scenario we will try to use looping while loop.
+
+We have to prefer.
+
+So here I'm writing one while loop.
+
+While initially I'm considering as a true itself and inside the loop based on certain condition, I
+
+will break the loop.
+
+Okay, as soon as you get your expected month and year, then immediately I'll break the loop forcefully.
+
+But before checking past date and future date current date.
+
+Also, we need to consider, right?
+
+So we need to first capture these two.
+
+So to capture these two if I inspect this there is a CSS.
+
+So if I look at this this particular CSS is available.
+
+So when I use this CSS it is exactly matching only month.
+
+This is only for month month and year is to two different elements actually.
+
+So you can look at the Dom.
+
+This is the month and this is the year.
+
+So two elements are there.
+
+So we need to grab them two separate entities month and year.
+
+So for that, I'm taking inside the loop itself.
+
+We need to capture them.
+
+So page dot locator.
+
+And this is the locator for the month text and text content.
+
+So I'm using text content.
+
+You can also use inner text.
+
+Anything is okay.
+
+So I'm taking current month and the current year.
+
+Now we need to cross check.
+
+So whatever year and month date you have passed here.
+
+If they are current month and current year then you have to break the loop immediately.
+
+So what is the first condition if the current month equal to whatever month?
+
+Okay.
+
+So current month.
+
+So what I can do is because here we're passing same variable name I'm using it here.
+
+So to avoid confusion what I will do is I'll just try to change it okay.
+
+Target underscore year.
+
+This is our target underscore month.
+
+This is our target underscore date.
+
+Okay.
+
+I'm just changing the names to avoid the confusion.
+
+So if the current month whatever we capture here that should be equal to what target month.
+
+And not only that we need to compare the year also.
+
+So end whatever current year we are capture from the UI.
+
+That should be equal to what target month.
+
+First, we will try to check only month and year.
+
+Once they have decided then we'll jump to the data.
+
+Okay, so in this condition, what exactly we are verifying, we capture the current month and year
+
+from this date picker and we're comparing with our expected.
+
+Expected month and year means what target month and target year?
+
+We are considering only these two for now.
+
+So if current month equal to target month and current equal to target month, then what we have to do,
+
+we have to.
+
+Sorry this is a month.
+
+This is year.
+
+This is target here.
+
+Okay, you both are equal.
+
+Then we have to immediately break the loop.
+
+Why?
+
+We have to break it here?
+
+Because current month and current year is exactly matching with our target month and target date.
+
+In that particular case, we no need to go forward or backward, right?
+
+So that is the reason we have to immediately break it okay.
+
+So this is if condition is fine else.
+
+So this if we will maintain separately for current month and current date.
+
+And then another if condition.
+
+I'm writing separate because you already passed this tag called ease future right.
+
+So because if it is ease future is true then we have to go keep clicking on the next button okay.
+
+And ease future is false.
+
+Then we have to go to the backward button right.
+
+So that's the one we need to.
+
+So if this particular variable you have to take if E is a future Equal to true, then what we should
+
+do?
+
+We should keep clicking on this next button one after another.
+
+When?
+
+How many times till we get this expected month and year?
+
+Okay, so for this the next button we need to capture the CSS for this.
+
+So for the next button there is a CSS available.
+
+Okay this is a span UI underscore date.
+
+This is the next button actually.
+
+And this is also next button.
+
+So we inside the anchor tag span tag is there.
+
+So we can take this anchor tag class equal to what here underscore hyphen date picker hyphen next.
+
+So after the space whatever is there we can simply ignore it.
+
+So let us use this here because I'm using class.
+
+So I can use dot.
+
+Now it is exactly pointing.
+
+Now you go back.
+
+If it is a true then what you have to do.
+
+We need to get that element page dot locator.
+
+And this locator, we need to perform the click.
+
+For what?
+
+For future date.
+
+Okay.
+
+But if it is not true, then we need to go and click the previous button.
+
+So here you can put else block.
+
+Else page dot locator.
+
+And this time locator will change.
+
+Now if you go back and next one previous one.
+
+And this is the CSS dot this one.
+
+So now use this here.
+
+So this is a previous button.
+
+So this is for what past date.
+
+So all three covered right.
+
+So if as soon as you open this date picker if it is a current month and expected uh expected month and
+
+expected year is exactly matching with your target here and target month.
+
+Then no need to navigate future or past.
+
+That is one condition.
+
+Second condition is what if your date is future?
+
+Then you have to click on the next button.
+
+And if the date is past then you have to click on the previous button.
+
+So all three conditions have been covered here.
+
+Okay.
+
+So once this part is got completed, your date and month is successfully selected from the date picker.
+
+So then we have to decide the date.
+
+Okay.
+
+So let us cross check this function is working properly or not.
+
+Till here we have not selected date so far.
+
+We are just focusing only on the year and month.
+
+Only two.
+
+Okay, let's go back and check here.
+
+So I'm passing 2025.
+
+So let me change it 2026.
+
+Let's make 2026 October 15th.
+
+Is it future?
+
+Yes.
+
+True okay.
+
+So exact same date I want to select.
+
+But again, validation will fail because whatever data we are passing here, which is not correct.
+
+So for now I just comment this for now so that we will see.
+
+Also, I can print it actually.
+
+So before expectation I can print how to print it.
+
+Take this date input date input dot okay so how to get the text from it.
+
+How to get the text from the input box.
+
+Can we print that value or not.
+
+So dot there is a method date input dot.
+
+Inner text okay let's use this.
+
+So this will actually print the date.
+
+So let me capture selected date I'm just trying to print this okay.
+
+So simple code I have written only for year and month will be selected.
+
+So far so date we haven't still covered.
+
+So let's go and execute now.
+
+We have already provided headed mode and then run it.
+
+Okay now I can just check it here.
+
+See this.
+
+It is just navigating whenever you get.
+
+October 2026.
+
+It gets stopped here and break it here.
+
+So month and year is successfully selecting perfectly fine.
+
+Now we need to go and select the date.
+
+So once the month and target month and Target year got selected, then we have to take care of the dates.
+
+Now let us implement this so if else part has got completed while loop is also completed here.
+
+So from here to here the while loop will decide month and year.
+
+So to get the dates again we have to start writing another loop.
+
+So once the month and year is selected now we need to capture all these dates.
+
+This is basically again table web table static table.
+
+So we need to capture all the dates from this table and whichever date you are expecting we need to
+
+compare that.
+
+And finally you need to select the date.
+
+So we need to write a proper locator which will able to capture all these dates from the date picker.
+
+So what I'm doing is, uh, first of all, let us inspect this.
+
+This is our table actually.
+
+Calendar is a UI date picker.
+
+Calendar is a date.
+
+This is actually table, right?
+
+So I'm using dot class.
+
+Now one element is matching.
+
+So one table is matching.
+
+Now in this table what exactly I want to head I don't need only t body.
+
+And in every TR there are TDs are there.
+
+So every TD is representing some date right.
+
+Every TD is representing some date.
+
+So I directly give space TD I'm directly jumping into the TD.
+
+Now we can look at this.
+
+35 elements are matching along with empty values because here we should capture empty also.
+
+But why?
+
+Because if you navigate to some other page.
+
+So here previously here there are empty spaces.
+
+But after go to the next page these empty spaces are gone.
+
+So here there are empty spaces.
+
+So this data is dynamic here.
+
+So we should also capture the empty spaces.
+
+So this particular CSS will match all the boxes from every month.
+
+You can look at this now I have changed my month again.
+
+Still same CSS will match all the dates.
+
+Now I'm using this.
+
+Go back and here I need to capture all the dates.
+
+So page dot locator.
+
+And here this is our locator.
+
+Yes.
+
+Now I want to convert this all locators into list format.
+
+How to convert them into list format I can call all method.
+
+This will able to convert.
+
+cart.
+
+Now, I got all dates from the date picker.
+
+Now, what is our job?
+
+We need to read each and every date and compare with your target date.
+
+If both are matching, then go and click on the date.
+
+So for that we need to write one looping statement.
+
+So here I'm writing one looping statement.
+
+Let's say four.
+
+I'm taking one variable called dt in all the dates.
+
+That means what from all the dates it will read one by one each date one by one into DT.
+
+So what is the DT contains a date value, not value.
+
+Actually it's a locator because all the locators will be converted into list form.
+
+So once we get a date locator here dt, how can we extract the text from it using inner text dt dot
+
+inner text.
+
+So this will actually get the text and date underscore text.
+
+Now this particular date we have to compare with what target date Okay, so inside this I'm writing
+
+one if condition.
+
+If this particular date underscore text equal to this particular target date okay.
+
+Then what we have to do we have to click on this date element dee-dee dot click.
+
+So here actually the date will be selected as soon as you selected the date.
+
+You no need to compare the rest of the dates because already you found your target date.
+
+So then you no need to repeat further.
+
+So immediately what we should do.
+
+As soon as you click on it, break the loop.
+
+Break it so this particular loop will select the date from the date picker.
+
+Okay.
+
+So selecting date from the date picker.
+
+So this is the logic.
+
+So the what is the purpose of the first while loop.
+
+This will actually responsible for select month and year from the date picker.
+
+Okay.
+
+From the date picker.
+
+So this is how we need to implement the logic.
+
+And the same function will work for passed date as well as future date because we have implemented logic
+
+like that.
+
+Okay.
+
+Now so let us test this function by passing different type of dates.
+
+Now this is our test function.
+
+This is our actual select date function.
+
+Now we are going to call this by passing different parameters.
+
+Also I'll add assertions.
+
+So this is the current data which we have.
+
+Now also I will put uh to have value.
+
+So 2026 October 15th is accordingly we need to pass here.
+
+So let me check 20 2515 is a date October is a month okay.
+
+2025 October 15th.
+
+So here we need to we need to put only the same format, whichever is allowed.
+
+Okay, so this is a future date I'm passing.
+
+This is our future date.
+
+Okay, let's go and run this.
+
+So this time I have also added assertion.
+
+Okay, now you can check.
+
+You can look at this exact same date is got selected 1015 2025.
+
+So my test has got passed.
+
+And also we have printed here somewhere selected date.
+
+It is not printed here.
+
+See date is not printed.
+
+Why in a text is not able to get the text.
+
+So we have to use some other method instead of inner text.
+
+Let's try another method.
+
+Dot I think input value we have to use guys.
+
+Okay, not in a text input value we have to use.
+
+Let's run once again.
+
+So apart from the that session, I'm just trying to print the value in my console.
+
+Okay, now it is successfully selected.
+
+Perfect.
+
+Now you can see this is the format exactly we are expecting here.
+
+So this is the future date.
+
+Now let us test our past one.
+
+So here instead of 2025 I'll say 2024.
+
+So previous year and month and date.
+
+Now we should go back and navigate previous button.
+
+It will click so here accordingly I will also change into 2025 2024.
+
+And also we need to change this value because this is the past data right.
+
+Instead of true I'll say false because this is decide.
+
+This will decide actually you need to go future or past.
+
+So accordingly we have implemented this logic here.
+
+Here we are checking actually.
+
+Right.
+
+So let us run it.
+
+See it will go to previous and whenever.
+
+Is October 2024 exactly selected and now past?
+
+Okay, so this is a way we need to handle jQuery dropdown.
+
+It is straightforward.
+
+99% of the times you don't need to implement any logic for jQuery dropdowns, especially, so you can
+
+directly use fill method like this.
+
+Okay, now let me show you another type of dropdown which is bootstrap.
+
+This is a different customized design.
+
+And again the customized design means it keeps changing from one design to another design.
+
+You need to write your own logic for that.
+
+Okay so next one.
+
+So rest of them you guys can try this.
+
+So this is actually very simple.
+
+The second one is very easy.
+
+Why.
+
+Because for month and year they already provided dropdowns.
+
+You need to just select them because we already know how to handle dropdown.
+
+By using select option you can select year and month directly and then date part is same logic.
+
+So whatever logic we have written here for capturing the dates and comparing each and every date same
+
+logic here.
+
+Also we need to apply okay.
+
+And the date range.
+
+Here you cannot apply any logic.
+
+And directly you can use fill method.
+
+So you don't need to handle this actually okay.
+
+So this is Ajax element.
+
+Basically this comes from the server dynamically.
+
+So you can directly use fill method for both.
+
+This is select range.
+
+You can try these two as an assignment.
+
+Now I'm going to show you another one.
+
+This is a one.
+
+So this is actually another type of date picker because I can say uh two months at a time here.
+
+Right.
+
+You need to select the check in date and then you have to select the checkout date.
+
+Both you have to select at a time.
+
+You have to select again.
+
+So suppose here currently ten is pointing here.
+
+So I'll select 15 here.
+
+So as soon as you selected this date that becomes a check in date and checkout date should be the next
+
+date.
+
+You can select in the same October or next month whenever you want.
+
+Or if you want to select a checkout date.
+
+Some other month, you can just navigate like this and then select.
+
+So now you can capture this information and you can validate.
+
+This is another type of dropdown.
+
+So here we need to write a two different function for checking date and checkout date okay.
+
+Because always checkout date is always greater than check in date right.
+
+And here it is not allowed over past dates.
+
+And one more important thing here.
+
+So when you're trying to automate the date picker most of the times uh, it won't allow both past and
+
+future at a time.
+
+That means.
+
+So if I look at our demo one.
+
+So in this particular drop down here we are able to select the future and past dates, both the future
+
+years and past years, but most of the real time applications.
+
+Either you have to select only past date or future date.
+
+Only one is possible.
+
+Both are not allowed.
+
+So I'll give one example.
+
+Let's say you have a date of birth field and they provide a date picker.
+
+Date of birth.
+
+So can you select the future years in that?
+
+No.
+
+Only you have to go to the past and suppose let's say travel application.
+
+So this is the example for travel application.
+
+So here you cannot go back.
+
+Actually even this application won't allow even if you select it.
+
+So always whenever traveling application related stuff if you want to automate it because you need to
+
+always select the future dates, future month and future year.
+
+Right.
+
+So this is the actual real scenario.
+
+But these are the demo type of date picker.
+
+So both are allowing most of the times okay.
+
+Remember that now here we have to implement two functions.
+
+One is for selecting the check in date.
+
+Another is for selecting the checkout date.
+
+Let's see how we can handle this.
+
+Go back and create another Python file.
+
+Test underscore.
+
+Uh, I call it as a bootstrap date picker.
+
+Okay.
+
+So let us see how we can implement this.
+
+So two functions we need to implement for this.
+
+But before that we need to write main test function.
+
+So I'll import this first and write a test function first.
+
+And then we will write a two different functions for checking date and checkout date.
+
+So the first thing so def test underscore I say booking date picker.
+
+And I'm taking page picture.
+
+And then go to the page.
+
+So navigate the page page dot.
+
+Go to and this is the page.
+
+Okay.
+
+So once navigated then very important.
+
+So by default you want to see all these things right.
+
+So okay let me refresh the page.
+
+Okay.
+
+So I'll open another tag.
+
+By default there is some value here because it is remembering all the cookies.
+
+So let's open the page one more time.
+
+Booking.com.
+
+So by default it is getting this information from.
+
+By default it is showing it's October 10th and November 5th.
+
+It is selecting by default.
+
+You don't see anything here okay.
+
+So to get this element first of all inspect this first inspect.
+
+Because if you want to get this date pickers because we need to click on this element.
+
+Okay.
+
+So now we can look at this.
+
+This is actually a button.
+
+And the test ID is there.
+
+So data hyphen test ID.
+
+So by using this test id we can get.
+
+This is not ID guys okay.
+
+Remember this is not ID ID is a different test.
+
+ID is different okay.
+
+In PyCharm.
+
+Uh sorry in py test.
+
+Sorry playwright.
+
+We have a special locator method available called test ID.
+
+Do you guys remember playwright locator method.
+
+Playwright specific.
+
+Not CSS not XPath.
+
+In the playwright locators we have a test ID so we can use that.
+
+If you have a test ID like this okay so let me capture this.
+
+Okay.
+
+Now I'm writing page dot.
+
+You don't need to write a locator like this.
+
+If I use locator you need to pass either XPath or CSS.
+
+Now I'm going to use playwright locator.
+
+So we have a get by test ID.
+
+So whenever you say test ID better to go with this method directly.
+
+Because if the tester is available, sometimes CSS won't work.
+
+Okay, so that's the reason I'm trying to prefer the test ID here.
+
+This is our test ID.
+
+Now what we need to do on this we need to perform the click action.
+
+So then once you perform the click action so then you will see this particular two windows.
+
+Okay.
+
+Now this is a step by step process I'll guide you step by step.
+
+Listen very carefully.
+
+If you miss one step rest of the steps, you can't understand.
+
+So far everything is clear.
+
+So just we launch the page and just we click on clicking on the date picker.
+
+Click on the date picker.
+
+Okay.
+
+Only two steps now.
+
+So we need to select the check in date and checkout date.
+
+So for that I will write two functions later.
+
+So I'm directly specifying them.
+
+First select underscore.
+
+Let's call it check in underscore date.
+
+This is one function I will create.
+
+Another function is select underscore okay.
+
+Check out.
+
+Check out underscore date.
+
+This is another function.
+
+These two functions I will create later I will create.
+
+And when you call this function we need to pass some information as a page picture I'm going to pass.
+
+And here here I'm going to pass.
+
+And then month also I'm going to pass let's say October.
+
+Some month I will pass and then I'll pass date.
+
+Also here we don't have concept of future and past okay.
+
+Because this is allows us to select the date only from future because this is a travel application.
+
+So these are the parameters I'm passing for checkout date.
+
+Always greater than should be greater than this one.
+
+So checkout it.
+
+Also passing checkout date I'm saying 2025 itself.
+
+And instead of October the next month I will give one month break.
+
+So I say November, October, November and data I can select let's say.
+
+Five.
+
+Okay.
+
+So now I'll pass parameters check in date and checkout date.
+
+So these two functions we will implement later.
+
+Now after implementation we have to write an assertion for selected.
+
+So if I select them we need to put assertion on this.
+
+Let me select the same thing 2025 October 10th, 2025 November 5th.
+
+So October 10th to November 5th.
+
+So October 10th I'm selecting November 5th I'm selecting.
+
+So this is the data we want to validate.
+
+Now after selection.
+
+This is the data right.
+
+So this we need to validate.
+
+So to validate this we need to capture this text.
+
+That is an important thing.
+
+So this inner text we need to capture.
+
+So this how to get this.
+
+We need to inspect this element again okay.
+
+And you can see this.
+
+This is actually the whole element.
+
+These are different parts actually.
+
+So the button doesn't have anything if you expand this particular button, you can expand this span
+
+again.
+
+Here you can see the actual output.
+
+Whatever the check in and checkout date we have selected that will be like here you can see this is
+
+the span data dot test ID.
+
+Here you can see exact value.
+
+So week month and ten here is not showing here.
+
+Just it is showing week name month and ten.
+
+So this is the value we have to extract and check.
+
+And other thing is what this is the one.
+
+This is actually check date.
+
+This is the checkout date.
+
+So we need to write a two different CSS for this one and this one.
+
+So I have written one CSS for that.
+
+Let me put here.
+
+So I have written one CSS.
+
+Now this is exactly pointing to the first part.
+
+So we need to capture that information.
+
+Go back.
+
+And these two functions I will implement later okay.
+
+So after validation after passing this the date check in and checkout dates will be selected.
+
+Then I'm trying to print them first.
+
+Okay, before printing, let me capture this locator page dot locator.
+
+And here also if you want you can use test ID or else you can use locator CSS dot inner text.
+
+So this will actually return the check in text.
+
+I call it as a check in text right.
+
+Similarly let's capture the checkout test.
+
+So for checkout.
+
+Also checkout is nothing, but this is the one second part after hyphen whatever is there.
+
+So this is the one.
+
+So for this also test ID is available.
+
+So you can use this data display field and test ID.
+
+So how I have written here is this is our span and data test ID.
+
+This is an attribute as an attribute I'm using.
+
+And this is the value.
+
+And similarly let us capture the second part also.
+
+So for the second part also I have written one CSS.
+
+This is the one.
+
+Now second part is matching.
+
+Now try to use it here.
+
+So this is what this is.
+
+Checkout text equal to page dot locator specify and dot inner text.
+
+So now we got through two check in date and checkout.
+
+Now you can print.
+
+After that you can add assertion as a print I can print.
+
+You can say check in date just for your confirmation.
+
+I'm just printing here.
+
+Otherwise no need.
+
+You can directly put the assertion check in underscore text.
+
+Same thing.
+
+I'll try to print checkout date.
+
+Check in and check out when I'm typing.
+
+There are some spelling mistakes.
+
+Don't mind it okay, so check out date.
+
+So this is the variable checkout date I'm printing.
+
+So how we can add assertions again assertion.
+
+So you can say expect so assertions we can cannot put on the value right?
+
+Only on the locator we can put.
+
+So what we need to do now, whatever the locators we have used here and here, we need to put assertion.
+
+So I'm taking this now one more time and what it should contain.
+
+So we need to verify that assertion.
+
+So here we need to use a method called two container to contain text.
+
+So why two why I'm taking two contain text.
+
+Because whatever the year month date we have passed after selection here is not displayed.
+
+Right.
+
+So only the month and date is got displayed.
+
+So some partial part is displayed.
+
+So I'm taking two contains the text.
+
+So what we need to specify inside this what we are expecting check in text.
+
+So whatever we captured here the same text we are passing.
+
+This is one assertion.
+
+Same thing.
+
+We can also put assertion for what check out their so first assertion is for checking date.
+
+Second assertion is for what?
+
+Check out I'm passing here.
+
+And here you need to write this particular locator.
+
+This part.
+
+Okay.
+
+So everything is done.
+
+So after selecting the check in date and checkout dot all validations are successfully included.
+
+Now the major part.
+
+So so far everything is clear.
+
+Guys how I have implemented this test for date picker.
+
+Please confirm in the chat box.
+
+Why can't we use test ID?
+
+You can use here.
+
+Okay.
+
+You can also use test ID.
+
+You can also use test ID.
+
+Not a problem.
+
+So instead of using span and everything directly you can use date or test ID.
+
+So data dot test ID you can use.
+
+So here if I inspect this element also data dot test ID is there.
+
+Right.
+
+So you can use it.
+
+So I'm showing all the ways.
+
+So ways.
+
+Whichever way you want, you can use it.
+
+That is up to you.
+
+Okay.
+
+Right.
+
+So everything is clear now.
+
+The major thing, guys, these are the two functions we need to implement.
+
+So why I'm writing as a separate functions.
+
+Because in the real scenario also in the projects also most of the projects we will write a reusable
+
+functions for date pickers so that you have to use same function for all date pickers available in your
+
+application throughout your application.
+
+So that's the reason it is a best practice.
+
+Instead of writing this code also inside the same test function, if you write them as a separate functions,
+
+they can be reusable.
+
+Okay, now let's make this one side.
+
+Now let us implement test function.
+
+So sorry Python function for select the check in date I'm implementing this def select the check in
+
+date and what are the parameters we are passing here 1234 parameters.
+
+We are passing exactly four parameters we are passing.
+
+So at the time of implementation.
+
+Also those four parameters we have to receive.
+
+So I'm passing them say parameter first.
+
+Same order guys okay 2025 here November will be stored here.
+
+Five will be stored here day.
+
+Right.
+
+So now we need to implement this same logic.
+
+First we need to decide month and year.
+
+And after that we will consider the date.
+
+So go back to the page.
+
+And again we have to use a while loop because we don't know exactly how many times we have to repeat.
+
+So let's start with the true while true inside this function.
+
+While true then what we should do, we should uh, click on this element first.
+
+So once you click on this element then only you will see these two options right.
+
+So we need to first uh click on that element.
+
+So I think we have already clicked here somewhere.
+
+Yeah.
+
+So here we already clicked.
+
+Right.
+
+So we no need to repeat the step again.
+
+So directly go and true.
+
+And here we have to first uh open the date picker.
+
+We have already opened.
+
+Now we need to get check in month and year from the dropdown.
+
+So we need to focus on this one.
+
+And here this is representing the first box is representing check in okay.
+
+The second box is representing the checkout.
+
+Remember suppose if you want to check in in November then what you have to do here you have to click
+
+first.
+
+You should not click here.
+
+So wherever you click first that is a check in here okay.
+
+Check in month and check in date.
+
+So whatever is displayed currently here this is the one.
+
+And this is the one right.
+
+We need to capture them first.
+
+This is the important step.
+
+Listen carefully.
+
+So what I'm doing is inspect this element Mint.
+
+Okay, I'm able to open this now.
+
+I have written one CSS here.
+
+Just observe what this will do.
+
+See, this CSS is pointing to two elements at a time.
+
+So what are they?
+
+The first one month and year from the first calendar month and year from the second one.
+
+So both are matching.
+
+Now to select the check in date I want to work with the first one right.
+
+So in these in these two I want to capture the first one how to capture the first one.
+
+So this CSS is exactly pointing to what.
+
+Both okay.
+
+Both because here the problem is both are having same attributes same class same attributes.
+
+So that's the reason we cannot write a unique CSS for specific one.
+
+So we can try to use a nth option right nth of zero and nth of one n of zero means first one n of one
+
+means November 2025.
+
+That means second one.
+
+So let me use this here.
+
+So page dot locator I'm trying to use page dot locator.
+
+And this is the one.
+
+Dot in the end of zero dot inner text.
+
+So this will actually returns what check in month and year.
+
+Check in month and year.
+
+Right.
+
+And one more important thing in this if I look at this part okay we have written like this in H3.
+
+They are these two are combined actually you can see the month and year is combined single string.
+
+But is it possible to compare if both are combined?
+
+Because we have to compare year and month separately because we are passing year and month separate
+
+entities in the function.
+
+So the comparison also we need to have a two separate entities.
+
+If both are combined, it is not possible to compare.
+
+According to our test.
+
+Okay, so what we have to do now is we need to split them into two parts.
+
+We have to split them into two parts.
+
+If I look at this I'm inspecting this one.
+
+See this is the one.
+
+So we have to split them into.
+
+Not this one.
+
+This is the one.
+
+Sorry.
+
+So if I inspect this, you can see.
+
+So how we can split them?
+
+What is the delimiter here?
+
+Space is a delimiter.
+
+And what is the function?
+
+We can use built in function split.
+
+Print is a function.
+
+When I use split function, you can divide them into two parts.
+
+This is the first part.
+
+Second part right.
+
+So I'm doing the same thing.
+
+So get the second month and year and the dot I'm using a split on what basis space and after after splitting
+
+how many values it will return.
+
+How many values it will return two values.
+
+One is month, another one is year.
+
+So to store two values, what type of variable I have to use?
+
+Either list we can go with the list or we can create multiple variables.
+
+Suppose if it is returning multiple things like more than two, five, ten, then list is a better thing.
+
+But here it is returning only two values, right?
+
+Only two values.
+
+So instead of going for list, I'll simply specify two variables because Python support this syntax,
+
+right?
+
+Current month.
+
+Comma.
+
+Current year.
+
+Is it correct or not?
+
+Is it possible or not in Python?
+
+In Python can we write like this a comma b equal to one comma two.
+
+Now what is an a value one b value two.
+
+If I have two values like this, can we store into two variables?
+
+Happily we can store.
+
+So if we have a few number of variables just 123 variables.
+
+Better to go with this approach.
+
+Okay.
+
+I can directly specify the variables.
+
+So the first value after splitting first value will be stored in this variable.
+
+The second value will be stored in the second variable.
+
+But if you have a five 1020 values then better to go with the list itself.
+
+Okay, so this is the one.
+
+So now I got current month and current year.
+
+Now we need to compare them with what these these values because we are passed some data here.
+
+Month year and everything.
+
+So that's what we are expecting.
+
+So we need to compare the current month.
+
+And current year is exactly equal to our expected or not.
+
+Right.
+
+So here I'm writing one if condition.
+
+What is an if condition.
+
+If the current month whatever I'm captured here equal to the month we are passed and the current year
+
+whatever captured here which should be equal to year, which is passed as a parameter.
+
+Then immediately we have to break.
+
+So why we need to break?
+
+Because values are same.
+
+As soon as we capture year and month, we will compare with and if matching then break it.
+
+If not matching here we don't have concept of going backward, right?
+
+Previous only future is there.
+
+So directly we can put else block.
+
+If both are matching immediately break it.
+
+Else what we need to.
+
+We need to go to the next month.
+
+So next month we have to go.
+
+So I have written one locator here for going for the next month.
+
+We need to click on this button.
+
+This is the one.
+
+So this is the arrow mark.
+
+If I put the CSS here this is matching this one.
+
+Okay.
+
+So now I'm using this.
+
+So in else block page dot locator specify this and dot click.
+
+So double quotes inside the double quotes are not allowed.
+
+So you can put single quote.
+
+Good and then dot click.
+
+So this will actually go to the next month.
+
+Done.
+
+So this particular logic will decide month and year.
+
+And after that it will automatically break.
+
+So whenever it is matching it will break.
+
+If it is not matching it will click on the next.
+
+Again go go up and again condition is true again.
+
+Get the another month and year again.
+
+Compare it.
+
+If it's not matching again, go to the next and get another year and month it.
+
+Keep comparing like this till you get a expected month and year.
+
+So once this logic is done or executed, then you will able to select the exact expected month and year.
+
+Then what?
+
+We need to take care dates.
+
+So we need to capture the dates from this.
+
+So we need to capture all the dates.
+
+But here the challenging thing is if you write this locator see two elements are matching because both
+
+are tables are having same kind of properties, but from which table?
+
+We want to extract the dates from the first table from the check in table basically.
+
+Right.
+
+So to get the dates from the check in table, I want to access only this one.
+
+The first one I want to access.
+
+How can we access again end of zero and one.
+
+So this is the end of zero.
+
+This is end of one.
+
+So I'm using this here.
+
+Go back.
+
+And we need to come out from the while loop because the while loop is over which is got selected month
+
+and year.
+
+Now come back from the while loop, then page dot locator and specify the locator and dot end of zero.
+
+And not only this month of zero.
+
+In this we want to extract individual dates.
+
+So when I say end of zero it will capture all the dates in this table.
+
+but from that we want to extract only TD's, only TD's.
+
+So here I'm writing the chaining dot locator one more time.
+
+I say TD chaining.
+
+Okay.
+
+This will give you one locator on top of it.
+
+I'm capturing the TD user and again convert them into list format.
+
+Dot all.
+
+I've written everything in one single line.
+
+I hope you understood this.
+
+Okay, so now I can store all the dates in one variable, all the dates in one variable.
+
+So now simple.
+
+By using for loop, we need to iterate each and every date one by one and compare with our expected
+
+day here.
+
+And if it is matching, then go and click and break the loop.
+
+Now we need to write a for loop for date in all dates.
+
+Okay, so for all the dates, I'm getting each and every date one by one and if condition if this particular
+
+date.
+
+Date is what in the locator form now innertext equal to.
+
+We need to compare with what day here day.
+
+Then we need to click.
+
+So when I click on this we cannot use Innertext.
+
+So we need to take the element date dot click.
+
+After clicking we need to immediately break it.
+
+Otherwise it will go to infinite loop.
+
+So this for loop will take care of selecting the date.
+
+And this is taken care of selecting the year and month okay.
+
+So this function is responsible for what only checking data.
+
+We have still not written any function for checkout.
+
+This is only for checking date.
+
+So if I select check in date we.
+
+You also must select the checkout date.
+
+Both are mandatory so we cannot leave the logic here.
+
+So we need to write another function for checkout date.
+
+Same function slightly.
+
+We need to modify.
+
+So let me show you how we can modify.
+
+So copy the same code and make it another copy.
+
+And this is checkout data.
+
+Okay.
+
+Page.
+
+Same page.
+
+Year month and day we are passing.
+
+While true check in month year checkout same.
+
+Exactly.
+
+We are capturing all the information.
+
+Current month, current everything is same but here not nth of zero.
+
+Because this time we want to deal with the second table.
+
+So how we can capture this one.
+
+Previously nth of zero means first one, end of one means second one.
+
+So again we have to split it.
+
+Again we have to compare it okay.
+
+And the next month we have to click again.
+
+And here also we need to capture all the dates from what second table.
+
+So here also nth of one and TD all everything is same and selection of the day also exactly same.
+
+No change.
+
+So we applied this logic for the check in date table.
+
+And this logic we applied for the checkout date table.
+
+That's the only difference.
+
+Okay, fine.
+
+So now, uh, the name is not correct.
+
+Okay.
+
+Check in date on checkout date.
+
+Perfect.
+
+So we have passed some data here.
+
+2025, October 10th to November 5th.
+
+And validations also done.
+
+Everything is okay now.
+
+I put some wait time here.
+
+Page dot.
+
+Wait for timeout 5000.
+
+I'm also printing the output here.
+
+Check in and checkout date.
+
+So whatever we passed it will just print it is correct or not.
+
+And after that we verified the expectation also.
+
+So variable name is also.
+
+Yeah this is checking test I put here right okay.
+
+So not here.
+
+Oh okay.
+
+This is checkout checking.
+
+Yeah this is actually checkout month and year.
+
+And this is also.
+
+Check out month and year and we need to change anywhere else.
+
+I think no.
+
+Okay, so current month to month.
+
+Current year equal to year.
+
+Okay.
+
+Perfect.
+
+So now we got the two variables we compared here.
+
+Everything is okay.
+
+Right.
+
+So now let us try to run.
+
+Okay.
+
+Now it is successfully selected.
+
+You can see Ootober 10th and November 5th.
+
+So year won't be displayed actually.
+
+So you can see the console right October 10th and November 5th.
+
+So here date is not displayed and the design itself like that.
+
+So even though we pass year uh on the UI it's not showing any year.
+
+So after selection.
+
+So it is successfully done.
+
+Okay.
+
+So everybody's understood how we have to actually implement the logic.
+
+So this is not a standard logic guys okay.
+
+Because it depends on the design.
+
+You have to keep changing the logic.
+
+So I'll give you 2 to 3 assignments for different type of for date pickers.
+
+Or you just try yourself implementing the logic.
+
+I will also provide the solutions for them.
+
+And you just do some practice on them so that in future, if you see any type of drop downs, you can
+
+any type of date pickers, you can easily handle them.
+
+As I said before, just you need to implement one single logic guys, okay, that you can reuse for
+
+all the date pickers throughout your application.
+
+Okay, so this is a one type of drop date pickers now.
+
+So I'll show you a few types of date pickers so you guys can try to automate later.
+
+I will provide the solutions for them okay just a second.
+
+Okay.
+
+So this is the first assignment.
+
+So jQuery Datepicker.
+
+So I already shown you this actually.
+
+So this is very simple.
+
+Uh, date picker is having the dropdowns.
+
+If I inspect here you can see the second one.
+
+So here you no need to go for, uh, future and past.
+
+You can just select the first to select the year first thing and then go and select the month.
+
+And once it is selected, then directly capture all those dates and compare each and every date one
+
+by one.
+
+And whichever date you want to select, click on it so the date will be selected.
+
+So this is the first assignment and the second one is a date range.
+
+So here you can directly use fill method.
+
+There is no other logic needed.
+
+You can directly use fill method and select whichever date you want.
+
+And given the format also in the same format, you have to pass it.
+
+And another one is dummy ticket booking.
+
+So this is another important assignment because you will see all the elements in one single place.
+
+So this is an application.
+
+So what you need to do in this you need to choose the one of the option here.
+
+Okay.
+
+These are these are the radio buttons.
+
+You can select whichever radio button you want like this.
+
+And after that you need to scroll down here.
+
+There are so many fields are there like this input box.
+
+This another input box.
+
+These are all input boxes.
+
+And you can see here date of birth.
+
+So here you need to handle this date picker.
+
+And here you need to select the year.
+
+And here you select the month and then select the date.
+
+This is one date picker date of birth.
+
+And here radio buttons check box.
+
+And you can pass these two values.
+
+And all the all these elements you can easily handle.
+
+And this is the drop down.
+
+Again this is another type of drop down.
+
+So you can easily handle this.
+
+And this is again another date picker.
+
+Now you can look at this.
+
+The entire form is having same design.
+
+So here whichever the design you have seen here for departure date.
+
+And here also you can see the same type of design.
+
+So just write one reusable function and you can reuse it for multiple times and billing it billing details
+
+you can fill.
+
+And this is another dropdown.
+
+And uh yeah you can pass some dummy data.
+
+So here this is another dropdown.
+
+And once you fill all the data you will see one table here according to your details.
+
+So in this you can just verify the value here.
+
+Order total value and just click on the placeholder place order.
+
+That's it.
+
+And don't go beyond that okay.
+
+So this is a dummy application.
+
+You don't need to do anything else.
+
+Just verify this value after filling all the details.
+
+So you will learn how to handle input boxes, check boxes, radio buttons, drop downs and date pickers.
+
+There's almost six elements are covered in the single page.
+
+So this is a one assignment lab three and fourth IRCTC application.
+
+So this is another website.
+
+This is also jQuery type of a dropdown.
+
+So jQuery type of a date picker.
+
+But you need to add something okay.
+
+So as soon as you open this page sometimes you will see this alert window box okay.
+
+You need to close.
+
+You need to just click on this okay button.
+
+Just locate this element and click perform click action.
+
+It will close if it is available.
+
+You need to close.
+
+If it is not available directly go and select the date.
+
+So here you need to select the date, month and year.
+
+This is also one single box so you can also navigate future here.
+
+You cannot go back but you can move forward.
+
+So whichever month and year and then select the date.
+
+So till you get the month and year you need to keep clicking on this.
+
+After that select the date properly.
+
+But this is allowed only one month from the current date.
+
+I think.
+
+Let's go and check.
+
+So it will show you the current date, month and year if you go here.
+
+So it is giving the previous one anyway you won't be able to select.
+
+So up to I think up to two three months all the dates are enabled state.
+
+So just cross check and handle this.
+
+This is another assignment.
+
+So totally for labs.
+
+Try them.
+
+I will provide the solutions also for all the four labs.
+
+So you will able to learn so many things from this.
+
+And especially dummy ticket application.
+
+At least try this your own.
+
+And I am asking you to create only one single user function for date picker.
+
+Use a different function.
+
+The same function you have to reuse for all the date picker elements from the same application.
+
+Okay, that is a prerequisite.
+
+Okay, so that's all for today's class.
+
+And tomorrow we will continue.
+

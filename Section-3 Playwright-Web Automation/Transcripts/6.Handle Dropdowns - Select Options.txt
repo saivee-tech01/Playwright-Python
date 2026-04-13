@@ -1,0 +1,2141 @@
+All right, so in today's class, uh, we'll see how we can handle drop downs.
+
+Uh, again, we have a different type of drop downs.
+
+We have a single selector drop down and multi selector drop down.
+
+Bootstrap drop down or hidden drop down means uh the elements are hidden.
+
+So auto suggested drop down.
+
+So there are a number of uh types are there.
+
+So we'll see one by one.
+
+So first we will start with the some basic examples uh static drop downs.
+
+And then uh we will see other types of drop downs in multiple sessions.
+
+So today we'll focus on a basic type of drop downs.
+
+So most of the times when you look at the drop downs you will see a selector tag.
+
+Okay.
+
+Suppose if I look at this page I have country drop down.
+
+So this is one type of drop down.
+
+And you can see this is multi selector drop down.
+
+So you can select multiple values.
+
+But here you can select only one single value at a time.
+
+And again this is also multi select dropdown.
+
+And if I look at all these dropdowns inspect these elements and see select a tag.
+
+So basically every type of dropdown we can see select a tag.
+
+This is the default and bootstrap dropdowns and auto suggested dropdown.
+
+So those type of dropdowns most of the times you don't see select a tag.
+
+You can see a button tag or you can see a div tag or some other tag.
+
+Okay, so we will see how we can handle such type of dropdowns.
+
+First we will start with the basic type of dropdown.
+
+How to handle single select dropdown and multi Selector dropdown.
+
+Okay we'll see more number of examples so that we can practice more.
+
+I will also give some assignments on this topic you can do later.
+
+So first of all let us start with this one country dropdown.
+
+So normally what is the action we can do on the dropdown.
+
+We can simply select one of the option right.
+
+So this is a simple action we can do.
+
+We can select the option from the drop down.
+
+And if I inspect this element see the Dom here.
+
+Select is a main tag.
+
+So this select is representing the drop down.
+
+But again inside the drop down you can see multiple options.
+
+And if I inspect this select if I expand the selected tag.
+
+You can see there is option tag for every option in the dropdown is having corresponding option tag
+
+and these option tags also having some attributes like value attribute.
+
+Most of the times we can see along with some label.
+
+This is actual label or visible text.
+
+So whatever you can see here which is visible on the UI, which is a label or a visible text, and every
+
+option you can see some attribute called value.
+
+So select itself is one element.
+
+And inside this every option is one type of element.
+
+These are all elements actually individual web elements okay.
+
+so most of the times we will just select one of the value from the dropdown.
+
+It is allowing us to select only one value at a time.
+
+And also we can verify how many options are there in this dropdown.
+
+So we can also add some assertion to verify how many options are there in this particular dropdown.
+
+But before that main important thing is how many ways we can select the option.
+
+There are three different ways in playwright especially, there are three different ways to select an
+
+option from the dropdown.
+
+So what are those ways.
+
+So one is using label.
+
+We can select the option label in the sense.
+
+So whatever you can see in the visible text or on the UI these are all labels.
+
+By using label we can select option.
+
+Another one is by value also.
+
+So if I look at the HTML, select and expand it.
+
+Every option is having one value attribute.
+
+So by using this value of the value attribute we can select option from the dropdown.
+
+down, and the third option is by using index.
+
+Also, we can select the option from the drop down.
+
+So index we cannot see on the HTML.
+
+We need to just count from here.
+
+So based on the index number which we provided we can select option from the dropdown.
+
+So these are three different ways are there.
+
+So we'll see how we can do this.
+
+Let's go back to PyCharm and go back and create new directory for today's class as a day 23.
+
+And inside this I'm creating new Python file I call it as a single selector dropdown.
+
+So the file name should start with the test underscore single select select dropdown single.
+
+Select the drop down okay.
+
+So as usual first we need to import Bite Test and Playwright Sync API.
+
+And after that we'll start writing the test function I said test def test underscore Single select.
+
+Single underscore select underscore dropdown.
+
+And we need to specify the page picture from the page class.
+
+Right.
+
+So first thing is what we need to launch our application.
+
+Go to go to our page dot page dot go to and then specify it.
+
+So this is simple page picture.
+
+Okay so first of all we need to get this page and dot go to.
+
+And here we need to pass the application URL.
+
+Just pass it okay.
+
+As I said three different ways we can select the option from the dropdown.
+
+So let us see that first.
+
+So three ways to select option from the dropdown.
+
+This is single selected dropdown.
+
+Okay.
+
+We can select only one value at a time.
+
+After that I will also show you how to do this in multi-select dropdown.
+
+So first option which we have is let's say page dot locator.
+
+First we need to locate that element on the page dot.
+
+Uh I'm not getting auto suggestions.
+
+Let us get this page from the page class.
+
+And this page class.
+
+Also we need to import from sync API.
+
+Okay.
+
+So now we'll get the auto suggestions page dot locator.
+
+And here we need to capture the locator of this element first inspect.
+
+And there is a select option there.
+
+Right.
+
+So and there is an ID also.
+
+So by using this ID we can easily capture.
+
+So how to write How to use ID in selector hub.
+
+Simply say hash id value.
+
+What is the value of id country?
+
+So one element is matching.
+
+We will take the CSS to locate this element.
+
+So now we located this element.
+
+But from this we need to select an option.
+
+So to select an option from the dropdown we have a method called dot select option method.
+
+So direct option is available.
+
+Select option.
+
+And here you can directly pass label.
+
+So what is the label.
+
+So whatever you can see on the UI these are all labels.
+
+Or else you can get it from the Dom itself.
+
+So I just want to select something called India.
+
+This is the label, the same exact label we should specify like this.
+
+And this is by label okay.
+
+And another way also there again by using label only.
+
+But you need to just specify the keyword called label.
+
+Let's say same thing select option.
+
+Here you can say label equal to India and without specifying the label by specifying the label.
+
+So both are same actually.
+
+So both are exactly same.
+
+Both are working based on the label itself, but the specifying the label keyword is optional.
+
+You can directly specify the label inside the double quotation, or else you can say label equal to
+
+India.
+
+So both are exactly same as uh.
+
+By using label itself we can do it.
+
+Okay.
+
+Now so let us try this piece of code and see whether it is selecting label or not.
+
+So I'm just waiting for some time here to see the values properly selected or not.
+
+So I'm just running it.
+
+Before running I'm setting the options hyphen hyphen headed mode apply okay.
+
+And then run it.
+
+Okay.
+
+So it is started running launch the page.
+
+Now we can just look at the country.
+
+Now.
+
+You can see India has got successfully selected.
+
+So by using label we will able to select the option from the dropdown.
+
+So the label is optional.
+
+Even if you directly provided here this will work.
+
+And the second option which we have is using value attribute using value.
+
+Again same page dot locator same element hash country same method select option and how to specify the
+
+value.
+
+You can directly put inside the double quotes.
+
+But from where we need to get the value.
+
+So sometimes you can see the visible text.
+
+Here the label and value are exactly the same sometimes, and sometimes they may be different.
+
+Okay, so most of the people think this one and this one is exactly same value and label is same.
+
+No, the values are actually displaying on the UI, and the value attribute is part of the option.
+
+So by using this value attribute you can select whichever country you want.
+
+Let's say I want to select the Germany.
+
+So I need to take this one value equal to Germany.
+
+Now I'm passing this here.
+
+We can directly pass value here.
+
+This is actually by using value attribute value.
+
+And also we can specify the keyword.
+
+So we can also specify select option uh here.
+
+Um we can use a value keyword value equal to Germany.
+
+Anything is fine.
+
+Again here the value is optional.
+
+So without specifying this value you can specify the value directly in the double quotes.
+
+It will work.
+
+So let us say the first one now.
+
+So even if you don't specify the value this is basically the value of value attribute.
+
+So both are exactly same.
+
+Let's run this now.
+
+So by using value also we can select the option from the drop down.
+
+So I have selected Germany from the drop down.
+
+Perfect.
+
+Apart from this, we also have a third option called index.
+
+So we need to provide the index.
+
+So based on the index we will able to select the value or option I can say page dot locator hash countries
+
+main drop down same method select option.
+
+And here we need to just provide the index.
+
+But when you providing the index only specifying the number is not sufficient, you have to use a keyword
+
+called index.
+
+You must specify this index equal to and whichever number you provided accordingly, that particular
+
+country will be selected.
+
+So this is by index.
+
+But in TypeScript without this keyword also directly are allowed.
+
+But here it is not allowing okay.
+
+So you need to provide index equal to some number.
+
+Accordingly you need to count from this.
+
+You need to count like one, two three, four, five, six.
+
+And accordingly you need to provide the Index.
+
+Okay.
+
+Now from the country this is by using index.
+
+I'm selecting the option run this once again.
+
+Now you can see again Germany has got selected.
+
+So let us see the index of Germany.
+
+We have provided three.
+
+Right.
+
+So what is the first option here.
+
+The United States 1234.
+
+So index is starting from zero.
+
+This is 0123.
+
+So Germany is a third option.
+
+So here index starts from zero.
+
+We need to count from zero.
+
+So accordingly you need to provide yes index start from zero.
+
+This is same in everywhere Java TypeScript in everywhere it is same.
+
+Index is always starting from zero from the dropdown.
+
+So these are the three options are available.
+
+So you can choose whichever option you want By using label, we can select an option.
+
+By using value.
+
+We can select an option by passing index.
+
+Also we can select the option.
+
+So most of the times we prefer the first one only okay.
+
+Because label is directly visible on the UI.
+
+Sometimes you may not find value attribute.
+
+So in this case you can see the value attribute for this dropdown.
+
+But sometimes you may not see the value.
+
+Also value attribute won't see sometimes in some type of dropdowns.
+
+So in those cases you cannot use value.
+
+If you if you don't see this value inside the Dom, you cannot use this attribute for selection of the
+
+value in the dropdown.
+
+So that is one thing okay.
+
+So why value is hidden.
+
+There is no hidden actually.
+
+So value is appearing in the Dom itself.
+
+You can see that okay sometimes the value won't be there.
+
+So the developer won't provide this option.
+
+Actually the developer won't add any attribute for this option.
+
+In those cases you don't see the value.
+
+It is not about hidden or not.
+
+So developers don't write this value attribute for this option sometimes.
+
+So in those cases you cannot use it until unless you can see the value attribute you cannot use it.
+
+Okay.
+
+Next.
+
+So I have shown you three different options.
+
+Okay.
+
+So select USA.
+
+First verify it is selected and then select a German again.
+
+Then check if that option is selected.
+
+So in Python especially playwright with Python we don't have any assertion specific assertion for checking
+
+the option.
+
+Okay so in JavaScript and TypeScript we have such type of options.
+
+Because as soon as you selected this you can verify that.
+
+So which option is got selected.
+
+Okay.
+
+But in Python especially this option assertion is not provided.
+
+So which option is got selected like this.
+
+And one more reason is suppose because you are providing the option here, you are providing that option.
+
+So accordingly that option automatically selected, so there is no assertion provided in Python to check
+
+the particular option is selected or not.
+
+But they provide only this method to select the option, whichever is provided in the form of label
+
+or value or index.
+
+Okay, so the such type of assertions are not provided in TypeScript Python especially.
+
+Okay.
+
+Because they haven't they provided assertions only for the UI elements.
+
+So not exact value.
+
+And you can do one thing indirectly.
+
+What you can do is as soon as you selected this and after that inspect this element okay.
+
+And in the same select and which is there.
+
+Right.
+
+This is highlighting that element.
+
+So Germany is there anyway.
+
+Uh ultimately you cannot do this because if you even if you put assertion on this option, it is always
+
+pass.
+
+Right.
+
+Because this is a part of all the options.
+
+Right.
+
+So you can apply visible check on this particular thing, display or not.
+
+But even if you selected or not selected from the dropdown, that visible test is always passed because
+
+that is a part of the selected tag itself.
+
+Always.
+
+So that doesn't make any sense here.
+
+So Python especially playwright Python in this combination these assertions are not supported.
+
+Okay.
+
+All right.
+
+So yeah if you ignore the case sensitivity these are case sensitive values guys okay.
+
+Even if you pass the label values these are all case sensitive exactly the same way you need to pass.
+
+If you provide any other way it won't match okay.
+
+So that will throw an error.
+
+So these are the three different ways and few more things we can do on this.
+
+This is the main activity we can do.
+
+And apart from this we can also check number of options as per our requirement.
+
+Let's say I'm expecting ten options should would be there in the drop down so that I can verify.
+
+So how we can check number of options.
+
+Check number of options in drop down.
+
+Okay.
+
+So the similar type of scenario we have seen in the previous class.
+
+Also we have used one function called count right.
+
+So that is one way we can do uh we need to first count how many options are there.
+
+So another way is uh, we will just find out total number of options so we can these are all options
+
+are there.
+
+We need to count.
+
+So to count all these options, first of all we need to capture all of them.
+
+And again for them we need to write proper CSS which is matching with all these options okay.
+
+So let us try this simple.
+
+Uh I can just inspect this element once again.
+
+And we already written one CSS for locating this drop down.
+
+So what is that hash country.
+
+Right.
+
+So this is the one we have written.
+
+So if I look at this under select all these options are available.
+
+So what are these all options are what.
+
+These are all the child elements of the selector child elements of the selector.
+
+So how we can capture this child elements from the select simply you can say greater than option C all
+
+elements are selected.
+
+Ten elements means a ten options are there in this dropdown.
+
+So this CSS we can use to capture all the options.
+
+So we can say page dot locator specify the CSS right.
+
+So what this will return.
+
+This will return all the options drop down options drop down underscore options.
+
+Now we can find out how many are there.
+
+We can directly put the session.
+
+Or you can use dot count.
+
+But when I use dot count again it will return the count.
+
+But you cannot do a session on that value because value assertions are not there.
+
+So we can directly put assertion on this drop down options.
+
+Right.
+
+So same thing in the previous class.
+
+Also we have seen this expect and how many options we have captured.
+
+Every option is an element.
+
+And then we need to find out.
+
+So how many it should be ten dot to have count to have count ten.
+
+So this is how we can put a assertion on this.
+
+And suppose I want to get all option text.
+
+I want to print them in my console box.
+
+Apart from this assertion, I want to also capture each and every option, and I want to print them
+
+in the console window.
+
+So to get this, uh, we already captured this all options, right?
+
+Drop down options.
+
+And each and every option text I want to capture how to capture, for example, if I have one element
+
+and I want to capture the text.
+
+So what is the method you will use?
+
+We want to capture the text of the element.
+
+What is the method.
+
+The last class we have used it actually we want to capture the text of the particular element text content
+
+right text content method we will use.
+
+But here we have a multiple elements multiple elements.
+
+Then all text contents okay.
+
+All text content same.
+
+So from the drop down options dot all text contents.
+
+So what this actually returns.
+
+This will return the list collection.
+
+All text contents will actually return the list collection.
+
+Now from this particular list, I want to read each and every text into a variable using for loop like
+
+this.
+
+So from this particular list, I want to read each and every text into this particular text.
+
+And after that, I want to store this text into another variable, because if the text content is in
+
+the form of a locator form, then we cannot read each and everything.
+
+So here what we are doing is we are getting all the text contents and storing into one by one into text
+
+text.
+
+Okay.
+
+And that I am going to put inside the options underscore text.
+
+So here the drop down options are what they are.
+
+Just a elements from the drop down options.
+
+We are getting all the text content I'm storing into a variable.
+
+So in the last class we have seen this kind of syntax actually.
+
+Do you guys remember.
+
+So what this syntax will do from the all text contents first text will be stored in the text that again
+
+I'm adding into another list.
+
+So another list I can say Uh, text dot.
+
+There is a method called strip.
+
+So what is the strip method will do is let me write properly.
+
+So text we need to put the bracket okay.
+
+First let me write like this.
+
+Put the whole bracket and test dot strip.
+
+There is a method called strip for text in.
+
+Then drop down options dot or text contents.
+
+So this is for loop.
+
+So this test we are going to use it here okay.
+
+So what exactly it will do is from the drop down options it will capture all the text contents in the
+
+form of list.
+
+So once the list is available, it will read each and every text from that list and store it into text.
+
+Actually, this is a variable, so it will capture the first test I think in the last class I have shown
+
+you the execution part.
+
+Same procedure here.
+
+Also.
+
+Let me repeat once again.
+
+So here the drop down options dot all text contents right from this.
+
+First it will get the first text and store in here, and the same text will be added here.
+
+And the second time another text will be read into the text variable that will be added here.
+
+And the third time another text same thing will be added here.
+
+So why we are using strip method here?
+
+Especially because whenever you read the text content, sometimes you may have spaces before and after.
+
+So it will trim the spaces and it will capture exact text from the element.
+
+So for that we have used the strip method.
+
+This is there in the strip.
+
+So this is there in the list collection method actually.
+
+So we are reading each and every text content storing into the test.
+
+This is a for loop variable and that we are again going to add into the text.
+
+And this is going to store in options text.
+
+So this options text is also a list collection actually.
+
+So once you get all the options into this all the option text into option text variable, then we can
+
+write a looping statement or else you can directly print this.
+
+Also, because this is a simple list collection, I'm just printing the option text, so we'll see how
+
+it is going to print.
+
+Let me run this first.
+
+Okay.
+
+So yes now you can look at this.
+
+So we got all the country names inside the list collection in the form of text okay.
+
+So now we want to print them individually using a looping statement using loop statement Print countries
+
+using a loop.
+
+Very simple because we have a list collection, right?
+
+So for option in options underscore text from the text we are getting all the options one by one.
+
+So from the option text again we are getting each and every option into individually.
+
+But here we will get group not individual.
+
+But here we are just printing individual groups.
+
+I say print print option.
+
+Option is a directly text, so we no need to do anything else directly.
+
+We can print option.
+
+So by using looping statement.
+
+Also we can just print all the options in the console with yes text is a just a variable to store the
+
+data inside the for loop.
+
+Okay, so now we can see previously it is just printed only in the form of list.
+
+And by using for loop we can extract one by one Okay, so this is just for understanding purpose an
+
+interview perspective.
+
+They can ask like this how to extract specific element and how to extract all the elements like that.
+
+So this is how we can handle single selected is very simple and straightforward.
+
+And we need to check or we can select the value.
+
+This is an action method.
+
+And we can put one assertion on count okay.
+
+As I said before, after selecting the value we cannot verify which value is got selected in the dropdown.
+
+So because in playwright Python especially, they provided assertions only for UI, not for the values.
+
+So data validation we cannot do because we don't have such type of assertion provided.
+
+But in TypeScript, playwright TypeScript and JavaScript supported Python, even Java.
+
+Also it is not supported because playwright supported Java also write so playwright Java playwright
+
+Python.
+
+In these combination they have not provided assertions for value validations.
+
+Okay.
+
+Right.
+
+So now this is single selected dropdown.
+
+And let's go to the multi selected dropdown.
+
+And why they have not provided because Py.test is having their own assertions.
+
+Even when you're working with the Java test they will use or test having their own assertions okay.
+
+So that's the reason they have not provided.
+
+That's what I'm thinking.
+
+But when you go to TypeScript and JavaScript we don't have assertion concept there.
+
+So playwright is provided value assertions especially by using Chai library.
+
+So there is a special JavaScript library available which is called Chai library.
+
+So from that it is acquired all assertions and provided value based assertions.
+
+Okay.
+
+Right.
+
+So now let us see how we can handle multi selector dropdown.
+
+So even multi selector dropdown.
+
+Also we have a same type of options but little bit different because we can select multiple options
+
+there.
+
+Here we can select only one option, but there we can select multiple options.
+
+Let me show you that this is test underscore what we will do.
+
+Data simple.
+
+So if you want to do data validation we have already extracted this options.
+
+Right.
+
+Uh again I'm saying this we cannot validate.
+
+Let's say for example here there are multiple options.
+
+Are there in these options you can check a particular country is listed or not.
+
+So let us say there are many options in this.
+
+France is present or not.
+
+And visibility of the France.
+
+We can check by using pie test assertion.
+
+Okay.
+
+Why?
+
+Because we have already captured all the options.
+
+Text okay, so here you can simply write a searching logic.
+
+As soon as this option is equal to France, then assert true like that.
+
+You can put one pie test assertion, but again the visibility test is not possible here because as soon
+
+as you selected some option here, then I want to check this particular box is got selected with the
+
+Germany that I cannot validate.
+
+Okay.
+
+Because there are multiple options are automatically associated with this dropdown.
+
+And even to have a text or to have value is also not supported.
+
+Why?
+
+Because this dropdown itself is one element and these options are a different elements okay.
+
+Suppose these options are not different.
+
+Then there is a possibility.
+
+But to have a text to have value.
+
+So those methods also we cannot use to check that value which is present in the dropdown.
+
+So all options are not there.
+
+Uh will it make you can use index or visible text kind of thing.
+
+So label we have I have shown you label right.
+
+So by using label you can select.
+
+Even if you have 100 elements in the list you can easily capture all those options, even though just
+
+by writing proper CSS we can capture all the options.
+
+Okay, even 100 200 doesn't matter.
+
+And by using looping statement, we can read each and every option.
+
+Compare with your expected value and whenever is matching done, you can put one py.test assertion there.
+
+Okay, that is a procedure.
+
+Okay.
+
+Now let us see the multi selector dropdown test underscore multi-select.
+
+Multi selector dropdown.
+
+It is exactly the same as single select.
+
+And let me copy the same test.
+
+So this is test multi selector dropdown.
+
+Same page I'm using.
+
+Let me remove all these things.
+
+Multi selector dropdown again in the same page.
+
+Again if you just scroll down.
+
+We have a different colors here.
+
+So we can select one or multiple options by pressing Ctrl key.
+
+We can select multiple options.
+
+Let's say red green yellow like this.
+
+Randomly we can select whichever option you want.
+
+Multi-Select dropdown.
+
+Okay.
+
+So now let's see how we can select multiple options.
+
+From the dropdown.
+
+Select multiple Options from the dropdown.
+
+Again three different ways here also three ways by using label by using value by using index.
+
+But syntax will be a little bit different because we want to provide multiple labels multiple values,
+
+multiple indexes okay.
+
+So when I am talking, whenever I'm saying multiple, we always representing the multiple with which
+
+collection list collection by default list collection okay.
+
+So if you want to choose multiple options by using multiple labels.
+
+Those labels we have to keep inside the list collection list.
+
+Similarly, if you want to select multiple options using value attributes, then all the values you
+
+need to keep inside the list.
+
+Same thing indexes.
+
+If you want to provide multiple indexes for multiple options, you need to put them in the list.
+
+That's the only difference.
+
+So let's see first label page dot locator.
+
+And this time I'm taking another selector box I say colors right.
+
+So this is the colors select.
+
+This is the one and ID is there.
+
+So we can directly get this element using ID hash colors one element matching.
+
+Go back.
+
+So this is the element right.
+
+From this we want to select multiple options using label same method.
+
+Again select option see when single select or multi select, we have only one option called select underscore
+
+option.
+
+So normally in the label what we will do we will directly specify the label in the double quotes.
+
+But this time we want to specify multiple labels.
+
+So we need to keep them in the list box.
+
+Here we can pass exact same lowercase uppercase.
+
+Not exactly whichever way they have provided label.
+
+In the same case we need to provide comma next value.
+
+I want to select a blue comma.
+
+Then I want to select a green so you can pass multiple options like this.
+
+This is one approach and this is by default label by label.
+
+So whatever the things I provided in this list these are all labels.
+
+Another option is by specifying the label keyword.
+
+Also you can pass.
+
+So this is all list I will represent with a variable called label I can say label.
+
+So here the label is a keyword Label equal to.
+
+You can specify all the labels.
+
+This is singular.
+
+Label is equal to.
+
+You can put all the labels in the bracket.
+
+So this is also by using label.
+
+So we can select multiple options from the drop down.
+
+So let's go and execute this now.
+
+Okay I'm putting header mode headed mode apply okay.
+
+And then run it.
+
+So I've selected three colors actually.
+
+So yes.
+
+Now you can see red blue green.
+
+All three have got selected I think they are in the proper sequence they have selected.
+
+Even if you just specify the randomly you can select random numbers or random values.
+
+So this is one approach using label.
+
+The next one is using value page.
+
+Dot locator has colors dot select option.
+
+Save.
+
+So how we can specify the values.
+
+Value.
+
+And here you have to provide the keyword.
+
+So without keyword it is not accepting in multi selected order especially.
+
+But if we go back to the single selector dropdown we can specify the value directly in the double quote
+
+or by using keyword.
+
+Okay.
+
+But when you're working with multi selector dropdown you have to write a keyword called value.
+
+And all the values you should put in the double quotations.
+
+That is the procedure.
+
+So we need to use value equal to.
+
+Here we can specify the value.
+
+So let's say I want to select red comma and white comma say green.
+
+So three values.
+
+These are all values okay.
+
+You should specify the value keyword, you must specify the value keyword, so otherwise it is not allowed
+
+by values.
+
+Okay, now let us check it.
+
+Multi-Select.
+
+Yeah.
+
+Now we have selected randomly red, green and white.
+
+So random values are being selected.
+
+And this is one approach label by value.
+
+So now final one is indexes for index.
+
+Also we need to specify the index keyword.
+
+Yes values are case sensitive.
+
+Even labels also case sensitive.
+
+Okay.
+
+Values and labels also case sensitive.
+
+Exact case you need to provide.
+
+And the next option.
+
+Page dot locator.
+
+Hash colors dot index.
+
+Select option and again for index.
+
+Also we have to provide the index keyword.
+
+And you can pass indexes here by separating comma numbers.
+
+Let's say I want to select second one and fourth one two values I want to select two options.
+
+I want to select and remember guys when you when you are using value or index.
+
+In both the cases the keyword is must.
+
+When you're working with the multi select dropdown okay but only the label case.
+
+The label is optional here.
+
+But when you go to single select label is optional.
+
+Value is also optional.
+
+Index is mandatory.
+
+Index is mandatory for every both single and multi select.
+
+The keyword is mandatory but in multi select value is also mandatory.
+
+But in single select the label is optional.
+
+Value is also optional.
+
+Yes, you can give where order order is not important.
+
+Okay, so whichever order you want to give suppose I'm selecting four comma two.
+
+That's still fine.
+
+Okay.
+
+Order is also okay.
+
+Whichever order you want, you can just select running it.
+
+So given four two now four is got first selected, then two is got second is two is selected.
+
+Okay.
+
+So you can put whichever order you want.
+
+So these are the options three different ways.
+
+Using label using values using index by index.
+
+So all the labels we need to keep inside the list.
+
+And also values we have to keep inside the list and even indexes.
+
+Also we need to keep inside the list.
+
+So that's how we can select multiple values from the drop down.
+
+Again same procedure.
+
+How to count the number of options in the single.
+
+Select how we have done in the same way multi select.
+
+Also we can do.
+
+So.
+
+Now I want to count the number of options.
+
+So we need to write a proper CSS has colors one element given greater than an option.
+
+This is matching with seven elements means seven options are there, so get this locator and use it
+
+page dot locator.
+
+And this is returning group of options.
+
+Group of options.
+
+And I'm storing into variable drop down underscore options.
+
+So once we get this drop down options we can count how many are there.
+
+One assertion you can put here.
+
+So expect drop down options dot to have count to have count.
+
+How many are there seven.
+
+So this is how we can put assertion.
+
+And again if you want to read each and every option and if you want to print same procedure, whatever,
+
+whichever procedure we followed here in the single select same procedure.
+
+So there is no difference.
+
+So let's execute and see.
+
+This is Multi-Select.
+
+Okay, done.
+
+So then my assertion is got passed.
+
+So total number of options are seven.
+
+So this is multi-select dropdown.
+
+Okay.
+
+So now let me show you a few things.
+
+Interview point of view.
+
+Few things are important.
+
+Uh, sometimes we should also check the options are in sorted or unsorted order.
+
+So if I look at here sorted list.
+
+So in this particular dropdown this is again multi-select dropdown.
+
+So all these elements in the sorted list.
+
+So all the options are arranged in sorted order in ascending order.
+
+And the colors is an unsorted list.
+
+These options are not unsorted.
+
+So we need to check the options are sorted, order or not.
+
+The options are sorted order or not that we need to check.
+
+So simply during interview they will ask write a simple logic for that.
+
+Okay, so let's see how we can check the dropdown elements or options are in sorted order or not.
+
+Okay so let's go and create another example.
+
+So test underscore sorted drop down.
+
+Okay.
+
+Same script I'm just copying from here.
+
+Remove all these things.
+
+Okay.
+
+So now the same page.
+
+Now you want to check the drop down options are in sorted order or not.
+
+So whichever dropdown options we are going to check we need to capture those options first.
+
+Okay.
+
+So I'm just getting the options from the first.
+
+Let us see the colors.
+
+Because this is unsorted list and the same logic we will apply for sorted list.
+
+Okay, so both the boxes I am going to deal with now.
+
+So first let us take the colors itself and check these options are sorted or not.
+
+Obviously these are not sorted and the sorted list options, these are all sorted so that we need to
+
+find out through our logic.
+
+So let's capture these options from the colors.
+
+So how we need to capture this.
+
+Go and inspect go to Selector Hub and the name of the dropdown is colors hash colors.
+
+Hash colors.
+
+And I say greater than options.
+
+So this is giving a zero element and not options.
+
+It is a just option okay seven elements.
+
+They are actually not sorted order that we need to check whether sorted or not.
+
+So I'm taking this one first page dot locator.
+
+And this is a one.
+
+So this is actually what this is unsorted.
+
+Colors is what this is a unsorted list.
+
+Also I'm taking another drop down.
+
+Uh, let us take this sorted list okay.
+
+And inspect this element.
+
+And there is a ID called animal.
+
+So with this ID we can locate this element hash animals one element and say options option.
+
+And ten elements are matching.
+
+So this is animals drop down which is sorted that also I'm locating page dot locator.
+
+Specify this.
+
+This is sorted list I'm taking unsorted and also sorted list both the list I'm taking.
+
+This is the one and this is the one.
+
+So I want to check the sorted list is sorted properly or not unsorted is unsorted or not.
+
+Okay, so first we will deal with the and I'm storing this options in a variable.
+
+I'm creating one variable I say drop down.
+
+Drop down.
+
+Underscore options.
+
+Okay I'm taking this variable I'm trying to use one drop down.
+
+First let us take this one first okay.
+
+Unsorted list I'm taking first okay.
+
+So we captured all the options from this drop down.
+
+And I want to capture the option text values right.
+
+Until unless we capture the text values of this options, we cannot check they have sorted or not.
+
+So we need to extract them.
+
+So again the same approach.
+
+Previously we have used one for loop inside the list right.
+
+Same thing.
+
+So I'm using text dot strip method strip.
+
+Better to use strip method always so that it will trim all the spaces for text in and the drop down
+
+options, and how to capture all the text for every option.
+
+What is the method?
+
+Dot all text contents.
+
+All text contents.
+
+So this will return all the text content one by one into a list.
+
+And this is again trimmed here and storing into another variable called options underscore text options
+
+underscore text okay now by using this we need to deal everything.
+
+So we capture all the options text in the variable.
+
+So once we capture this this is actually what this is actually virginal list virginal order right.
+
+This is having virginal order.
+
+So what I will do is I will just maintain this list separately.
+
+But I want to copy this list.
+
+Copy this list into another variable called.
+
+I call it as a virginal list.
+
+So what I have done here is I have just captured all the text option text into variable and virginal
+
+order only.
+
+Okay, so in whichever order the options are arranged here on the same order, I capture everything
+
+into this and I'm making another copy of this.
+
+Okay, because list is mutable or immutable, because if you do some action here, will this impact
+
+the virginal one?
+
+Yes or no?
+
+No.
+
+Okay, so we are just taking another copy of this option.
+
+Text.
+
+This is the virginal list.
+
+This is the virginal list.
+
+Now how we can make it sorted list.
+
+So this is virginal list.
+
+Okay.
+
+The options list I copied and maintaining another variable.
+
+Now I'm taking the same options text.
+
+I want to sort them.
+
+I want to sort them.
+
+So how we can do sorted.
+
+So we have a method called sorted.
+
+Specify the list.
+
+And that I'm going to store in the sorted list.
+
+Sorted underscore list.
+
+So this is a predefined function.
+
+Sorted is a predefined function predefined function.
+
+So when you pass a list collection inside this sorted method this will be sorted and store them in another
+
+variable.
+
+Now we have a list and a sorted list.
+
+If both are equal then what is our expectation?
+
+If both are equal then we can simply confirm the list is sorted, right?
+
+If both are not equal, for example, if both are not equal, then we can confirm they are not sorted.
+
+So that is simple logic guys okay, so this options list is a list collection where we maintain everything
+
+into this and we are taking two copies of them.
+
+So one copy is having a personal list and another copy means after sorting we are making another copy.
+
+Actually this is before sorting.
+
+This is after sorting.
+
+So before sorting and after sorting, if the values are exactly the same, right?
+
+If the list are both are same, then we can confirm the list is sorted order.
+
+Right.
+
+So how we can compare the two lists?
+
+How can we check the equality of the two lists?
+
+Equality.
+
+So let's say I have one list called 12123.
+
+Another list is also having one two, three.
+
+How we can check the equality of the list simply using double equal to we can check.
+
+Suppose let me print first before checking print original list printing version list and again I'm printing
+
+sorted list.
+
+Sorted list.
+
+So this is our sorted list.
+
+So before assertion, before comparing I'm just trying to print them and see how it is going to print.
+
+So again go to run configuration run in header mode.
+
+Apply.
+
+Say okay.
+
+Okay.
+
+So now let's see.
+
+So we are capture all the options and making as one version list one sorted list.
+
+So we're not we are not performing any action for now.
+
+It is just capturing the data.
+
+All right.
+
+Now we can see this is the original list.
+
+This is the exact order the sorted list is maintaining.
+
+And after sorting, actually, this is the order.
+
+This is a sorted order.
+
+But are they matching both?
+
+No.
+
+If they are not matching, what does it mean?
+
+That is not sorted.
+
+Actually, that is not sorted.
+
+Okay.
+
+Let us apply the same logic for the sorted dropdown.
+
+So let us apply this.
+
+Let me enable this and comment this same.
+
+This time I'm taking sorted dropdown sorted list.
+
+So this time both the lists should have same element same arrangement.
+
+When I run this again it should be equal now because I'm taking the sorted elements sorted dropdown.
+
+Yes.
+
+Look at this.
+
+This is the original list and this is the sorted list.
+
+See the element first.
+
+Cat.
+
+Dear cat same.
+
+So that means what the original elements and sorted elements are exactly the same order.
+
+So we can confirm this particular dropdown is a sorted dropdown.
+
+Yeah they are sorted as a pre-sorted actually.
+
+Okay.
+
+So this if you look at the sorted list this is pre-sorted already sorted.
+
+The first one is not sorted.
+
+So that's the reason I have done the same logic.
+
+Apply the same logic for both the dropdowns in the first dropdown.
+
+Virginal and virginal and sorted list is not matching in the second one it is matching means what?
+
+Which one is sorted?
+
+One.
+
+The second one is sorted one.
+
+First one is not sorted one.
+
+So how we can confirm that by comparing virginal and sorted.
+
+Now we can write one if condition.
+
+If the virginal list virginal list equal to the sorted list.
+
+So then we can simply say drop down is sorted order.
+
+Or you can say drop down options are sorted order if they are equal, else if they are not equal.
+
+Print drop down.
+
+Options are Not sorted.
+
+Not sorted order.
+
+We are not sorting while testing, only checking if sort.
+
+Yes, we are just checking sorted or not.
+
+That's it.
+
+Actually we are not sorting actually.
+
+So why we are taking this help of sorting method here is because the original and after sorting there
+
+should be comparison, right?
+
+How we will know whether sorted or not.
+
+As soon as you see this box, how we will know whether they are sorted or not.
+
+We don't know, right?
+
+We need to apply the logic sorted method.
+
+We need to apply.
+
+So once we apply the sorted method then we will get the sorted list.
+
+So original list and sorted list.
+
+If both are equal then we can confirm the drop down options are sorted order.
+
+This is simple logic okay.
+
+Why we are sorting the options?
+
+Because we want to know those options are sorted or not.
+
+If I don't know if I don't sorted yourself here, how will confirm whether sorted or not by just seeing
+
+only original list.
+
+Okay, so that's not possible.
+
+So we need to take the help of sort method.
+
+Now we will apply the same logic for sorted list and also unsorted list.
+
+So let us see the first one again.
+
+Let me comment.
+
+Okay.
+
+So comment the okay let us try this so sorted list I'm applying.
+
+So this logic I'm applying for the sorted dropdowns drop down is already sorted.
+
+So I just want to check it run it.
+
+So we're not doing any action on this UI.
+
+We're just capturing the options and checking their sorted order or not.
+
+See now dropdowns options are sorted order because we have sorted list itself.
+
+So it is confirming.
+
+Similarly, if I take this one second one is actually unsorted order.
+
+So our logic should check it actually.
+
+Let me run it.
+
+Okay.
+
+Yes.
+
+Now I can see both are exactly the same order list and sorted list is equal.
+
+Then we can just drop down options or not.
+
+Sorry, sorry.
+
+This is different.
+
+So this is unsorted list we have taken.
+
+So you can see the order is different.
+
+Red blue green and blue.
+
+Green green.
+
+So the order is different.
+
+So they are not in the sorted order.
+
+So we can do like this.
+
+And if you want to put bit succession you can put it here along with this.
+
+Simply you can write assert true assert true.
+
+This is Py.test assertion guys okay this is Py.test assertion.
+
+But in the report this won't be, uh, reported actually.
+
+And here you can say assert false.
+
+Assert false.
+
+This is actually, uh, pytest assertions.
+
+Okay.
+
+If it is true, then the test will pass.
+
+If it is fail, then test will fail.
+
+So you can add this, but this is optional.
+
+I'm just saying it's not recommended to use by Pytest assertions here.
+
+Okay.
+
+So this is simple logic which we can apply for single select and multi select.
+
+Right.
+
+So understood everyone so far.
+
+So they're very simple and straightforward.
+
+So there is not uh much thing in this simple select and multi select.
+
+So they are built in methods we can use.
+
+Yes.
+
+Here we are sorting it.
+
+Actually this is the logic okay.
+
+So we are taking the unsorted list I'm sorting it.
+
+Why.
+
+Because we want to sort it.
+
+See this is a logic guys.
+
+Let me explain one more thing.
+
+I think you have not understood this.
+
+I'm just checking this.
+
+Let's say two three, one four.
+
+I have given this list.
+
+I have asked you to check this is sorted or not.
+
+How?
+
+We will know how we will say this.
+
+Sorted list or not, ascending order or not.
+
+How?
+
+We will say generally you will compare the values, right?
+
+So you have to know first what is the sorted order.
+
+Then only you can check it.
+
+So as per your understanding, what is the sorted order 1234.
+
+This is our understanding, right?
+
+This is if the elements are in like this.
+
+This is sorted order.
+
+If you know this thing until unless you know this thing, you cannot check or you cannot know this is
+
+in sorted order or not.
+
+Right?
+
+So before telling this is a sorted order, you have to know actually what is sorted order.
+
+So then you will compare both.
+
+If both are equal, then you can say sorted order.
+
+If both are not equal, then not sorted order.
+
+That is the logic.
+
+So that is the reason we are maintaining the original list in one variable.
+
+And we need to also know the sorted elements.
+
+So how we will get the sorted elements.
+
+If we apply this sorted method then you will get the sorted elements.
+
+Now we have this one and also this one.
+
+So then we can compare both and we can tell if both are equal it is sorted.
+
+If both are not equal then it is unsorted.
+
+So this is the logic.
+
+Okay.
+
+So this is ascending order.
+
+And if you want to check the descending order again you have to reverse the list.
+
+Reverse list reverse.
+
+You need to write a looping statement looping logic.
+
+Do you have a reverse function in the list?
+
+Reverse can check it actually.
+
+Yes.
+
+So let's see in the sorted method can say reverse equal to.
+
+Do we have that option.
+
+Reverse equal to true.
+
+I forgot this actually true.
+
+If you have this option you can use it or else no I think yeah true is uppercase.
+
+Yeah.
+
+You can specify this.
+
+Okay.
+
+You can specify this.
+
+So then it will compare the values in descending order.
+
+So this is the option which is having here it is not applicable.
+
+But because in the dropdown the options are in ascending order only.
+
+So that's the reason this this won't work in this particular case in this example especially.
+
+But if the elements are in descending state or descending order in the UI, then you can verify that
+
+these elements are in descending order or not.
+
+And in that case you can use this one.
+
+Okay.
+
+So this is a simple logic guys.
+
+So now based on these two, I'll give an assignment for today's class.
+
+You guys can try this.
+
+Yes.
+
+Only after sorting, we can reverse.
+
+So we have seen this actually during Python sessions.
+
+Please go through my list collection class.
+
+You will understand this.
+
+Okay.
+
+I have explained all these functions.
+
+Reverse sorting, ascending order, descending order, strings, numbers.
+
+So string methods are all the list methods.
+
+List functions have explained.
+
+There is one dedicated session for that, so please go through this.
+
+You will understand how we can work with the list collection especially.
+
+Okay, so there is one assignment you guys can try today.
+
+Uh, go back to this application.
+
+This is B stack demo.com.
+
+So this is application I will also bring in the chat box.
+
+So what you need to do is here you can see so many products along with the titles and name and titles
+
+and along with the prices.
+
+ISIS.
+
+So in this, uh, what you need to do is, first of all.
+
+You need to check this particular drop down here.
+
+You can see this.
+
+This is a visible or not or enabled or not.
+
+You need to check there is the first validation.
+
+And after that you need to select this option.
+
+Lowest to highest select the lowest to highest.
+
+This is simple.
+
+Select dropdown.
+
+Select an option.
+
+So once you select it all the products are arranged in ascending order with prices based on the price.
+
+All the products are arranged in the ascending order.
+
+So first you can see the first product is a lowest price and the last product is the highest price.
+
+Okay.
+
+So you need to select this lowest to highest.
+
+Then you will see all the products from lowest to highest.
+
+That's the one thing.
+
+So next thing is you need to just print all the title of the product and the price of the product.
+
+For each product, you need to print the title and the price of the product.
+
+So how we can achieve this?
+
+You need to first capture all the titles of the products, maintaining the one collection list, and
+
+capture all the prices of the elements or prices of the product and maintain another list.
+
+So you need to maintain through two different lists.
+
+One list contains the name of the product, another list contains only prices of the product, and after
+
+that, by using a looping statement, you need to just print product name and the title one after another.
+
+Let's say first I want to print the title of this product and price after the title of the second product
+
+and price, title of the third product and the price.
+
+Like this.
+
+You need to print titles of all the products along with prices of all the products.
+
+And after that validation, you need to print the lowest price product, and you need to also print
+
+highest priced product because you will maintain the list also.
+
+Right?
+
+So just you need to apply one slicing operator.
+
+From that you can get it.
+
+So lowest price product and highest price product you need to get.
+
+That's the last thing you need to do.
+
+So in this assignment you don't do any assertions but you need to just print the output.
+
+So what I'm expecting from this.
+
+So I'm again go through each and every step.
+
+I will provide the document also step by step what you have to do.
+
+First open the page.
+
+Then locate the order by dropdown element.
+
+As I said here.
+
+Locate it and check which is visible or enabled or not.
+
+So that's the next one.
+
+So locate Order by dropdown and assert that it is visible or enabled.
+
+And after that you need to sort the products first.
+
+For sorting.
+
+You don't need to do anything, just you need to select the option from lowest to highest.
+
+If you select this option, products are automatically sorted.
+
+You don't need to apply any specific logic for that.
+
+So after that, select the lowest to highest option from the dropdown and then all products will be
+
+sorted.
+
+And then you need to extract the product data like all prices, each and every product price and each
+
+and every product name.
+
+And after that you need to print price and name of each and every product using looping statement.
+
+And finally, you need to also print the lowest price product and the highest priced product.
+
+So these are the steps I will provide the solution also.
+
+But you need to do this your own simple logic.
+
+Very simple.
+
+Nothing new in this based upon today's class only you have to do this.
+
+And this is another assignment this you can do tomorrow session.
+
+Tomorrow I will discuss about auto suggested dropdown along with the hidden elements how to handle hidden
+
+elements.
+
+So such type of dropdowns you cannot inspect.
+
+Suppose here you will able to easily inspect these dropdowns.
+
+You can see and you can inspect each and every option.
+
+If you right click on this dropdown, you can go and see everything in HTML.
+
+Here you can see all the options.
+
+But these options dynamically displayed here you cannot capture or you cannot inspect these option elements.
+
+So such type of dropdowns are hidden dropdowns.
+
+And sometimes auto suggestions automatically comes.
+
+So they are little bit complex.
+
+They are called as a bootstrap dropdowns actually.
+
+So we will see that in the next class.
+
+And after that you can try the second assignment okay.
+
+So once I started discussing about bootstrap and Auto suggested dropdown tomorrow class.
+
+And then you can try second exercise.
+
+And for today's class you have to do this based upon today's class okay.
+
+So that is all about today's class I'm stopping here tomorrow we will continue this.

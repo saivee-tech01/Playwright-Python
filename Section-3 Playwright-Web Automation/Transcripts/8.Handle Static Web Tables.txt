@@ -1,0 +1,1898 @@
+All right.
+
+So in today's class I will see how we can handle web tables.
+
+And there are many types of tables.
+
+And we can call them as a static table or basic HTML table.
+
+And the dynamic tables and then pagination tables.
+
+There are multiple designs are there based on the design we can categorize them.
+
+So static table is nothing but the data is always static.
+
+The number of rows number of columns the data.
+
+Everything is static.
+
+So they won't change every time.
+
+So the type of table is called static table.
+
+Same number of rows.
+
+Same number of columns, same type of data.
+
+Every time will be there.
+
+There is no change in the number of columns.
+
+There is no change in the rows as well as in data.
+
+So such type of tables we call them as a static HTML tables.
+
+And another type of tables, which we have called dynamic tables, means the number of rows and columns
+
+keeps changing.
+
+Even the data is also keep changing.
+
+So such type of tables are called dynamic tables, and the third category is pagination tables.
+
+So pagination table means the table, let's say have 100 rows in my table.
+
+But at a time we can see only ten rows.
+
+Then once you go to the next page then we will see another ten rows.
+
+Then again go to next page.
+
+Then we will see another ten rows.
+
+So we need to navigate through each and every page.
+
+Then we will see rest of the records.
+
+So that is the type of table which is called as a pagination table.
+
+And it depends on the there are various types of designs.
+
+Are there.
+
+Basically these are the three types of tables.
+
+Most of the times we can see on the web page.
+
+So today we will look at the static table so that we need to understand some basic stuff about the table.
+
+So what is a how we can represent the table row column.
+
+How we can capture the data from the table.
+
+So the basic things we need to understand.
+
+So we will start with the static table.
+
+And once you understand about static table and different type of operations we are going to do so.
+
+Once understood the static table then we will see how we can handle dynamic tables and also pagination
+
+tables.
+
+Okay.
+
+So I will also providing the nodes right.
+
+So every day mostly I'm providing the nodes everything I'll put inside the nodes.
+
+I'm not writing anything so far no issues okay.
+
+All right.
+
+So now let's go and create new directory for today's class.
+
+Day 25.
+
+Now inside this I'm going to create a new Python file.
+
+So today I'm going to talk about static table how to handle static table.
+
+So once you understood all the concepts of static table then we will discuss about the pagination tables
+
+and dynamic tables.
+
+So I'm going to show you a number of tables with a different type of designs.
+
+Also I'm going to give you more number of assignments on the table concepts okay.
+
+So first let us start with the static table.
+
+I'm just giving some module name called test underscore For static table.
+
+Okay.
+
+Now let's go to the page.
+
+So test automation practice.com.
+
+So in this if I just scroll down the page uh you can see the tables.
+
+This is the static table a sample demo table I've given.
+
+And this is the dynamic table.
+
+So this data uh rows columns keeps changing every time when you refresh the page okay.
+
+So you don't see the same number data is there.
+
+But this data won't be displayed on the same row every time.
+
+So the columns rows everything is changed.
+
+This is the one of the example for dynamic table.
+
+And this is the page table.
+
+So here you can see there are only five records.
+
+You can see if I go to the next page then rest of the records then go to next page.
+
+So we need to keep navigating to each and every page.
+
+So then then we will able to see all the data.
+
+So this is a sample page table.
+
+So apart from these three tables I'm also going to show you some other type of tables so you guys can
+
+practice more on them.
+
+Actual on the e-commerce applications actual how tables looks like.
+
+But before that we need to understand how to handle them.
+
+So then we will start doing the practice on the actual tables on the applications.
+
+Okay.
+
+So now today we'll see how we can handle the static table.
+
+And we'll see various types of operations we can do on this static table.
+
+Okay.
+
+So first of all we have already created new module.
+
+Now inside this I'm going to import a package required package and then write a diff function.
+
+Def test underscore static underscore web table.
+
+Static underscore web table.
+
+So I'm passing page picture from the page class.
+
+Okay.
+
+So now first thing is what we need to launch our page.
+
+So let's say page dot go to I'm launching my page.
+
+And after that so here the locators.
+
+What we are using is very important.
+
+And because we are going to work with the number of rows, columns again each and every column, data,
+
+rows, data, everything we are able to capture and everything we should able to assert.
+
+Okay, so the first thing before start working with any table.
+
+So we need to get the table first.
+
+We need to get the locator of this particular whole table.
+
+Because if you look at this table and see the Dom structure and try to understand the tags, what are
+
+the tags and attributes are available for the table.
+
+And if I look at this table the table is a tag actually.
+
+Right.
+
+And there is a name attribute available for this table called book table.
+
+This is a name attribute available for table.
+
+And in the insert the table every time.
+
+Mostly we can see t body.
+
+T body is representing the whole body of the table.
+
+And if I look at inside the T body there are multiple tiers are there.
+
+So every tier is representing one table row.
+
+Now if I inspect this element you can just notice here when I place cursor on each and every tr, it
+
+is pointing to a different rows in a table.
+
+So the header part is also part of the first TR and second tier third 4567.
+
+So every TR inside the T body representing one table row.
+
+Now if you expand the first tr there are multiple tags called t h a t h is representing table header.
+
+So your book name author subject price these are the book headers of the table.
+
+So these are headers kept inside the tag.
+
+So inside the first TR.
+
+But if I look at the second tr the tag has got changed to read.
+
+So actual data is started from the second row.
+
+So table data is always represented with the TD table data.
+
+So the first row is having t h which is representing table header.
+
+The second row is having TD's.
+
+tedious.
+
+Each is representing a data in the first row.
+
+Now if I go to another row again there is another TD tags.
+
+So every TR contains a multiple TD tags.
+
+And if I look at here TR and TD or tags doesn't have any properties or attributes, but only the table
+
+is having one attribute called name equal to book table.
+
+Other than this, everything we should able to access only through tags only.
+
+Okay.
+
+So first, before working with the table, let us capture the locator for this whole table.
+
+So how to write the locator for this table.
+
+Go to selector hub I'm going to write a CSS so I can use a tag called table.
+
+And you can see when I say table five elements are matching so that there are five different type of
+
+tables are there in this page.
+
+So we need to filter them.
+
+So to filter them we need to provide the one of the attribute of the table.
+
+Let's say name equal to and table name is what book table.
+
+So once you provide it now it is actually pointing to the whole table.
+
+This is the locator we are going to use.
+
+This is CSS locator we are going to use to grab the table element.
+
+So first I'm locating the table the complete table.
+
+So we can locate page dot locator.
+
+Specify the CSS specify the CSS.
+
+So this is the actually table but actually inside the table.
+
+Also we are going to work with this table rows and table data.
+
+So where exactly the table rows and data is present inside the body.
+
+So that also we need to specify given space and say t body.
+
+So we need to provide this.
+
+And this is a complete table along with the T body we capture.
+
+Because later on we will work with the table rows and columns.
+
+And they are actually present inside the T body.
+
+So this is the CSS we have captured.
+
+And then I'm storing into the variable called table okay.
+
+Table locator.
+
+Now, if you want to check this table is visible or not, you can put one exception here.
+
+Assertion.
+
+Expect the table and how we can check the visibility.
+
+Simple to be visible.
+
+So this assertion will check the table is visible or not.
+
+So this is the first thing.
+
+So before performing any actions or before performing any operations on the table, we need to first
+
+capture the table in the form of locator and then verify the visibility.
+
+Now my first requirement from the table first requirement I want to count number of rows in a table
+
+and then verify them.
+
+Counter total number of rows in a table.
+
+And even the count.
+
+Also we need to verify.
+
+This is my first requirement.
+
+Count the number of rows in a table.
+
+So if I look at this uh there are TR tags right.
+
+So every TR is representing what a row in a table every year is representing a row in a table.
+
+And where exactly the trees are present inside the table?
+
+Tbody.
+
+So we have already created table tbody locator.
+
+Right.
+
+And if I give one space and say tr see seven elements are matching.
+
+Now what this is doing is the CSS actually returning the seven elements.
+
+Every row is representing one element here.
+
+So if I capture this look at if I use this locator this is actually returning seven elements.
+
+So that is exactly equal to number of rows in a table.
+
+Right.
+
+But till here we have already captured the table earlier.
+
+So till here we have already captured the table and stored them in a variable.
+
+So if you want to get all the tears from this particular table, you no need to write the complete CSS.
+
+So instead of that normally how we can capture the CSS page dot locator specify the complete.
+
+This is actually written all the rows.
+
+This is actually written the all the rows.
+
+And then we can easily count them.
+
+So we can use rows dot count if you want to print the count.
+
+Or else if you want to put a section, you can say expect rows dot to have count.
+
+So we have a method to have count is seven.
+
+This is a validation okay.
+
+But till here we have already captured the table earlier.
+
+So what we can do is this table I can use it here.
+
+Normally we use page dot locator right.
+
+But here we simply say instead of page simply say table dot locator.
+
+And this is one of the shortcut okay.
+
+So most of the times the locator method will access through page class page object.
+
+But here because table is already captured from where the table capture page dot locator.
+
+So instead of writing this whole thing you can just remove this.
+
+Now just put so from the table we are getting all the TRS locator is what tr tr is nothing but what
+
+is simple a tag name.
+
+Okay, so table dot look at this is a shortcut actually.
+
+So don't confuse by seeing this.
+
+This is exactly equal to this one.
+
+Okay.
+
+So I'm just trying to reduce the code equals to this one.
+
+So because we have already created the table so we already captured the table into variable.
+
+So you no need to write this part because we have already captured that.
+
+So we are just reusing this table attribute here.
+
+This variable we are reusing here.
+
+And rest of the part only tr.
+
+We need to specify that you can specify using locator method.
+
+And this will actually return the rows.
+
+And we can verify how many rows are there okay.
+
+This is the one.
+
+Again if you want to count the number of rows.
+
+And if you want to print them what you can do rows dot count.
+
+General method.
+
+We have rows.
+
+So this we can print.
+
+So we can create one variable called row count equal to.
+
+And then you can simply print number of rows in a table and simply say row count.
+
+Okay.
+
+So this is how we can validate.
+
+Or we can capture the number of rows in a table.
+
+And we can validate number of rows in a table.
+
+So let's go and execute this I'm just running the modification and say hyphen hyphen edit mode apply
+
+okay.
+
+And then run it.
+
+Perfect.
+
+Now yeah.
+
+So number of rows in a table.
+
+Exactly seven.
+
+It is returning perfectly fine.
+
+Okay.
+
+So you can do another way.
+
+So first we can count the number of rows and this row count, you can pass it here instead of hard coding
+
+this value.
+
+So you just count the number of rows first and this row count.
+
+Because if you don't know the number of rows initially, if you already know number of.
+
+So suppose you are expecting some number of rows.
+
+You can hardcode this value.
+
+Suppose if you don't know then you can get the number of rows from the table that you can pass inside
+
+the assertion.
+
+That is another way.
+
+Okay, so this is my first requirement.
+
+Count the total number of rows in a table.
+
+Similarly, we can also count the number of columns or number of headers in a table.
+
+There's another requirement.
+
+Second count total number of columns or headers in a table.
+
+Headers in a table exactly the same procedure.
+
+So we have already captured the table.
+
+And from the table we grab all the table rows, but now from the same table from the first TR, we have
+
+to count the header part.
+
+So if I look at this table inside the D part if I go to first tr.
+
+So what are the tags which we have inside this d h.
+
+So if you count how many tags are there here that is exactly equal to number of columns or number of
+
+headers right.
+
+So if you want to write CSS how we can write.
+
+So table tbody tr Tbody tr.
+
+And then in the tr TH4 elements.
+
+So when I say tr by default it will take first tr so tr in the t h.
+
+So this particular CSS is returning four elements means four header tags are there.
+
+So we have already captured the rows till here we have already used this path.
+
+Only thing is we need to specify the t h.
+
+Only thing is we need to specify the t h.
+
+Right.
+
+So if I go back to see.
+
+And here.
+
+So we have already captured the rows here From the rose.
+
+From the rose.
+
+Okay, I can say rose, because the rose is not.
+
+But there are multiple rose out there.
+
+Right.
+
+There are multiple rose.
+
+So rose are dot.
+
+Again we need to use locator.
+
+So what I'm doing is instead of writing this whole thing, I'm just trying to reduce the code actually
+
+how we how we need to write page dot locator.
+
+And this is how we need to write.
+
+So this will actually returns what number of columns or headers columns or headers will be returned.
+
+But if I look at this this part is actually table.
+
+And when I add this tr this is actually returning the rows.
+
+So we have already done this part here.
+
+So that's the reason I'm taking help of this rows.
+
+And instead of page locator I'm using rows dot locator rows dot locator.
+
+And because I'm using this rose rows is nothing but what this whole locator.
+
+So I'm trying to remove till here I just specify the th.
+
+So this is exactly equals to what exactly equals to this one tr and th also.
+
+So this will actually return the number of headers or column from the table okay.
+
+So once get it then we can count how many are there.
+
+So we can add one assertion.
+
+Expect take this columns dot to have count.
+
+So you're expecting four.
+
+And again if you want to get them and print same procedure.
+
+So take this columns dot count.
+
+So this is giving the column count column underscore count.
+
+So this we will try to print here print number of columns Names or headers in a table.
+
+So this is the procedure we have to follow.
+
+So obviously we are expecting four here.
+
+Let's run this one more time.
+
+Yes that is very important okay.
+
+So if you want to reuse those variables in the later sessions then you have to keep these variables
+
+alive because we already captured the rows.
+
+This is called as a chaining of locators concept chaining of locators.
+
+Because if you already located something here and for further further elements, we can use the same
+
+variable here to identify or to locate the further elements.
+
+You can reuse this variable.
+
+So here I'm using table here.
+
+And I capture the TR and store them another variable.
+
+And here I'm reusing the same rows here rows of t.
+
+So now I got the columns okay.
+
+This is important.
+
+Okay now.
+
+So we have find out the number of rows and number of columns.
+
+So far we just worked only on the row and column number or column row and column count.
+
+Now we'll try to work on the data of the table table data okay.
+
+Yes we should follow the proper sequence okay.
+
+So when you're recording the suppose here table is already captured.
+
+So here I can use table.
+
+So here the rows is already captured.
+
+So here I can use the row.
+
+So this is the dependent okay.
+
+Until unless you get there you cannot use rows here until unless you get the table you cannot use table
+
+here.
+
+That's the sequence of actions.
+
+And if you are confusing about this you can directly write the complete path.
+
+Complete CSS.
+
+Yes.
+
+Table row column.
+
+So that is a hierarchy okay.
+
+So now let us see another requirement.
+
+Third requirement.
+
+So now we'll try to work with the data in the table.
+
+So I want to read all the data from the second row of the table.
+
+Let's see how we can achieve this.
+
+Read all the data from second row of the table.
+
+Second row of the table.
+
+I want to read all the data.
+
+All the data means what?
+
+All the columns.
+
+Data?
+
+All the data in the sense all the columns.
+
+Data from second row of the table.
+
+Now if I look at here, actually the first row is a header part.
+
+So we can simply ignore that.
+
+So the data is started from second second row here.
+
+Right.
+
+So I want to capture the data from this particular row.
+
+So I want to capture these values.
+
+Learn selenium omit selenium 300.
+
+So these are the values I want to capture not the header part.
+
+So I want to capture this one.
+
+So to capture this row we already captured all the rows previously.
+
+Have you remember here?
+
+Yes.
+
+In the first step itself, we captured all the rows from a table.
+
+Now, what I'm going to do is I'm going to use that rows.
+
+And from that rows which row you want to capture, which one?
+
+The first one or second one, second row.
+
+Because the first row is a header we can ignore it.
+
+Now we need to capture the second row.
+
+So to specify the second row we have one method here in the last class.
+
+Also I've told you so there are here rows are nothing but what multiple elements I want to capture specific
+
+element yes dot and nth of two.
+
+So this is actually written the first row.
+
+That means the second row.
+
+Because first row is a header part it will return the second row okay.
+
+Now this is actually returning the entire row.
+
+This is the one.
+
+This is the one.
+
+Because when I say one that will return the header part, when I say one that will return the header
+
+part.
+
+But I want to work with the data, not the header part.
+
+So here I want to get the all the data first raw data from the first row I'm saying okay so how to get
+
+the data from the first row.
+
+If I go back and see the Dom uh, this is my first row.
+
+So this is my first row means headers part.
+
+You can ignore this second row and the the CSS which we specified here the rows which is actually pointing
+
+all the rows.
+
+But we specify dot n of two.
+
+That means the second row.
+
+So in the second row we want to get this data.
+
+So to get this data in which tag the data is accumulated here in TD tag TD.
+
+So we need to write the proper locator for this.
+
+So simply what you can do dot locator.
+
+Because we already captured all the rows from the rows we captured nth row.
+
+And in intro.
+
+What is the locator we have to use here is TD because we want to get table data.
+
+So this will actually returns all the table data, not all the table data.
+
+So the second row data second row all the columns second row data basically.
+
+So I'm getting stored into a variable I can call this a second row cells or data whatever okay.
+
+Now this is how we can capture the data from the specific row and the specific all the columns specific
+
+row all the columns okay.
+
+Now now what is exactly this second row cells.
+
+Is it a list or a locator.
+
+So from the rows second row capture the second row from all the rows.
+
+Capture the second row in the second row.
+
+I captured all the TDs.
+
+They are all basically what the locators only.
+
+So from this locators We want to get the text from each TD.
+
+We have to extract the text values actually.
+
+So how to extract the multiple text values in the previous class.
+
+I've told you so two methods text again all text contents or all inner text.
+
+Okay better to go with all inner text.
+
+So now I'm using dot all underscore inner text.
+
+So this is actually return the values in the second row all the columns.
+
+So now I'm going to store them inside another variable okay.
+
+So what I can do is first of all I have already stored inside this second row cells.
+
+Take this variable from the second row cells dot all in a text.
+
+Now I'm going to store in another variable second row texts okay so here these are the locators.
+
+And here actual texts.
+
+These are the actual text.
+
+Now if you want to print them.
+
+So in which format it is, it is list format.
+
+So once it's turned into list format so we can directly print or we can use a, a looping statement.
+
+Also I'm just trying to print them first.
+
+So I say second row data.
+
+Second row data is what I'm just printing here.
+
+Second row data is second row text.
+
+Because this is a list collection, I'm just directly print.
+
+And if you want to add a session we can also add a session.
+
+Uh let me first run it.
+
+Run it.
+
+So what we have done here is we are just capture the second row data from the table.
+
+Now you can look at this.
+
+This is the data we have from the second row.
+
+Exact the same data.
+
+Now we want to assert this data is correct or not.
+
+So how we can do assertion on the data.
+
+So value assertions we don't have.
+
+And we can put the assertion on what second row cells because which contains a locators basically.
+
+right.
+
+So I can put expect of second row cells because on the values we cannot put assertions and dot here
+
+we can use to have text.
+
+So what type of text it should contains.
+
+This is the how this we need to specify the whole thing.
+
+We need to specify okay.
+
+So because the second row cells contains the text means what this return all the collections.
+
+So we should not use this one.
+
+Right.
+
+Because this is in the value format all the text.
+
+We cannot put assertion on it but we can put assertion on the locator.
+
+So second row cells is a locators which contains a multiple cells.
+
+And those cells should have this particular data.
+
+So this is how we can put one assertion.
+
+Also let me run once again.
+
+This is specific row validation specific row and data validation.
+
+So now my test is passed.
+
+This is the data we got.
+
+Got it from the table Okay.
+
+So now we can print it.
+
+Right.
+
+Because this is a simple list collection.
+
+It is returning.
+
+So this is the actual output of this particular statement.
+
+Now can we print these values individually one after another.
+
+Yes.
+
+So how we can print this simply using for loop.
+
+So for text in.
+
+And we already captured this second row text.
+
+So from the second row text we will read each and every text one by one into this text.
+
+And then simply print the text.
+
+So by using looping statement also we can simply print the value.
+
+So if you want I can use some print statement here.
+
+Print off printing second row data okay.
+
+Now let me run it.
+
+Okay.
+
+So we can look at this.
+
+So whatever data we have in this list same data is got printed one after another.
+
+So this is one type of requirement.
+
+So we can read all the data not only from second row.
+
+Whichever row you want you can read it.
+
+So you can just pass 345 up to seven because there are multiple rows are there.
+
+But in every row there is a data.
+
+So the data corresponding to that particular row will be returned into this variable.
+
+And after that we can capture all the text and then we print it.
+
+And this is assertion we can put like this okay.
+
+So now in this scenario I have just read only a specific row data, but I want to read the data from
+
+all the rows.
+
+That means the whole data from the table.
+
+I want to read all the rows and all the columns data I want to read.
+
+So that is another requirement.
+
+Let's see how we can achieve this.
+
+Fourth.
+
+Read.
+
+All the data from the table, excluding header.
+
+Header is.
+
+If you want to print header separately, you can print it.
+
+That we don't need actual data is started from the second row.
+
+Okay.
+
+So now how we can read all the data from the table.
+
+So in the first scenario we have already captured all the rows.
+
+All the rows means what which is also include columns also.
+
+So every row is representing what every TR is representing.
+
+The entire row.
+
+Entire row means what again which includes the columns also.
+
+So TR one means this is the one.
+
+TR two means this one tr three means the whole thing.
+
+So when I say tr which includes the TD also.
+
+So here if you want to capture the data from all the rows, what does it mean which includes the TD
+
+also.
+
+So I'm taking the help of this rose.
+
+Rose means what?
+
+All the rows in a table.
+
+So take this rose all the rows from a table.
+
+And after that you can use one method called all.
+
+Yes.
+
+Now you should tell me.
+
+In the last class we have seen this method.
+
+All method.
+
+So here entry method will start from uh you can see this 0 or 1.
+
+So runs located in the matching element.
+
+It is a zero based.
+
+Yeah.
+
+Nth method.
+
+Start from zero only.
+
+And the method start from zero only okay.
+
+But when you say count here when I say rows here located at th uh where is rows.
+
+Yeah.
+
+So when I say row here I said only tr so tr means it is returning all the tears.
+
+So basically it is a table seven.
+
+But how many rows are there actually here.
+
+1234567 including header.
+
+There are seven rows.
+
+Are there including header?
+
+Seven rows are there.
+
+Okay so what we need now.
+
+So we just exclude the header part I want to get it from here.
+
+So obviously what this is a first one.
+
+And this is the second one.
+
+So here we are just taking one not zero.
+
+Because here the rows we have filtering actually in the rows itself.
+
+We are not taking the header.
+
+So here we are taking the header.
+
+But when you see here where is nth two.
+
+Are we getting the data correctly.
+
+First of all let me check it once.
+
+So let me run it.
+
+Okay.
+
+So this is the data.
+
+We got it actually.
+
+So learn Java Java 500.
+
+Yeah this is the one guys.
+
+Sorry.
+
+And the method will start from zero.
+
+So I've given two two means what.
+
+This is a two actually.
+
+So when I say one then you will get this one What?
+
+Okay, so let me pass one.
+
+So second row of the table means we need to.
+
+Second row is nothing.
+
+But what?
+
+This is the second row only.
+
+Right.
+
+So that's the reason in that context I provided that.
+
+So second row means this is second row.
+
+This is the first row and this is the zero row.
+
+So as you said nth method start from zero only.
+
+But we want to get the second row data.
+
+So which which one is second row.
+
+This is second row not this one.
+
+So accordingly this is a right one.
+
+So here index nth index start from zero only.
+
+So I'm writing end index starts from zero only because we are eliminating the header part.
+
+So we don't consider 012 okay.
+
+Now come back here.
+
+Now I want to read all the data from the table.
+
+So all the data means what.
+
+We already captured all the rows in the beginning.
+
+So when I say rose, rose is nothing.
+
+But again, this is a locator.
+
+All the tears from the table.
+
+Again, every tear having multiple TDs.
+
+Now, when I say rose, not all what this will do.
+
+Actually, what is this all method will do?
+
+This will actually convert the locators into a list format.
+
+Do you guys remember this?
+
+Converting all the locators into list format.
+
+So list of locators.
+
+Yes.
+
+So what.
+
+This method will return.
+
+Now it will return list of all the rows, all the each row locator list of each and every row locator.
+
+So that I'm going to store in variable I can call this all row underscore data data all row underscore
+
+data.
+
+So what is all method will do.
+
+Basically it returns the list of locators all row data I'm calling okay.
+
+So now from all row data means what it is again locators Right?
+
+Locators for each and every TR is representing one locator.
+
+So now I'm going to write a looping statement to get the data from the table from each and every row.
+
+This is one tr another tr another tr.
+
+So this is every tr.
+
+Again every tr means the data is there.
+
+So this whole thing is one TR.
+
+This whole thing is one TR this is another TR this is another TR and this is another TR.
+
+So we got we got all the rows in a all row data.
+
+Now what I'm going to do is I'm just writing one for loop for row in all row data.
+
+Okay again one more thing here.
+
+All row data from where we need to start, not from the header.
+
+We should exclude the header.
+
+Header part is what zero.
+
+So from where we need to start from the one we need to start.
+
+So we use one slicing operator called one colon.
+
+One colon slicing.
+
+Okay.
+
+And this is a looping statement.
+
+So inside this.
+
+So what is this row.
+
+Actually this is the row locator.
+
+And from this particular row can we extract the TD from this row.
+
+Can we extract the TD.
+
+We currently let's say we are focusing this entire row.
+
+So from this row we need to extract all the TDs.
+
+So for that row dot locator of TD.
+
+So this will actually return the TD.
+
+And not only TD from the TD means what.
+
+Again from the particular row TD means what it is again matching with all the TDs, all the columns
+
+in a row, all the columns.
+
+But I want to capture the text of all the columns, text of all the columns related to a specific row.
+
+So here followed by I'm using all inner texts, all inner text.
+
+So this is actually written the text from each and every column, which is belongs to a particular row,
+
+because we are taking first row here from that particular row, capture all the TDs from all the TDs,
+
+get all inner texts, and that I'm going to store in a variable called as columns.
+
+And then I'm going to print it here.
+
+I say calls, so it will print each and every column one by one okay.
+
+So let's go and execute now.
+
+So printing second row data here and here printing data from all the rows and columns.
+
+So first time what will happen.
+
+It will take the first row.
+
+From the first row it will read all the TDs and get all the inner text and printing.
+
+Second round it will take another row.
+
+Again get all the TDs capturing the text and again it will print so it will repeat multiple times.
+
+By the time it is completed, we will get all the rows and columns from the table.
+
+Let's run it now.
+
+So the data from all the rows and columns will able to retrieve using looping statement.
+
+Okay, now we can just look at this.
+
+So this is the data of first row second row third four five and six.
+
+So we got all the data from all the rows as well as all the columns.
+
+So this is how we can it is just for printing purpose.
+
+We cannot put any assertion on this.
+
+Okay.
+
+This is one type of requirement.
+
+So we have seen how to extract a specific row data.
+
+The third requirement and the fourth requirement we have seen how to retrieve all the rows data.
+
+Not only the first row or second row how to read all the rows data.
+
+Now Know how we can retrieve the data based on certain condition means conditional based retrieving
+
+of data from the table.
+
+Conditional based.
+
+Let us say I have another requirement.
+
+Let's say fifth one.
+
+I want to print book names where author is Mukesh.
+
+Okay, this is my requirement.
+
+Print book names.
+
+Whose author is Mukesh?
+
+That means what?
+
+Here you can look at this.
+
+So there are multiple book names are there.
+
+And whichever book is written by Mukesh only I want to print those books.
+
+And what are the books are written by Mukesh.
+
+This is the one learn Java and master in selenium.
+
+So these are the two books written by Mukesh here.
+
+So I want to print only those books written by Mukesh.
+
+Not everything.
+
+This is how we can retrieve the data from the based on the condition.
+
+Okay.
+
+So let's see how we can achieve this.
+
+First very simple logic.
+
+First, we need to grab all the others from each and every row.
+
+We have to grab each individual other one after another.
+
+At the time of grabbing these values.
+
+Whenever the Mukesh is matching, then go to the first column and get the value and after that again
+
+repeat.
+
+Go to the next order not matching.
+
+Go to the next order.
+
+Yeah, here it is matching.
+
+So whenever the matches happen then go to the first column and get the value.
+
+So like this we need to repeat the looping statement.
+
+So the main focus is on what other column because the condition is based on the other column.
+
+So in order we need to repeat each and we need to first grab each and every other name from this particular
+
+column from every row.
+
+We need to extract this column.
+
+So first let us achieve this.
+
+First.
+
+How can capture all other names from each and every row?
+
+Okay, so we will think about books later.
+
+First how we will get the other name from each and every row.
+
+So for that, what I'm doing is I'm just writing one for loop for we already written this right.
+
+So let's go and use it.
+
+So what this loop will be, it will printing all the rows and all the data.
+
+But here I want to get the same thing in the row but in the row, instead of getting all inner text,
+
+I don't want to get all inner text.
+
+I want to get the which column it is.
+
+Other column this first column.
+
+Second column.
+
+When I use nth method again this is a zero column.
+
+First column in the first column other name is there.
+
+So what I'm going to do is locator of dd dot n of zero.
+
+So this is actually written the other name right.
+
+This is actually written the other name.
+
+So nth of 0 or 1.
+
+So other name I want which column it is.
+
+This is the zero and one right?
+
+One means other name.
+
+And now go back dot.
+
+So from this particular end of zero we need to extract the text value.
+
+So inner text inner text.
+
+So this will return the actual author name.
+
+So I'm just storing into a variable called author name author underscore name.
+
+Okay so let's try to print this first and we'll see whether it is printing all the author name from
+
+all the tables.
+
+Not only one TR from every row I'm locating TD means what if I use till here?
+
+This is pointing all the TD's in the specific row, but I want to get only the zero column.
+
+So zero column is representing what actually book name.
+
+But we need other name.
+
+Author name is what one other name is first column because in the method start from zero.
+
+Zero is what zero is a book name, zero is a book name.
+
+If I put zero that is written in the book name.
+
+When I say one, this is written in the other name, but for now I need only author name.
+
+Okay, let's try this method and see.
+
+So for now I just comment this part.
+
+Let's execute now.
+
+So we'll see whether it is properly printing all other names or not.
+
+Perfect.
+
+Now we can look at this.
+
+These are the other names.
+
+Amit Mukesh Animesh Mukesh.
+
+So we got all the other names, but this is not our requirement.
+
+So if the other name is Mukesh, then what we should do, we should get the name of the book wherever
+
+the other name is Mukesh.
+
+Then we have to jump to the zero column and grab the name of the book.
+
+So instead of printing we need to put if condition if other name equal to Mukesh.
+
+This is how we need to put other name equal to Mukesh.
+
+Okay then what we should do now?
+
+We should get the book name.
+
+We should get the book name of the from the same row.
+
+Don't forget this.
+
+Okay?
+
+From the same row, we grab the first TD and capture the other name.
+
+If other name is equal to Mukesh, what do we need to from the same row?
+
+We need to grab the TD of the zero column.
+
+Zero column is representing what book name?
+
+So here we just use same row dot.
+
+Locate our TD instead of nth of one.
+
+Use nth of zero.
+
+This is the actual book name.
+
+So when we have to grab this book name if other equal to Mukesh okay.
+
+If other equal to Mukesh.
+
+Now this is actually returns the book name.
+
+Here we have another name here.
+
+This is what this is a book name book name.
+
+So we know author name and book name.
+
+So when you will get the book name, if author equal to Mukesh then only we will get the book name and
+
+then print it.
+
+So at the time of printing, I want to print all the name along with the book name.
+
+Both I want to print.
+
+So just print other name and then you can give one tab space slash T, and then you can just print book
+
+name like this.
+
+When I say slash t between two variables it is not allowed.
+
+So what we need to do we need to keep this in the curly brace.
+
+I'm just trying to format it.
+
+This is one value and this is another value book name.
+
+These are the variables basically.
+
+Right.
+
+And we need to use one operator called f for formatting purpose, f for double equal to.
+
+And we need to keep everything inside the double equal to.
+
+Yeah that is also works perfectly.
+
+You can put this slash in the double quotation also.
+
+Okay.
+
+Anything is fine okay.
+
+So everybody's understood this logic.
+
+So first we have captured the from all the rows we are capturing.
+
+First row.
+
+From the first row we captured the other name.
+
+There is other name in the second row, first column.
+
+And once you get other name there comparing with Mukesh or not, if it is a Mukesh from the same row
+
+zero column, zero column contains a book name.
+
+Actually here the first column contains other name from the same row in the zero column contains a book
+
+name.
+
+So now we are printing both.
+
+So this is how we can extract book names and along with the other names okay.
+
+So now let's print it.
+
+So I'm just writing simple description here.
+
+Printing books books names written by.
+
+Mukesh okay.
+
+And similarly you can also check this condition whichever order you put here accordingly, it will read
+
+all the books.
+
+Okay, perfect.
+
+Now you can see this is Mukesh, author name and book name.
+
+Author name and the book name.
+
+So currently this author is written only two books.
+
+Now we are able to extract them.
+
+Okay, so depends on the condition.
+
+First we need to understand how we need to read the data, in which way we can read the data accordingly.
+
+We need to frame the logic okay now we'll see one last requirement sixth one.
+
+So in the same table I want to find the total of all the prizes, all the books.
+
+Each and every book is having specific price.
+
+So I want to find out what is the total of this prizes.
+
+Total prizes.
+
+We need to add all the prizes and we need to compare with our expected price.
+
+I want to compare with all the prices and we need to expected this.
+
+We need to, uh, find the total prices.
+
+Okay, so let's see how we can do this.
+
+So from which column you have to extract from the table.
+
+Same logic slightly.
+
+We need to change.
+
+So whatever logic we have implemented same type of logic.
+
+So we need to get the last column data.
+
+So where the prices are exist here in the last column actually what's the column number according to
+
+the nth method 0123.
+
+Third column.
+
+Right.
+
+So go and implement the same logic.
+
+So we will take this particular logic.
+
+So here calculate total price of all the books.
+
+Okay.
+
+Okay.
+
+So now let us see this.
+
+This is our requirement.
+
+So indentation is very important in Python okay.
+
+Yeah.
+
+So what this logic will do.
+
+This will print all the data from all the rows all the columns.
+
+But this time I want to calculate.
+
+Okay.
+
+So we don't need this.
+
+Let's go and run this.
+
+So for row in all the rows data.
+
+So I'm reading each and every row in this again here row dot locator of DD.
+
+Instead of getting all inner text here we want to get nth one.
+
+End of which dd end of three three representing the actual the last column which contains the prices
+
+and dot inner text dot inner text.
+
+So this is actually returns what price item will be return so that I'm going to store everything will
+
+be written in the text format.
+
+Everything will be written in the text file, in the text is a text method or the.
+
+Even though this price is a number, it will return as a text format.
+
+Can we do arithmetic operations on the text format of value?
+
+So here we got the price.
+
+That is fine, but I want to add each and every price right.
+
+So first I want to get this price.
+
+Then I want to grab it and add to the 300.
+
+Then I can grab another one, add to the existing one.
+
+So every time you need to add it.
+
+So just very simple logic we need to follow here.
+
+So how to do some of multiple values.
+
+So we need to take one simple variable total or sum initially zero.
+
+So first we need to take the 300 add to the sum next to 500 plus 500 next to 300 plus 300.
+
+So every time when you read this data, the sum of the previous values should be maintained in a variable
+
+that we should not lose, right?
+
+So every time when you grab the new value, we need to keep adding to the existing value.
+
+So we need a temporary variable called sum.
+
+So let us use this variable now.
+
+Go back.
+
+And here I'm just written sum or total price.
+
+Total underscore price.
+
+Let me make it as a zero initially.
+
+Okay.
+
+So now here rho dot locator of dd enth and inner text will return the price.
+
+So we need to add this price to what total price.
+
+So how we can add them.
+
+Can we do like this.
+
+Total underscore price equal to.
+
+Sorry total underscore price equal to total price.
+
+We need to maintain the existing value.
+
+So total price plus price.
+
+Can we do like this.
+
+The calculation.
+
+Can we do like this.
+
+No.
+
+You will get a type error.
+
+Why?
+
+Because whatever price you have extracted that is in the string format text format.
+
+But here the total price is integer format.
+
+Ultimately, we should also get the value from the integer format.
+
+Okay.
+
+So we need to typecast this variable price.
+
+How we can do type casting.
+
+Simple.
+
+We need to put that in the int method.
+
+Integer.
+
+Done.
+
+And the same expression we can simply write in shortcut how we can write.
+
+Instead of writing many things you can say total price plus equal to int of price, which is actually
+
+a shortcut method.
+
+So we can use this shortcut.
+
+This is the shortcut method.
+
+Okay.
+
+So just total price equal to total price plus actual price which we captured.
+
+So once this loop is completed it will read each and every price one by one and add to the total price.
+
+And finally, because we cannot put a session on the total price, because total price is a value,
+
+we can simply print them.
+
+So print the total price.
+
+Just comma.
+
+Total price.
+
+That's it.
+
+Okay.
+
+Let's run it.
+
+Done.
+
+So now we got a 70 100.
+
+Okay.
+
+So this is how we need to actually work with the table.
+
+Table rows and table columns everywhere.
+
+We have used CSS only.
+
+So because most of the time we prefer to use CSS.
+
+Additionally we have to take the help of nth method if you have a multiple elements, and if you have
+
+to extract the specific element from the multiple elements, always try to use nth method.
+
+So this is provided by itself.
+
+Okay, but if you are going to use any XPath where we have another concept called indexing concept,
+
+you can provide the index there.
+
+But here indexes won't support in CSS.
+
+Okay.
+
+So this is a simple static table.
+
+But sometimes the rows keeps changing columns keeps changing.
+
+Data keeps changing.
+
+So such type of tables called as a dynamic table.
+
+If I look at this dynamic table.
+
+So you can look at this first one system Firefox.
+
+Right.
+
+So when you refresh this page and if I look at the data it keeps changing.
+
+You can see now it is changing Chrome system Firefox.
+
+Similarly the CPU percentage memory.
+
+These things keep on changing.
+
+Even columns keep on changing the order of order of the columns also keep changing.
+
+Now what is the first column here?
+
+Name.
+
+But after refreshing this time, the first column will be something different.
+
+See, the first column is still name.
+
+Again, refresh it.
+
+See again.
+
+First column is I think first column is same, but rest of the columns keep changing.
+
+Now second column is what CPU.
+
+Now if you refresh, this second column will be something different.
+
+See now second column is a network.
+
+Similarly the columns can interchange.
+
+Similarly the data rows also interchange.
+
+So initially the first row is having Firefox.
+
+Now if you inspect it or if you refresh the page.
+
+Now first row is having Chrome data.
+
+So this keeps changing.
+
+So this type of tables also we should able to handle.
+
+So in the next class I will talk about dynamic table.
+
+And also we will see how we can handle pagination tables.
+
+So you guys can try these two as an assignments actually.
+
+But I will show you dynamic table pagination table on the different applications in e-commerce applications.
+
+And after that you can try these two tables as part of our assignments okay.
+
+So that's it for today's class.
+
+Uh I will stop here.
+
+We will continue in the next class.
+

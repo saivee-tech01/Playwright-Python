@@ -1,0 +1,2934 @@
+All right.
+
+So in the previous class we have seen playwright built in locators.
+
+So how we can locate the web elements using built in methods provided by playwright.
+
+So today we will see CSS selectors or CSS locators.
+
+So how we can locate the element using CSS.
+
+So in the next class I will discuss about the XPath.
+
+So today we'll mainly focus on CSS.
+
+So CSS is nothing but what cascading style sheets.
+
+Cascading style sheets.
+
+So this is the full form of CSS.
+
+So this is also most popular and very traditional way to locate the elements.
+
+So even selenium also supported CSS and XPath.
+
+Same thing in playwright also supported CSS.
+
+So most of the times in our playwright automation we will prefer to use CSS.
+
+And today we'll see how many ways we can look at the web elements using CSS Cascading Style Sheets.
+
+So normally what is CSS y?
+
+The developer will use CSS to design the pages.
+
+So more attractively we can design the pages.
+
+CSS Cascading Style Sheets.
+
+This is the full form of CSS.
+
+Okay, so normally the CSS will be used along with the HTML and JavaScript.
+
+So normally HTML will be used for what UI.
+
+So like say front end like a skeleton of the web page.
+
+And then JavaScript will be used to add functionality to the elements.
+
+And apart from these two CSS will be also used to make our websites more attractive like colors, alignment,
+
+font.
+
+All these things will be normally implemented using CSS.
+
+Okay, yes.
+
+So by using these three technologies, most of the websites will be designed HTML, JavaScript and CSS
+
+HTML.
+
+By using HTML, we can design the elements like buttons, input boxes, text boxes, link dropdowns.
+
+All these elements will be designed by using HTML.
+
+And to add functionality to those elements, JavaScript will be used and to design the web pages more
+
+in stylish way.
+
+Like we can add more colors and to make more attractive we go for CSS.
+
+So by combining these three technologies, most of the websites will be designed.
+
+Okay, so now we will try to use CSS.
+
+Yes.
+
+So now we will try to use CSS for locating web elements.
+
+Especially in automation.
+
+We will use CSS locator selectors to locate the web elements.
+
+Even CSS is also mostly works based on the Dom.
+
+CSS works based on the Dom itself based on Dom.
+
+So in the yesterday class I have told you what is Dom document object model.
+
+Whenever you load the page, the Dom will be created by the browser and we can find all the elements
+
+information inside the Dom itself.
+
+So the CSS XPath will work based on the Dom itself.
+
+Okay.
+
+So today we'll see how we can locate the web elements using CSS.
+
+There are different combinations.
+
+Are there different ways are there.
+
+So we will discuss all of them in today's class.
+
+And this is very detailed session today we will cover all the combinations in CSS.
+
+And most of the times we will prefer to use CSS uh, in our playwright automation.
+
+But when you go with the selenium XPath will be mostly we will use.
+
+But when you come to playwright, CSS will be most useful.
+
+High priority will be given to the CSS okay.
+
+All right.
+
+So when you're working with the CSS, uh, first of all we need to know a few important things.
+
+In the last class.
+
+Also we have seen what is tag what is attribute of the element.
+
+Right.
+
+So when you look at the Dom you should able to understand what exactly the Dom is provided.
+
+So you should able to identify what are the tags, what are the attributes are provided and what are
+
+the text elements are there.
+
+So you need to clearly identify those things from the Dom.
+
+And then only you will able to, uh, write a proper CSS selectors.
+
+Again.
+
+In CSS we have an absolute CSS and relative CSS.
+
+Just like an XPath, we have a observed XPath, relative XPath.
+
+Similarly, we also have a observed CSS and also a partial CSS.
+
+So we'll see all of them.
+
+And first of all, uh, most of the times when I want to use CSS, there are different combinations.
+
+Or we can use.
+
+So mostly we have something called id of the elements.
+
+Element can have an id attribute sometimes.
+
+And sometimes we may have a class attribute okay.
+
+And sometimes you can have a class attribute.
+
+And other than this ID and class you can have some other type of attributes any other type of attributes.
+
+Right.
+
+So CSS will be worked based on this attributes along with the tags.
+
+And by using ID we can locate the element.
+
+We can use id attribute.
+
+Along with the CSS we can use class attribute along with the CSS to locate the element.
+
+And if you do not have id and class, we can also use any other attributes which are available for that
+
+element along with the CSS to locate the elements.
+
+And sometimes we can also use combination like class, tag class and attribute the different combinations
+
+we can use.
+
+Okay, so for every combination there are special type of symbols.
+
+There are special type of syntax we have to use right now.
+
+Let us see how we can use CSS in our automation to locate the web elements especially.
+
+So before going to start writing our code, let me introduce a new website and we are going to automate
+
+few things in this particular website.
+
+This is also e-commerce application.
+
+It's a demo kind of website.
+
+Okay.
+
+So we'll try to locate some elements and we'll perform certain actions uh, by using CSS.
+
+And after that I will also discuss the different combinations of CSS selectors which we can use in our
+
+automation.
+
+Right.
+
+So now go back to Pytest and PyCharm and let's go create new directory for today's class.
+
+Today is day 20.
+
+Now inside this I'm going to create a new Python file or Python module I call it as a test.
+
+So whenever you create a new module in py test we should start with the test keyword.
+
+Otherwise py test cannot identify the file.
+
+This is a mandatory test underscore.
+
+And then you can give whatever name you want.
+
+I can say CSS locators and by default the Python file is not created.
+
+Okay.
+
+So first we need to import few things before starting our test.
+
+I can say first py test I have imported and after that from playwright sync playwright dot sync API.
+
+We need to import from the playwright dot sync API.
+
+We need to import page class along with the expected So Paige is required and expect is required for
+
+add validations.
+
+Okay.
+
+I think somebody is writing something.
+
+Please do not do anything.
+
+Okay.
+
+All right.
+
+So now we have just created.
+
+We have just imported few things.
+
+And then we will start writing the test function.
+
+So we can write multiple test functions for different validations.
+
+Or I can write a single function.
+
+I'm just going to write one single test function to demonstrate all the CSS locator.
+
+I said def even test function also should start with the test keyword.
+
+Okay, so I can say test underscore verify CSS.
+
+Underscore locator.
+
+So I'm just giving some name.
+
+And whenever you start writing a test function.
+
+Test function we have to get the page fixture from the page class.
+
+So this is standard now.
+
+So before start working with the applications what is the first step?
+
+We need to navigate to the particular web page or application.
+
+So for that we use one method called page dot.
+
+Go to and here we specify the URL of the application.
+
+So this will navigate to the page.
+
+Okay.
+
+Now in this particular page I'm going to try to I'm trying to locate few elements by using CSS selector.
+
+So when you're working with CSS selector there are different combinations we can use.
+
+So let me tell you what are those combinations.
+
+The first combination is tag along with id this is one combination.
+
+So we need to get the tag of the element and ID of the element.
+
+If you have these two we can use CSS.
+
+And another one is tag and the class.
+
+So if you have a class attribute we can also try to write our own CSS by using tag and class.
+
+Or we can also use tag or with any other attribute.
+
+Any other attribute other than id and class.
+
+If id and class is already there, we can straightforward.
+
+We can use id class with along with the tag attributes, but if we don't have id class for that element,
+
+then we can depend on any other attributes provided for that element.
+
+Tag and id tag and class tag and attribute.
+
+Apart from this, we also have a tag class and attribute.
+
+This is a third tag class and also attribute.
+
+By using these three combinations.
+
+Also we can write our CSS selector.
+
+So these are the most common scenarios, most common combinations we will use most of the times.
+
+And there are other combinations.
+
+There are many things are there.
+
+We can also introduce some operator functions.
+
+Many things are there.
+
+So first we will discuss the basic stuff.
+
+Then I will discuss about detail tag and ID if you want to locate any element using tag.
+
+If you have tag and ID for that element, you can use CSS.
+
+Your tag is always there.
+
+So if a tag is representing the element especially right.
+
+So tag is always there.
+
+In the Dom we can easily find but attributes sometimes we may find also, sometimes you may not found
+
+right.
+
+So sometimes some element we don't find ID sometimes ID will be there.
+
+Sometimes class will be there.
+
+Sometimes you may not have class.
+
+And if you don't have ID and class we need to check some other attribute okay.
+
+And suppose if I use tag and attribute and if you have multiple elements are matching, then to filter
+
+those elements we can also add additionally some class tag class attributes.
+
+Right.
+
+So different combinations.
+
+Also we can use same thing CSS.
+
+Whatever you already learned in selenium same concept is applied in playwright.
+
+Also, there is no difference in selenium, CSS and playwright CSS.
+
+There is no separate CSS concepts.
+
+It is a universal concept.
+
+So wherever you go, whichever automation tool used or CSS selectors locate us exactly same.
+
+Even XPath is also universal, so these two won't change anywhere.
+
+Okay, if you go for Cypress also or playwright or selenium.
+
+So suppose tomorrow if any new tool come into market if they are supporting CSS and XPath, the concepts
+
+are exactly the same.
+
+There is no difference at all.
+
+Okay, now.
+
+So let us see how we can use these combinations in playwright.
+
+So here what I'm going to do is I'm going to locate some element using id and tag and id combination.
+
+Okay.
+
+So what I'm going to do here is you can see there is a simple search box.
+
+Now if I inspect this element and you can see what are the attributes are there for ID tag is input.
+
+And do we have ID for this element.
+
+Yes we have ID of this element.
+
+So can we use CSS with these two combinations.
+
+Yes we can use it.
+
+Let's go and locate the element.
+
+So by using CSS if you want to locate the web element playwright is provided one method called locator
+
+method okay.
+
+So how we can use it tag and ID combination I'm using.
+
+So tag and id combination.
+
+So to locate the web element by using CSS or XPath or whatever it is playwright is provided one method
+
+called locator method.
+
+So how we can use it.
+
+You can simply say page dot page dot locator, page dot locator.
+
+So this is the method we use.
+
+So inside this bracket we can put either CSS or we can put XPath.
+
+All types of locators are supported by using this locator method.
+
+So page dot locator.
+
+And here when I use a tag and id combination uh in CSS we have to use something called hash symbol hash.
+
+So how we can combine these two in CSS tag name hash id.
+
+So in CSS wherever you see hash that is actually representing ID hash is representing id.
+
+Similarly tag and class.
+
+We can divide using dot.
+
+So dot is always representing a class.
+
+Similarly tag and attribute we can divide using square bracket.
+
+So square bracket is representing an attribute.
+
+So here you can put one attribute along with the value.
+
+So hash is representing ID dot is representing a class.
+
+And square bracket is representing an attribute and tag class attribute is a combination.
+
+So how we can say tag class how we can specify the class using dot dot class and attribute how we can
+
+specify attribute inside the bracket.
+
+So here we can specify the attribute equal to value.
+
+So this is a syntax actually.
+
+So these are the syntaxes.
+
+So accordingly we have to design our own locators.
+
+Okay.
+
+Now tag and ID how we can specify tag name hash ID.
+
+So what is the tag name of this element?
+
+Input is a tag name.
+
+So in the bracket input is my tag name.
+
+Input is my tag name hash.
+
+What is the value of id here?
+
+Small hyphen search.
+
+Search items.
+
+This is the value of ID that you can specify.
+
+So this is the combination of tag and id.
+
+If you have an ID you can directly use it.
+
+So this will able to locate the web element.
+
+Now what type of element it is.
+
+It is a input box or text box.
+
+What what is the action we can do in this?
+
+We can fill the text.
+
+We can fill the text.
+
+So to fill the text what is the method we have used yesterday?
+
+Using fill here we can pass the value.
+
+So I can simply pass some value t shirts like this.
+
+So this particular statement will locate the element.
+
+And after that it will fill the value inside the text box.
+
+Okay.
+
+so this is how we can simply go and get the element and put the value inside the input box.
+
+So this is how we can use tag and id combination now in the tag and id combination.
+
+So what is the separator.
+
+We have used hash right.
+
+So here when you use tag an ID tag is optional.
+
+Tag is optional.
+
+Even if you don't specify the tag still it will work fine.
+
+Same thing.
+
+We can write like this.
+
+So for example here I comment this.
+
+Now if you want to remove this tag you can simply remove this.
+
+This is also correct.
+
+This is also syntax supported.
+
+So if we have to use only single ID in CSS, you can simply say hash the value of ID either you can
+
+go with this one or this one.
+
+So in all these combinations tag is optional.
+
+In all these combination tag is an optional.
+
+This is not mandatory.
+
+Okay.
+
+So both are correct.
+
+So let's go and execute this.
+
+And also I will put some time here so that we will able to see whether it is properly enter the value
+
+on the box or not.
+
+So in this study we have seen the timeout.
+
+What is that method page dot wait for timeout I say 5000 milliseconds.
+
+It is just for parsing the code.
+
+Just I want to see whether it is properly launched my page and properly enter that value.
+
+Okay, let's run this code.
+
+So to run this code what we can do we need to just go here first and modify run configuration.
+
+You can run through command prompt also.
+
+And but here if you want to run through UI we can pass additional arguments here.
+
+So by default it will follow chromium browser I want to run in edit mode hyphen hyphen edit and say
+
+apply.
+
+So from next onwards if I run this test like this, by default it will run in edit mode.
+
+Okay, so now I'm running the test and see how it is going to work.
+
+So now you can see this is launched my page.
+
+Now you can see it is exactly entered the value in the input box.
+
+So this is how we can locate the element using CSS.
+
+So tag is optional.
+
+Even if you don't put the tag still it will work.
+
+Okay now let us see another combination tag and class combination tag and the class tag and class tag
+
+and class is divided with dot.
+
+Dot is a symbol.
+
+Dot is representing class in CSS.
+
+So let us see how we can do that.
+
+So let's comment this again in this tag and class tag is an optional.
+
+So let us try to find the same element.
+
+This time I'm trying to use a tag and the class combination tag and the class combination.
+
+So let's see how we can use tag and class combination.
+
+I can go back to the dorm and locate the same element.
+
+Right click on the input box, inspect and the same element.
+
+I'm taking same tag name input.
+
+And do we have a class attribute for this class?
+
+Yes.
+
+Here it is.
+
+This is our class attribute.
+
+Okay.
+
+So now we can use tag and the class the combination we can use.
+
+So let us go back tag and class.
+
+So what is the method page dot locator in double quotation tag name is what input and how we can divide
+
+tag and class using dot dot.
+
+And what is the value of the class here?
+
+This is the value of the class like this.
+
+We need to keep okay.
+
+And sometimes what happens is in your application if the value.
+
+This is one word actually and there is one space.
+
+And after that there is another word.
+
+Sometimes what happens is if there is any space between two words, it cannot locate that element.
+
+Okay.
+
+So after the space, whatever the value which we have, we can ignore it.
+
+We can simply pass the first part.
+
+Sometimes it sometimes may not work.
+
+You need to cross check once.
+
+Okay.
+
+So if you have a space like this, sometimes if you provide the full text it won't work sometimes.
+
+So you can just copy the first one and go back.
+
+And then here I will just provide only the first part, not the complete value of the class.
+
+Most of the time it is a single word, but sometimes you can see 2 or 3 words by giving some spaces.
+
+So after spaces, whatever is there you can ignore for some times.
+
+So this is the tag name and this is the value of the class.
+
+Now this will able to locate the element.
+
+And after that I can use fill.
+
+So here I can fill the data with some value.
+
+Again in this tag name is optional.
+
+So you can also write the same thing without using tag.
+
+I can simply remove this and you need to start with the dot Because not representing a class dot value
+
+of the class.
+
+So this will also able to locate the web element.
+
+So both are same.
+
+Now I'm running the first one again I will put the timeout page dot wait for timeout five seconds.
+
+So let's go and run it now.
+
+So right click run.
+
+Same element same Valium filling.
+
+But I'm using class attribute.
+
+Now you can see this is located this element okay.
+
+So now this is tag and the class.
+
+So how we can separate them by using dot we can separate and tag is optional in all the combinations.
+
+So tag is optional okay.
+
+So if you use tag you can straight forward.
+
+You can start with hash and value of the ID.
+
+Similarly if you want to use a class then you can say dot and class.
+
+So next one is tag and attribute.
+
+Suppose you don't have an ID or class.
+
+Then you can use any other attribute of the element.
+
+even if you have ID and class.
+
+Also, you can use id class as an attribute because they are also attributes actually.
+
+Right.
+
+So now let us see how we can use tag and attribute value.
+
+So let's comment this tag and attribute.
+
+Tag and attribute okay.
+
+So now let us go to the same element again.
+
+So how we can get the Dom simply guys.
+
+So right click on page wherever you want say inspect.
+
+And you will see the Dom here.
+
+And you can see the inspector option here.
+
+And you can locate whichever element you want.
+
+You can just take the inspector and highlight the element.
+
+Whichever element you want to highlight like this.
+
+You can just click on that element and you can see corresponding text, or the code or script is displayed
+
+on the Dom here.
+
+These are the details about that element.
+
+Suppose if you want to see the element details about the logo see this is img tag.
+
+So these are the details about the logo.
+
+So like this you can inspect any of the element.
+
+So I will also introduce a selector hub in few minutes.
+
+And meanwhile let us see this first without selector hub okay.
+
+So again I'm go and locate this element.
+
+And you can see now this time even though we have an ID and a class, this time I just want to use some
+
+other attribute.
+
+So what are the other attributes are there.
+
+And whenever you are picking the attributes make sure they are unique attributes.
+
+So for example if I look at the type equal to test.
+
+So this is a common attribute most of the elements are having.
+
+So whenever you see text element in in the same page somewhere else, even that element is also having
+
+type equal to text most of the times.
+
+So you always try to pick the unique kind of attributes.
+
+And for example let's say name.
+
+So name will be different most of the time.
+
+So it is a unique attribute.
+
+So what I'm going to do this time I'm taking tag and attribute.
+
+So what attribute I'm taking name.
+
+attribute I will take.
+
+So let's see how we can do this.
+
+So tag and attribute.
+
+Right.
+
+So again page dot locator double quotation.
+
+What is the tag name.
+
+Input is a tag name.
+
+So what is the syntax of this tag dot.
+
+Sorry.
+
+Tag and square bracket.
+
+So after tag I'll put square bracket.
+
+So inside the square bracket we need to just specify the attribute and the value of the attribute just
+
+to copy as it is attribute and value of the attribute.
+
+Go back and paste it over here.
+
+And when you specifying this attribute and value, don't use any single or double quotations.
+
+And you need to put this entire CSS in the double quotes.
+
+But inside this the variable and the value you should not keep in the double quotation, but in HTML
+
+in the Dom you can see that value in double quotations.
+
+But when you when you use this inside the CSS, you should not put any double or single quotes.
+
+So this is the plain CSS we have to use.
+
+And the input is a tag name equal to q is what an attribute.
+
+So this will look at the element.
+
+And now I'm filling some text here called say t shirt.
+
+So same element again and different ways I'm locating the element by using different combinations of
+
+CSS.
+
+And again tag is an optional here.
+
+If you do not want to specify the tag you can simply remove the tag.
+
+Just specify bracket inside the bracket say attribute and the value.
+
+That's it.
+
+So this will able to locate the element.
+
+Now let us see whether it's locating element or not.
+
+Okay.
+
+Now it is launched my page.
+
+Enter that value here okay.
+
+So this is the combination of tag and attribute.
+
+So tag an id tag class tag attribute.
+
+So we can also combine tag class and also attribute tag class attribute.
+
+So when to go with the tag class attribute.
+
+Because tag and class we already have this combination.
+
+But additionally why we need to go with the tag class and attribute because tag and class is already
+
+there, right?
+
+And if you look at this tag class and additionally we are adding attribute.
+
+So sometimes what happens is when I use tag and class combinations it may look at multiple elements.
+
+But you are looking for unique element a specific element you want to locate.
+
+So in that case what happens along with the tag and class, you can specify additionally some attribute
+
+of the particular element whichever element you are looking for.
+
+So then it is able to filter.
+
+Actually if you have multiple elements and if you specify the particular attribute, whichever element
+
+you want to locate and it will filter that.
+
+So that's the reason we can add additional attribute along with the tag and class.
+
+So that time it will be very useful.
+
+So let's see how we can use tag class and also attribute the next combination tag class attribute.
+
+Okay, again same locator I'm using.
+
+So I can say page dot locator.
+
+Right.
+
+So what's the tag name input.
+
+What is a class.
+
+Class we already used here.
+
+So this is the class input dot class.
+
+So this is actually what tag and class.
+
+Additionally we have to specify the attribute how to specify the attribute using bracket.
+
+So we already have an attribute used here.
+
+Same attribute I'm trying to use it here.
+
+So or else you can use any other attribute other than this.
+
+If you have any other attribute you can simply use that attribute.
+
+Okay.
+
+So let's see if there are any other attributes for this element.
+
+So you can see value is there.
+
+You can see value.
+
+Can we use this attribute.
+
+Yes.
+
+So let's go back and capture this value.
+
+Go back instead of name.
+
+You can also say value.
+
+And when you're specifying this text.
+
+Previously we haven't specify anything right here.
+
+Name equal to I just put only Q.
+
+Why?
+
+Because this is a single letter.
+
+Actually this is a single letter.
+
+Right.
+
+So but here if you put like this this will throw some error because there is a space here.
+
+But after space whatever is there that will be treated differently.
+
+So in this case what we need to do if you put double quotes then there is a problem.
+
+So double quotes inside the double quotes are not allowed because the entire CSS is a part of the double
+
+quote.
+
+But again inside the double quotes we are using another double quotes.
+
+So this will be conflict actually.
+
+So to avoid this, simply use single quotations.
+
+We can put single quotation like this.
+
+Okay, so there is one rule actually inside the double quotations we cannot use again double quotations.
+
+Similarly inside the single quotations again we cannot use single quotations, but inside the double
+
+quotations we can use single quotations.
+
+Similarly, inside the single quotations we can use double quotations.
+
+So these are the different combinations you need to remember.
+
+So here this is all part of double quotations.
+
+But inside this I have used single quotation.
+
+That is fine.
+
+Or you can put this whole thing in single quotation.
+
+And here you can use double quotations.
+
+So both the ways are correct okay.
+
+So remember this.
+
+But if you have a single value like this sometimes you no need to put any single or double quotations.
+
+But if you have multiple values or if you have a space in the value, you should put inside the single
+
+or double quotes.
+
+Because anyway, we put everything in the double quotes, so we just use single quotation.
+
+So this is tag class and attribute.
+
+Everything is covered.
+
+Now here I can say fill the value.
+
+So this is how we can use tag class at it again here tag is optional, so even if you don't specify
+
+the tag, if you put only this part, still this will work.
+
+Okay so let's see.
+
+So you can put like this page dot locator tag is an optional.
+
+You can remove the tag but you should start with the dot.
+
+Whenever you say class it should start with the dot and dot class.
+
+And this is an attribute.
+
+And after that we are filling the value inside this box.
+
+And now page dot wait for timeout and then 5000 milliseconds.
+
+Let's run and see one more time.
+
+So three combinations tag class and attribute.
+
+Okay.
+
+Yes.
+
+So this is how we can simply locate the elements using CSS locator.
+
+So even the tag and attribute combination we can use single quote tag and tag and attribute.
+
+So when I use a tag and attribute here.
+
+So this is an attribute actually.
+
+So whenever you find a value like a single character only right.
+
+So you don't need to put even if you put single character here it will work.
+
+Nothing wrong okay.
+
+But whenever you say value equal to attribute value.
+
+So the value should always include either a single quotation or double quotation.
+
+Okay.
+
+So these are the few combinations.
+
+Most of the time we prefer this either tag and id tag and close tag and attribute tag class attribute.
+
+But other than this there are other type of combinations.
+
+Are there?
+
+There are different methods.
+
+We can also specify multiple attributes.
+
+We can use a different type of operators.
+
+In CSS there are many things are there.
+
+So we will discuss in detail okay.
+
+So now I will discuss all of them.
+
+And once I finish then I'll start asking the questions okay.
+
+Still have not completed this.
+
+So now let us see few more combinations.
+
+These are the most popular combinations we can manage with them most of the times.
+
+But other than this, we have to learn few more things which we need sometimes when you automating the
+
+tests.
+
+So for that, uh, I'm taking an application and to demonstrate this, uh, different types of CSS.
+
+Okay.
+
+So let's minimize this.
+
+Let's go to this application.
+
+So I'll try to demonstrate a different type of CSS to locate the elements.
+
+And I will try to cover all the combinations.
+
+At the end of the session I will provide the nodes for each and every example whatever I'm discussing
+
+here.
+
+And you can just go through and try to understand okay.
+
+So before practicing CSS we should also have a tool called C Selector Hub.
+
+So Selector Hub is a plugin which is available for all the browsers which will help us to generate CSS
+
+automatically.
+
+And also we can test our CSS is correctly locating element or not.
+
+So normally what we are doing, we are just inspecting the element and going to the Dom and identifying
+
+the element here, identifying the tags and properties accordingly.
+
+We are writing our own CSS.
+
+But when you install selector hub, whenever you locate this element automatically it will generate
+
+the CSS.
+
+We just copy and paste and use it.
+
+Also suppose if you already created your own CSS, you can also cross check or we can test the CSS is
+
+correctly locating element or not using selector hub.
+
+And not only CSS selector hub is also helpful for displaying all other attributes of the elements.
+
+And also XPath will be very very useful.
+
+So when you're creating the XPath and all.
+
+So now let us see how we can use CSS selector hub for the browser.
+
+So very simple.
+
+What you need to do is you need to go to Chrome Web Store.
+
+Okay, so just go to Chrome Web Store.
+
+This is completely free available.
+
+So you can just go to Chrome Web Store and you can just search for Selectors Hub and you will see this
+
+one.
+
+So just you need to click on this.
+
+And here I already added this to my Chrome browser.
+
+So I'm not getting that option.
+
+But in your case you will see here add to Chrome.
+
+So once you click on this Add to Chrome then you will able to see the multiple places you can see here.
+
+Once you open this, right click and open and inspect this Dom.
+
+Here in the right side window you can see all the tabs here, computed layout, event listeners and
+
+so on.
+
+If I expand this you can see this.
+
+And even if you just drag like this you can see the another tab.
+
+This is our selector hub tab.
+
+This is one place we can see.
+
+And you can even if you right click on the space.
+
+Suppose if you want to locate this element and just right click here you can see the selector hub and
+
+you can see all the options copy ID, copy name, relative xpath, relative css js path test path absolute
+
+XPath.
+
+There are multiple options you can see here, and not only here.
+
+And you can also see here.
+
+Uh not this this is test case two.
+
+So here in the plugins also you can see but I have not added here.
+
+Otherwise you will see that also you can just go here and you can see Selector Hub I'm just pinning
+
+it here.
+
+Now you can see this is the selector hub here.
+
+Also you can see like another window.
+
+So there are multiple places.
+
+You can see the selector hub.
+
+So this is the way we need to just install.
+
+Go to the Chrome Web store search for selector hub add to Chrome and this is available for all the browsers.
+
+And you can install whichever browser you want.
+
+So now we'll see how we can create a different type of CSS selectors by using Selector Hub I'll show
+
+you a different combinations.
+
+Okay, listen this concept carefully.
+
+I will answer all the questions at the end of the session.
+
+Now suppose right click on this inspect.
+
+Now I got this selector.
+
+So here this is the box.
+
+And whenever you look at the some element you can see all the locators automatically displayed here.
+
+So these are the different options.
+
+These are all different locators.
+
+And this is the observed XPath.
+
+And this is jQuery.
+
+And this is a relative XPath of the element.
+
+This is the CSS of the element.
+
+Okay.
+
+These are all the different locators automatically generated.
+
+We can just copy paste and use it.
+
+But now we are going to create our own CSS and we will see how exactly we can work with the different
+
+combinations of CSS selector.
+
+Now just observe how exactly CSS works.
+
+CSS mainly works based on the tags.
+
+Tags of the elements and then it will give the priority to the attributes.
+
+So for example what is the root node of this Dom or the HTML page.
+
+What is the root node?
+
+All these elements and everything is part of the HTML.
+
+HTML is a root tag.
+
+HTML is a root tag.
+
+Under the HTML you can find everything.
+
+So if you just type HTML this is also CSS.
+
+Actually when you just give only HTML, one element is matching.
+
+What is what is that element?
+
+What is this element?
+
+Actually, it is an entire web page because the entire web page, everything is a part of the HTML,
+
+which is a root node.
+
+So when you say only HTML tag which is pointing one element, what is that element?
+
+The entire page itself has one element.
+
+Okay.
+
+Suppose I want to locate only header part header of this element.
+
+So where the head part is there inside the HTML.
+
+So now we need to go to header tag.
+
+Where is the header tag is present inside the HTML.
+
+So here we can navigate from one tag to another tag by using either space or by using greater than symbol.
+
+Greater than head.
+
+Now observe one element is matching.
+
+What does it mean?
+
+It is actually CSS pointing to head.
+
+Head is a tag here.
+
+So under head again there are multiple things.
+
+Are there.
+
+Okay.
+
+And suppose I want to capture the title.
+
+So this is the title element.
+
+Now I want to look at this element.
+
+So how to specify now navigation.
+
+We go to HTML first.
+
+From there we go to header tag.
+
+Inside the header title is there.
+
+So again one more greater than and title.
+
+Now you can look at this exactly one element is matching.
+
+What is that element.
+
+This is the element.
+
+Okay.
+
+This is the element.
+
+So this type of CSS is called absolute CSS.
+
+Absolute CSS is nothing but what we are providing the complete path.
+
+So to locate this title element we navigated from the root node.
+
+HTML.
+
+Then we went to header.
+
+Then we went to title.
+
+So three three levels HTML header and title.
+
+So then when you write this then only we will able to locate this element.
+
+This is called absolute CSS.
+
+Okay.
+
+Now let us say I have something here.
+
+This is the title inside the header.
+
+Now what else we have inside this.
+
+Let's go back and see.
+
+So inside the header if I go back and this title there are two links are there again.
+
+So this is the link.
+
+This is link.
+
+This is the script.
+
+And uh yeah.
+
+So now if I go back and see the body section now body section, inside the body section we have this
+
+basic web page example I want to locate this one.
+
+Sorry guys.
+
+So this is pointing to a different one actually.
+
+So this title is there.
+
+Right.
+
+So inside header and title.
+
+Title is not visible on the web page, actually.
+
+So whatever is displaying basic web page title, it is not displayed anywhere in the page.
+
+You can see this is a hidden actually.
+
+But if I go back and see the body section this header is displaying here basic web page example.
+
+This is the one.
+
+Now I want to look at this element using CSS.
+
+So then how we can write the CSS.
+
+So where exactly the h1 is located.
+
+Tell me the hierarchy.
+
+First we need to go to HTML.
+
+And again inside the HTML we have a two tags in which tag the header is present inside the header or
+
+body in which tag inside the body, right from where we need to navigate from HTML, from HTML to body,
+
+we need to navigate, not header.
+
+So let's go back HTML to body.
+
+Now body element is pointing now from the body again.
+
+Inside the body there is a div tag.
+
+Inside the div there are multiple options.
+
+So first we need to go to one div tag.
+
+Inside the body there is a div.
+
+So now from the body go to the div.
+
+Now one element okay there is only one div here inside the body.
+
+So one element is matching.
+
+Now what is our target element.
+
+H1 is our target element.
+
+Now if I look at here this is one div after that h1.
+
+Then again three div tags are there actually.
+
+So these are all siblings or these are all child tags of one parent div tag.
+
+This is a parent.
+
+Actually this is a parent inside the parent.
+
+These are all child tags.
+
+First div is one child h1 is H1 is not part of this div.
+
+Actually.
+
+Again this div is having multiple divs.
+
+So h1 is an independent element.
+
+So we have navigated from HTML body then div tag.
+
+Sorry HTML body this div tag inside the div h1.
+
+So here we can simply say h1.
+
+All our tag names only have not provided any attribute.
+
+Now we can see this particular CSS is able to locate this element.
+
+This is called absolute CSS.
+
+We are just using only attribute.
+
+Sorry, we are just using only tags.
+
+We are not using any attributes and simply we are navigating from one tag to another tag and we are
+
+trying to locate a particular element.
+
+Okay.
+
+Now you should tell me now.
+
+So I'm just going to open some other div let's say.
+
+Yeah.
+
+So I want to locate this one.
+
+So a paragraph of text.
+
+Yeah.
+
+So here it is.
+
+So a paragraph of text I'm just refreshing once.
+
+And let's close this.
+
+So this is the element I want to Look at a paragraph of text.
+
+So this is the element I want to locate.
+
+So if I inspect this element.
+
+And see the hierarchy where it is actually I'm asking about absolute XPath again.
+
+So where exactly it is.
+
+This is the one P is a tag name ID is there class is there.
+
+So we can happily look at this element using tag and id or tag and class or tag class and attribute.
+
+Previously whatever combinations we have seen we can still use them.
+
+But here I'm trying to show you absolute XPath means we need to start from the beginning.
+
+So now tell me where from from where we need to start HTML right.
+
+So go back to the selector hub HTML.
+
+Yes from the HTML where we need to go body inside the body.
+
+So HTML greater than body.
+
+Now inside the body there is one main div tag is there.
+
+So the main div tag.
+
+Right.
+
+So inside the main div tag here.
+
+So there are 12345 elements are there inside this div.
+
+And again how many divs are there here.
+
+12344 divs.
+
+Are there four divs are there.
+
+Remember four divs are there.
+
+Now if I just say only one div four elements are matching.
+
+So why four elements.
+
+Because inside this div there are four div 1234.
+
+Four div tags.
+
+But which one we need here.
+
+Second or third?
+
+Third one actually.
+
+So third div tag we require in the third div tag.
+
+Again we need this particular element para one right.
+
+So we need to go to div tag.
+
+So this is the main div tag.
+
+Inside the main div tag I am going to the 1234.
+
+There are four div tags are there.
+
+I want to go to the third div tag.
+
+So again, if I put only this div it is pointing to all the divs actually.
+
+But I just want to go to the particular thing.
+
+But can we specify index here just like XPath in XPath.
+
+It's provided like in index is provided.
+
+Like if I say one first one will be mad.
+
+If I say two, second one will be matched, second one will be matched.
+
+But here we cannot directly use an array concept to providing the index.
+
+So instead of that what we need to do we need to just provide the attribute.
+
+Again if you provide the attribute p four elements are matching because with this p there are four elements
+
+are there inside every div.
+
+If I look at here in the first div, no piece second div is also the piece.
+
+Are there even the third div also piece are there, right?
+
+But we need to specifically set one attribute here.
+
+There is no other way.
+
+So how we can specify the attribute.
+
+This is a tag tag and attribute attribute how we can specify in the bracket and id, so we can specify
+
+that any attribute.
+
+I'm just saying id so id equal to single quotation error one.
+
+Now we can look at this exact element is matching.
+
+So this is actually the combination of absolute and relative CSS.
+
+So whatever we are using here this is actually relative CSS.
+
+And this part is an absolute CSS.
+
+And also whatever the combinations we have seen here previously these are all relative CSS because we
+
+are not written the entire path of that element from the root node.
+
+So these are all comes under relative CSS.
+
+But here we have written the combination of this one and this one.
+
+Even if you don't specify all these things still it will work because tag and attribute specifically
+
+we specify it will directly jump to the element it will identify.
+
+But I just want to show you this is one of the combination.
+
+So this is a absolute CSS.
+
+And this is a relative and a combination of both.
+
+So this will able to locate that element.
+
+And instead of para one can we use a class here.
+
+Class.
+
+Class equal to main class equal to sub is there.
+
+Can we use class here.
+
+Yes.
+
+So instead of id I can also use class.
+
+So what is a class we can use let's say main.
+
+When I say main now the first element.
+
+So a paragraph of text is matched.
+
+This is matched and similarly class equal to sub.
+
+So instead of main I'll say sub.
+
+Now the second element is matching which is another paragraph of text okay.
+
+So you can use the combination of absolute and relative XPath.
+
+And when you're writing the relative XPath here I'm used tag and attribute concept tag and attribute
+
+concept okay.
+
+And also tag and id.
+
+Also you can use here if you want to use tag and id instead of attribute can use tag and id.
+
+so P is a tag and how to differentiate tag and id using hash.
+
+So p hash.
+
+And what is an ID of the element here.
+
+Para one I can say para one still element is matching.
+
+So this is the absolute.
+
+And this is a relative combination.
+
+And why we need to specify the additional attribute.
+
+Because there are multiple P's are there in every div tags there are multiple P's are there.
+
+So that's the reason if we just say only p it will able to locate group of elements or multiple elements.
+
+We can't get the unique element.
+
+So that's the reason.
+
+Additionally we have to specify some attribute related to that element.
+
+And similarly we can also specify multiple attributes.
+
+So for example let's say p is a tag.
+
+Inside this I say id equal to para one.
+
+One element is matching and zero element one element is matching.
+
+Again can you put another attribute like a class?
+
+Yes.
+
+If you want to put another attribute, you can just put one more bracket and say class, class equal
+
+to and say main or sub.
+
+So this is also fine.
+
+So you can add any number of attributes like this.
+
+When I say tag and attribute not only single attribute, you can also add multiple attributes for that
+
+element.
+
+Okay.
+
+So this is how we can also create our own CSS.
+
+And you can cross check.
+
+When I press enter the selector hub is clearly saying one element is matching.
+
+So before using the CSS in our automation you can cross check whether it's properly locating element
+
+or not.
+
+And then you can go and use it.
+
+And even if you see the selector hub, also as soon as you locate the element it is automatically generating
+
+the relative CSS selector can look at this.
+
+If I paste it over here, it is pointing.
+
+It is basically what type of combination it is.
+
+Used it first go to div of class page body and from there it will go to H1.
+
+Again you can use greater than or space.
+
+Anything is fine.
+
+So this is a locator.
+
+So there are many ways to do it okay.
+
+We cannot say this is right and this is not right okay.
+
+So ultimate goal is what we should able to locate the element.
+
+And whichever way you have written the locator that doesn't matter.
+
+Ultimately we should able to locate the element.
+
+So these are all absolute XPath and CSS selector with relative is nothing.
+
+But these are all relative XPath.
+
+And let me show you few of them.
+
+Again let's say I want to locate all the piece and this time I'm I'm talking about relative not absolute.
+
+We are not going to start from the beginning.
+
+So what is the difference between absolute and relative?
+
+Absolute is nothing but what we need to start from the root node and navigate to each and every tag
+
+till we find that particular element that's called absolute path or absolute CSS.
+
+Relative CSS is nothing but what we can directly write a CSS by using some attribute or by using some
+
+combination.
+
+So in that case, it won't navigate to each and every tag so directly, it will jump to that particular
+
+element.
+
+For example there are multiple paragraphs are there.
+
+In this page I want to match with all the paragraphs.
+
+So like here there are two peas are there.
+
+And here there is one more pea here.
+
+So I want to match all the paragraphs in this page.
+
+Simply what you can do all paragraphs.
+
+Are there part of the body itself.
+
+So you can simply say body space pea.
+
+That's it for paragraphs are there.
+
+And also you can put the greater than here zero element y zero here.
+
+When you put greater than y it is zero.
+
+Because when you say greater than that is actually representing the child element okay, greater than
+
+representing the immediate child element.
+
+So do we have a p tag inside the body direct directly.
+
+No.
+
+Right inside the body.
+
+We have a div tags here.
+
+Inside the body we have a single div tag is there, but we don't have a p directly inside the body.
+
+So greater than is just used for navigating to the next element, the next immediate child element.
+
+But if I give one space, it will directly get this element wherever it is inside the body.
+
+Because here the P is not immediate child, but ultimately indirectly.
+
+The P is also part of the body only, right?
+
+Even if it is a part of any other div tags, it is still part of the body itself.
+
+So when I say greater than it is, assuming the p is a just immediate child of the body, that's the
+
+reason there is no immediate child.
+
+So it is using zero element is matching.
+
+But when it says space here.
+
+So wherever the p's are there inside the body, it will get you.
+
+Now it is returning four elements now.
+
+Exactly I want a specific element like I want to get this one or a paragraph of text.
+
+So how we can get this?
+
+We need to specify the ID of the specific web element.
+
+For example, if I look at this.
+
+Let's say again I'm taking some ID or any other attribute.
+
+So body P and this is one four elements are matching.
+
+Again.
+
+Still we can filter it.
+
+How we can filter.
+
+Put some attribute let's say id equal to 1 or 2.
+
+One element is matching.
+
+So if I say only p matching with many elements.
+
+But if I add filter then it is matching one element and instead of attribute we can also directly put
+
+like this.
+
+Uh, we can say simply p hash id how we can representing ID using hash.
+
+What is the value of ID para one.
+
+Para one.
+
+This is also correct.
+
+One element is match.
+
+Either we can specify attribute or we can specify hash.
+
+Hash is representing an id.
+
+So this is actually tag and id combination.
+
+This is also relative.
+
+CSS okay.
+
+So similarly you can also specify only attribute all the combinations.
+
+Whatever we have seen here these are all applicable.
+
+These are all comes under relative CSS.
+
+Relative CSS.
+
+And apart from this there is another important thing we have.
+
+Suppose if I have a group of elements, I want to get the first element or last element or a middle
+
+element.
+
+Then how we can do this.
+
+So for example let's say here I directly go to body body of this element.
+
+It is pointing to entire body.
+
+Now inside the body there are there is one div tag is here one div tag.
+
+So inside the body I'd say div only one single div one element is matching.
+
+Now observe inside this main div how many divs are there?
+
+Totally.
+
+How many divs are there?
+
+First second third fourth?
+
+for totally for dogs are there.
+
+But among these four new tags, I want to capture the first div tag.
+
+I want to capture the first div tag.
+
+So if you specify this div again four elements are matching.
+
+But I want to get the first div tag first one.
+
+So then what you can say body greater than div.
+
+First go to body, then go to div here and inside the div I want to get the first div.
+
+These are all child elements of the parent div.
+
+How many child elements are there here?
+
+1234 elements.
+
+The first element I want simply what we can do greater than star star colon first child see selector
+
+help is automatically giving the suggestions star colon star again representing some tag name okay so
+
+star colon first child.
+
+So if I look at this this is exactly pointing to the first div tag.
+
+First element.
+
+First div tag.
+
+Similarly, I want to get the last div tag.
+
+Last one.
+
+So instead of first child you can simply say last underscore last hyphen chain.
+
+So last element you will get.
+
+So this is pointing the last child.
+
+Suppose I want to get some middle middle of div.
+
+So not first one not last one.
+
+So in the middle again there are two dogs are there.
+
+So I want to match one of them.
+
+So let's say I want to match second or third.
+
+Then you can use another keyword called nth child star colon and the child of.
+
+Here you can specify the number.
+
+So which div tag.
+
+When I say first one first one will match.
+
+When I say second second one match.
+
+When I say third or fourth like this.
+
+So I can pass a number here.
+
+So these are the three options we have nth start dot That when we can use this only if you have a multiple
+
+choice.
+
+So under this div tag there are multiple divs are there.
+
+So in this multiple div tags not only do tags it can be some any element even if you have a four input
+
+boxes.
+
+Now let us assume we have a four input boxes.
+
+Four of them are called input tags.
+
+Then I want to capture the first input box.
+
+Then you can write like this.
+
+So you can use a first child last child in the child.
+
+So these are the three options are available first child, last child and nth child.
+
+So we can select the specific child element from the parent element.
+
+So first we need to go to parent element.
+
+And we can grab the particular child element whichever child element we need here.
+
+So this is how we can specify the we can grab the child elements from the parent element.
+
+And we can also specify some kind of a regular expressions which is also called as a pattern matching.
+
+So let us see how we can use pattern matching again.
+
+So I want to locate.
+
+Now go to the second second not third div tag.
+
+Again there are two elements are there para one, para two.
+
+So I want to locate the pair of one.
+
+So normally how to write an XPath with the combination of class and attribute or tag and attribute P
+
+is a tag.
+
+And inside this bracket we can specify the attribute.
+
+So attribute what is an attribute.
+
+We can use either id we can use or class we can use.
+
+I say id or class.
+
+So I can use I'm using class let's say class equal to.
+
+And here you can specify the value.
+
+What's the value mean.
+
+So this will able to match one element.
+
+What is that element.
+
+This is the one a paragraph of text.
+
+Now here I provided the complete value of the class.
+
+But I want to just specify I don't want specify the complete class but I just want to specify the class
+
+is starting with MBA.
+
+I'm not specifying the complete value.
+
+Suppose if you enter zero element.
+
+But I want to specify explicitly specify.
+
+My class name is starting with MBA.
+
+To specify this, we can use one symbol here called caret symbol.
+
+So from your keyboard you can find it caret symbol.
+
+So this carrot symbol is representing start with.
+
+So in XPath we have a start with right contains.
+
+There are certain methods are there.
+
+Similarly here carrot is representing a start with.
+
+So when you say character here we no need to specify the complete value of the attribute.
+
+You can simply say only 1 or 2 characters.
+
+Now if I look at this, one element is matching okay, so this is a carrot symbol which is representing
+
+a single which is representing start with.
+
+It.
+
+Similarly, we also have a end with end with.
+
+For example, let's say here I'm removing this.
+
+I say sub class value is equal to sub.
+
+Now the second element is matching.
+
+This is a para one element.
+
+Another paragraph of text.
+
+This is matching.
+
+But this time I don't want to pass or I want to specify.
+
+It should be end with UB.
+
+It should end with UB.
+
+Then you can say dollar sign class dollar sign equal to end with UB.
+
+So remove the first character.
+
+So now this is also matching the same element.
+
+So start with end with.
+
+For start with we can use carrot symbol for end with we can use a dollar symbol okay.
+
+But I want to specify some middle characters not the start one and end one.
+
+Then how we can specify okay.
+
+For example, let's say I can take the main m a e I n but here I say only AI.
+
+AI.
+
+So what is AI?
+
+Where it is?
+
+It is not starting with AI.
+
+And also it is not ending with AI.
+
+But it is a middle string actually.
+
+So if you want to provide the middle string some part, then you can use star.
+
+Star is representing anything.
+
+It can be starting with.
+
+The string can be starting with a or end.
+
+End with a or a can be the middle of the characters wherever it is, it is matching.
+
+Okay, so either the string can start with or the class name is start with AA or end with a or it can
+
+be middle of the value wherever it is.
+
+This is able to match.
+
+So one element is matching.
+
+So these are few characters we have.
+
+So first one is carrot which is pointing which is basically representing start with dollar sign is representing
+
+end with star is representing everywhere starting ending and middle.
+
+All three.
+
+Okay.
+
+Similarly, we can also specify end or not.
+
+Different operators we can use.
+
+I will provide the nodes each and every step later you can go through.
+
+Don't be confused.
+
+Right.
+
+So now I'm going to show you how we can specify a multiple attributes.
+
+We already I already shown you right.
+
+So I can say suppose again paragraph.
+
+When I say four elements are matching.
+
+Now I want to go to exactly this paragraph of text, this element.
+
+So I can use this id as an attribute p in the bracket I say id equal to one.
+
+So this is matching with that element okay.
+
+That's still fine.
+
+In addition I want to specify another attribute.
+
+Another attribute.
+
+So let's say class class is also there right.
+
+So class equal to I say main.
+
+So now in this I'm just provided two attributes.
+
+So when this CSS able to look at this element.
+
+Suppose I have gained one attribute here.
+
+This is correct.
+
+If I give the second attribute incorrect will able to locate the element.
+
+For example, here I'm giving some invalid attribute zero element not matching.
+
+So in this particular syntax or if I provide multiple attributes, all attributes should be satisfied
+
+or all attributes should be true, then only this CSS will able to locate the element.
+
+That means the first attribute and the second attribute both should be satisfied.
+
+Even the first one is not correct.
+
+For example zero element right.
+
+Both attributes should be correct.
+
+Then only this CSS will able to locate the element it is working just like a end.
+
+End means what?
+
+The first one and second both should return true.
+
+Then only it will able to locate the element.
+
+Okay, so now I just slightly change this.
+
+You can say p colon, I say not operator I'm using not.
+
+Okay.
+
+Uh, before that let me show you this.
+
+For example, let's say p is equal to para one.
+
+And let us try to remove the second one okay.
+
+So this is anyway locating one element.
+
+Now what I'm going to do is I just want to apply negation.
+
+Negation means what I want to locate other elements which are not having id para one.
+
+I'm going to locate the elements which are not having id para one.
+
+So this particular CSS will locate the element which is having ID para one.
+
+But I want to locate the element which are not having ID para one.
+
+Then we can negate this.
+
+So how we can p colon not.
+
+But when I say use a not operator the whole thing we should put in the Open brackets.
+
+So this part, this entire part we need to keep inside the because not is a function kind of thing.
+
+So we need to pass this attribute as a parameter inside the not function.
+
+So this is able to match with three elements which are not having id one except this pair one element.
+
+It is locating all other three elements.
+
+You can look at this.
+
+So first one last one is located.
+
+But this is not located.
+
+Why.
+
+Because we are saying para one not a para one but actually para one element is what the middle one.
+
+Except this other elements are matching.
+
+This is a negation actually.
+
+So when I use negation not, you should put them in the open bracket.
+
+And similarly we can also specify other attribute.
+
+So this is one attribute right.
+
+So similarly I will also put some other attribute.
+
+Let's say here I'm adding another attribute called class equal to sub.
+
+Now when I say this one element matching why it is matching one element.
+
+Because here I'm saying not para one right.
+
+But still it is able to matching with this element y.
+
+Is matching with the element y because you can see that previously if I not if I'm not using this not
+
+operator.
+
+When you provide these two attributes, if both are correct, then only it is matching with this element,
+
+then only it is locating element if both attributes are correct in the previous case.
+
+But now what I'm saying not the first attribute is not, but second attribute is.
+
+Yes.
+
+So even though the first attribute is not matching, if the second attribute is matching with element,
+
+then locate that element.
+
+Okay.
+
+This is like a or operator in or operator.
+
+What will happen either first one or second one?
+
+At least one should be satisfied, but in this combination.
+
+The first one is not satisfied, but the second one is satisfied.
+
+So it is going to locate the element.
+
+So instead of sub, even if you say main also zero, why it is zero?
+
+Because it is a not a para one but class equal to main.
+
+Class equal to main is there.
+
+So this is there class equal to main.
+
+But first one is not matching but the second one is matching.
+
+Here just a second.
+
+Let me rewrite once again.
+
+So I say p colon not not inside the open bracket.
+
+We need to specify the attribute.
+
+So here I can say id equal to id equal to para one.
+
+This is the actual thing.
+
+So three elements are matching.
+
+And I say not other than this para one.
+
+All other elements are matching.
+
+But if I add another one so I say class equal to class equal to let's say sub or main whatever.
+
+So one element is matching.
+
+So first one is not satisfied but second one is satisfied.
+
+It is matching.
+
+So vice versa.
+
+Also we can use.
+
+So vice versa.
+
+How we can use we can put both.
+
+Not the first one is not even the second one is also not let's say make it as a main zero element.
+
+Now the second one is also not how we can put this colon.
+
+Not again.
+
+Put everything in the open bracket.
+
+Now not the first attribute, not the second attribute.
+
+Three elements are there not first attribute, not second attribute, three elements are there.
+
+So ID should not be one and the class should not be main.
+
+So it will combine both actually.
+
+So by combining both it will get the element.
+
+So here the p does not have ID para one and not class main.
+
+That is the meaning of this particular combination.
+
+Okay so this is how we can also specify the different combinations.
+
+So now let me show you another one.
+
+So p uh I say p bracket id equal to para one.
+
+So this is matching first element.
+
+Now when I say after this first p this is the element right after this there is another element below
+
+this there is another element.
+
+Now by using this CSS I want to locate the below element.
+
+Because this these p two P's are.
+
+Both are siblings.
+
+So what are the siblings means having same parent.
+
+So this para one para two having same parent.
+
+So now I have written CSS for what the first paragraph element.
+
+Now by using this I want to get the sibling element simply what you can do use plus operator I can say
+
+plus p.
+
+So this will pointing to the sibling element.
+
+This is actually pointing to para two element because para one plus p this P is representing the sibling
+
+of para one.
+
+So we can also get the sibling element like this below sibling.
+
+Not the above sibling.
+
+Okay.
+
+So for example let's say another example I say only head.
+
+Head means what one element.
+
+So inside the head there are multiple element.
+
+These are all child elements.
+
+Now I want to get all these elements inside the head tag.
+
+Simply you can say plus if I say plus a title then what will happen?
+
+Zero element head is a main element inside the head.
+
+I said title because title is a not a sibling of head, right?
+
+Title is a, not a sibling of head.
+
+Title is a child element of parent.
+
+Head is a parent title.
+
+But if I look at here title link script, these are all sibling elements.
+
+These are all sibling elements right?
+
+So now what I'm doing is header.
+
+Greater than.
+
+Title.
+
+Now this is matching with the title.
+
+So from this I want to get the script element.
+
+The last one can we get the script element.
+
+And I say plus script zero element.
+
+Why why does zero element here.
+
+Because this is the last element.
+
+So the plus will get you the immediate sibling element.
+
+Even though for title is a script is a child element for the title.
+
+But still we are not getting it because this is the last element is the last element.
+
+So the plus operator here we can use to get immediate sibling of that particular element, not all the
+
+siblings okay.
+
+So you can use.
+
+But now if you want to get everything simply, you can go with the head and simply say press star.
+
+Star is a regular expression and one element.
+
+So head plus star means under head.
+
+Whatever elements are there, it is matching with all the elements.
+
+Any tag right after any tag.
+
+Right after header tag.
+
+So for this header tag, whatever the siblings are there it will return.
+
+So for header what is other sibling.
+
+We have sibling.
+
+What is the sibling of head tag here.
+
+Body right for head tag.
+
+Body is a sibling for both.
+
+HTML is a one parent so there is only one sibling is there for this.
+
+So that's the reason it is reading one element here.
+
+Okay so this is how we can get the siblings.
+
+Okay.
+
+So these are all different combinations guys.
+
+So different type of CSS we can write okay.
+
+So there is no confusion I will share this notes each and every combination.
+
+So whatever I have discussed I provided this note.
+
+So you can just do one round of practice.
+
+And slowly you will understand how to use.
+
+Because every day almost in every example I will try to use different type of CSS.
+
+So after 4 or 5 sessions you will be more familiar with the CSS.
+
+How to generate the CSS and everything.
+
+There are many other combinations also there.
+
+I will also discuss on the fly.
+
+So once we in progress.
+
+So I will discuss as and when it is needed.
+
+So these are the basic things guys how we can use different things.
+
+We have seen how to use CSS selectors.
+
+And these are the different CSS selectors.
+
+And these are the different options first last and nth child.
+
+We can also specify the start with end with and using regular expressions.
+
+And these are the different combinations.
+
+Negation.
+
+These are for immediate uh sibling elements.
+
+If you want to get you can use plus operator.
+
+And these are the most common combinations.
+
+Most of the time we use tag ID combination tag and class tag attribute tag class and attribute okay.
+
+So don't confuse guys by seeing all these things.
+
+So don't worry, this is not that much important.
+
+So slowly we'll understand.
+
+So after few sessions you will be more familiar with the CSS.
+
+Don't worry about this because just I'm giving you the information.
+
+I don't want to make you confused, okay by seeing all of them, but you need to understand this much.
+
+Concepts are there, but we are not going to use all of them in our automation.
+
+We can simply write a CSS selectors and we will go with automation and even selector hub also will help
+
+us.
+
+Very very helpful this one.
+
+So we can automatically generate CSS for any type of element.
+
+You can just see here okay.
+
+But sometimes the selector hub gives you the full or complete CSS.
+
+And if you're not satisfied with that you can create your own CSS.
+
+And if you want to create your own CSS then you need this knowledge okay.
+
+Otherwise, by simply remembering only four combinations which I tell you at the end, right?
+
+These are the four combinations are more than enough to understand, because most of the times we use
+
+these four combinations tag id tag class tag attribute.
+
+Tag class attribute.
+
+If you know at least these four combinations, we will able to write our own CSS.
+
+Okay, so that's it for today's class.
+
+And based on this I will try to give an assignment.
+
+Uh, you guys can try or else tomorrow I will explain it.
+
+So let's go back to this page again.
+
+Same web page.
+
+So what you need to do this assignment is based on yesterday's class and today's class okay.
+
+And you need to use all CSS locators.
+
+So in this particular page first you need to get this logo element and check the visibility of the logo
+
+element.
+
+That's the first requirement.
+
+Or else I will write it here.
+
+Assignment.
+
+So I will provide the solution later.
+
+You guys can try.
+
+The first requirement is what you need to launch application.
+
+So what is an application.
+
+This is your application.
+
+Okay.
+
+And the second step you need to check.
+
+Or we can say verify logo presence or visibility.
+
+This is the second verification you need to do.
+
+And the third thing is you need to find products.
+
+So we can see there are multiple products are here under feature products.
+
+And in this you need to find computer related products means what you can see.
+
+The product names are there right.
+
+So in some product names you can see a keyword called computer.
+
+So how many products are there with this keyword computer total six products are there among them.
+
+How many computer products are there.
+
+This is the one.
+
+This is two, three and four are there okay.
+
+So your requirement is you need to get those four elements or these four titles okay.
+
+You need to write a CSS properly which will able to match with these four elements, whichever is having
+
+this computer.
+
+Accordingly, you need to design your CSS okay.
+
+So accordingly you need to write your CSS.
+
+That should match with only four elements.
+
+Okay.
+
+Now can you tell me how to do this just for your example?
+
+I'll tell you.
+
+So let me go to Selector Hub.
+
+Now I want to write one CSS which is matching with the four products.
+
+Whatever.
+
+I'm looking from this list.
+
+So the product title should have a computer.
+
+That's my requirement.
+
+Okay.
+
+So first of all let us inspect one of the title and see the Dom first of all.
+
+So if I look at the titles the title is part of what H2 tag.
+
+If I look at here h2.
+
+And actually this div is also having and again look at another title.
+
+This is also part of H2 tag and anchor tag.
+
+And also look at another title which is also part of H2 and anchor tag.
+
+Right.
+
+All the titles are there in the part of anchor, and which is again child element of H2.
+
+So I'm going to write an absolute CSS.
+
+When I say only H2 seven elements are matching again which includes all of them.
+
+But in those seven elements I want to capture only this a not all H2 are having a right.
+
+So this is also h2 tag, but it doesn't have any link inside this.
+
+But this.
+
+These are also h2 h2 tags, but it doesn't.
+
+It is having anchor tag.
+
+So I want to get this anchor tag from H2.
+
+How to get it.
+
+There's a immediate child using greater than.
+
+So now H2 anchor tag.
+
+How many elements are there?
+
+Totally six elements.
+
+Again, in these six elements I want to grab the elements which are having computer is a keyword.
+
+Now we need to filter them right.
+
+So how to filter them.
+
+You can put one attribute here.
+
+What is attribute where the computer keyboard is available inside the HF attribute.
+
+This is the one.
+
+And.
+
+Or else.
+
+If I look at any other attribute here you can see you can look at this anchor tag HF tag here.
+
+Laptop is there I don't have a computer.
+
+Similarly if I look at this one RF tag and here you can see the computer is there.
+
+So whichever the RF attribute is having RF attribute should contains the computer keyword.
+
+That's my requirement.
+
+So how we can do this.
+
+If I say single a matching with all six elements but I want to filter them.
+
+So we need to put h href attribute h href.
+
+And normally here we need to give the complete name h href name.
+
+But what I'm looking here is all the names should have a computer keyword.
+
+So I say only computer see zero elements still.
+
+But computer itself is not enough, right?
+
+Because there is something else.
+
+Build your own cheap computer.
+
+And here you can look at it.
+
+Build your own computer.
+
+Simple computer.
+
+Build your own expensive computer.
+
+There are other things also added with the computer, but I want to grab them.
+
+Whichever is having computer is a keyword.
+
+Now tell me how to specify this.
+
+Simply start.
+
+We have seen right?
+
+Start with end with the start.
+
+Now we can see four elements.
+
+Now this particular CSS we have to use to grab all the products.
+
+That is our requirement.
+
+So now the third requirement is what capture all the computer related all the computer related products
+
+okay.
+
+Not only grab them, you need to count them.
+
+And verify the count.
+
+Verify the count.
+
+That's our requirement.
+
+So what is the is account should be as per our expectation.
+
+Count should be four.
+
+This is the requirement you need to use.
+
+So here I'm giving one clue.
+
+After writing the locator and getting all products, you need to use one method called count method.
+
+So that will actually use a number of elements.
+
+And you can use one.
+
+Expect also to have count is one expectation is there.
+
+You can use it.
+
+You try your own.
+
+And tomorrow I will explain how to do this.
+
+If you cannot, that's the one thing.
+
+Okay.
+
+Now the fourth requirement in assignment is what I want to print.
+
+Name of the first product and fifth requirement is print name of the last product and the sixth one
+
+print name of the 10th product name of the nth product.
+
+So I've already discussed this.
+
+how to get the first product last.
+
+Because here in the third requirement itself, we got all the products, but among them I want to get
+
+the first product and print the title, get the last product again, print the title, get the nth product
+
+means first, second, last, whichever you want, and get the print the title.
+
+This is a four, five six requirement and seventh requirement.
+
+Print titles off titles of all the products, all the products.
+
+So here we have a method called all text contents.
+
+So I will introduce in the next class properly all text.
+
+You guys can try this.
+
+Uh, if you're not able to complete let me I'll tomorrow I will cover this part okay.
+
+All text contents is a method which will actually get the text of all the products.
+
+So this is the method I'm just giving one tip and follow this.
+
+So print the titles of the all the products titles of all products.
+
+This is the seventh requirement.
+
+And also finally, uh.
+
+Eighth requirement.
+
+In the same page you need to verify footer links.
+
+If I come back to the footer part.
+
+So here there are multiple links.
+
+So do you see any link here.
+
+You can see uh Google Plus link is there.
+
+And also you see uh Twitter link is there and Facebook.
+
+So you need to find out which one is the first link, last link, first link, last link and the link
+
+and the link.
+
+So you can just try this out.
+
+So these are the links.
+
+Get the first Last and enth link from the footer from the footer section.
+
+Okay, so these are all the requirements.
+
+So you have to use all CSS locators.
+
+And to count the number of products, we need to use a method called count and even the without count.
+
+Also we can do that.
+
+But here if you want to grab the titles of all the products, you need to use something called All Text
+
+Contents method.
+
+Okay, this is the one tip.
+
+Just try to do this.
+
+Even if you're not able to do this, leave it.
+
+Not a problem.
+
+In tomorrow's session I will explain how we can do this.
+
+Okay, so I will also upload the solution for this.
+
+I can just go through and try.
+
+You can easily understand this if you understand today's class.
+
+The solution what I'm giving for this is easy to understand.
+
+Okay, so that's all for today's class.
+
+And tomorrow we will continue with the rest of the topics.
+

@@ -1,0 +1,3228 @@
+All right.
+
+So in the previous class we have seen how we can use CSS selector to locate the elements on the web
+
+page.
+
+So today we'll see XPath.
+
+So how we can locate elements using XPath.
+
+And at the end we will also compare CSS with XPath.
+
+So most of the times we prefer to use CSS especially playwright.
+
+But if you want to use XPath also we can still use XPath in playwright.
+
+So as I said CSS and XPath is universally the same.
+
+If you go with any kind of automation tools, uh, it will work exactly the similar way.
+
+So there is no change at all while writing the XPath or while using any different functions or operators,
+
+everything is exactly same.
+
+Okay, and if you're already aware of XPath, uh, how to use XPath in selenium.
+
+So exactly the same way we can use XPath in playwright also.
+
+Okay.
+
+So for the beginners let us see.
+
+Uh what is the next path is basically so XPath is basically called as a The XML path.
+
+It is a kind of a language which is derived from the XML.
+
+And in other words, we can say XPath is an address of the element.
+
+So if you look at a web page, there are so many elements are there.
+
+And every element there should be some path and which is also called as XPath.
+
+Okay.
+
+So there is an address of the element XPath is representing an address of the element or the path of
+
+the particular element.
+
+So we can use this XPath to navigate through the Dom till we continue till we get the element on the
+
+web page.
+
+Again, in XPath also we have a two different XPath.
+
+So one is we have an absolute XPath and which is this is also called as a full XPath.
+
+And the second type of XPath is relative XPath.
+
+Relative XPath which is also called as a partial XPath.
+
+So there are two different type of XPath, just like a CSS.
+
+Here also we have a absolute XPath and relative XPath.
+
+So absolute XPath means what we need to provide the complete full path of the element from the root
+
+node of HTML and relative XPath.
+
+We will try to use some attributes of the element like tags, ids, names, or any other attributes
+
+are available for those elements.
+
+We can try to use those attributes to locate the web elements, uh, which is relative XPath.
+
+So we no need to specify the full path of the element.
+
+So these are the two different type of XPath uh which we have absolute and relative.
+
+And again XPath will work based on the Dom structure itself.
+
+So in the previous class we have seen right.
+
+So what is a Dom document object model.
+
+So which is loaded at the time of browsing any web page.
+
+So the document object models until unless the object Dom is loaded on the page XPath cannot locate
+
+the web element okay.
+
+So Dom is very important for especially CSS and XPath.
+
+So both the locators works based on the Dom itself.
+
+And if you want to locate or if you want to get any attributes or tags, everything, we can get it
+
+from the Dom itself.
+
+Okay.
+
+Now.
+
+So let us see how we can use this XPath to locate a different web elements.
+
+And we'll see the different ways of writing the XPath.
+
+We can generate the XPath automatically.
+
+And there are tools available.
+
+Or even selector hub also help us to create a generate XPath like observed XPath, relative XPath.
+
+And we can also create our own XPath.
+
+And for that we need to know the syntaxes.
+
+So if you know the syntax we can create our own relative XPath.
+
+And sometimes it is needed.
+
+Sometimes even selector hub also cannot provide certain XPath, especially when uh elements attributes
+
+are dynamically changing in the web page.
+
+So in that case we need to create our own relative XPath locators which should be able to handle Dynamically
+
+changed elements on the web page.
+
+So we will also see that in the today's class.
+
+So first let us start with the basics.
+
+So how we can use XPath and how to write an XPath.
+
+How we can locate the web elements.
+
+So for that I'm directly go to PyCharm.
+
+Later I will provide all the nodes step by step.
+
+Uh we'll try to understand with an example.
+
+Go to PyCharm and then create a new directory for today's class.
+
+So day 21 and create a new Python module I call it as a test underscore test underscore XPath locators.
+
+Test underscore XPath locators.
+
+So whenever you create a new module or new Python file uh especially in py test we need to start with
+
+the test underscore.
+
+Okay.
+
+And now let us write a simple a function test function.
+
+So def test underscore I call it as XPath XPath Path underscore locators.
+
+And whenever you create a function, that function should take page fixture from the page class.
+
+And that we need to import first.
+
+So we need to first import by test.
+
+And also we need to import from playwright.
+
+From playwright dot sync API.
+
+So we need to import page class and also expect which is an assertion actually page comma expert.
+
+So these are the mandatory for every test.
+
+Okay.
+
+Now let us start writing the test.
+
+So the first thing is what we need to launch our application.
+
+And then we will try to locate the different type of app elements using XPath.
+
+So for that what I'm going to do is I'm going to launch one page.
+
+And yesterday we have used one application time to use same application.
+
+So this is the demo web shop transits.com.
+
+And this is our application.
+
+Now let us try to interact with these elements by using Xpaths.
+
+Right.
+
+So now first thing page dot go to this will navigate to this particular web page.
+
+Now I'm going to locate an element.
+
+So the first thing what I'm going to show you is how to use XPath.
+
+How to write an absolute XPath.
+
+Absolute XPath which is also called as a full XPath.
+
+So most of the times we never prefer absolute xpaths in our automation, even though if you are using
+
+XPath we never ever prefer the absolute XPath.
+
+So what is the reason?
+
+I'll tell you.
+
+So here this is the first thing.
+
+Absolute XPath.
+
+So absolute XPath how we can create or how to generate absolute XPath is very simple.
+
+Let's go to the web page.
+
+So for example I want to create an XPath for this particular logo element.
+
+Now if I inspect this element and see the Dom structure where is this element here this is img.
+
+This is actual element.
+
+So to write our XPath we need to start from the root node.
+
+So to get this img element we need to start from the root node from this dump because this is hierarchy
+
+right.
+
+So first we need to go to HTML.
+
+Then we need to go to body.
+
+And then we need to go to this particular div tag.
+
+And again another div tag.
+
+And inside this another div tag another div tag anchor tag.
+
+And then finally we reach img.
+
+So this is a complete XPath.
+
+Okay.
+
+So if you want to capture this XPath because if you if your page is having so many elements, uh, getting
+
+each and every tag from this path is little bit difficult.
+
+So sometimes you may miss some tag okay.
+
+Because even if you miss a small one tag, the XPath won't work.
+
+So you need to exactly specify the hierarchy.
+
+The simple thing is you can just right click on this code.
+
+Whichever the line which is highlighting this element, right click on this and you can see one copy
+
+option here.
+
+This is a default option for every browser which is available.
+
+And here you can see this.
+
+uh, there is a option called copy XPath.
+
+Copy full XPath.
+
+So I'm just saying copy full XPath.
+
+And now look at here.
+
+So this is a copy full XPath.
+
+So from the HTML it went to body.
+
+And again inside the body there are multiple div tags are there.
+
+So if you want to go to exact div tag we need to provide the index in XPath index will work in CSS,
+
+index won't work, but in XPath index will work.
+
+So inside the body there are multiple div tags.
+
+So we need to navigate to the fourth div tag again inside the div fourth div tag there are multiple
+
+div tags and we need to go to the first div tag.
+
+And again inside the div there are multiple div tags.
+
+Again we need to go to first div tag and again one more div tag which is first div tag.
+
+And inside this anchor tag.
+
+And then finally img tag.
+
+So where we can find that element in the last node.
+
+Here we can find the actual element.
+
+But to get this element we navigate throughout the Dom, we need to touch each and every tag in the
+
+hierarchy.
+
+Finally, we reach it here.
+
+This is an absolute XPath.
+
+This is an absolute XPath.
+
+Okay, this is the one way to capture it.
+
+Otherwise this is a direct browser option.
+
+You can just right click on this code.
+
+Go to copy copy full XPath and copy XPath.
+
+If I use only copy XPath which will give you relative XPath when I use this one, copy full XPath.
+
+This will return the complete XPath.
+
+These are the few options available, so other option is simply.
+
+You inspect this element and go to Selector Hub which we have installed yesterday.
+
+Now it will automatically show you this is the relative XPath.
+
+And if you want to look at absolute XPath you can look at this.
+
+This is our absolute XPath.
+
+And now if you want to check this is working fine or not you can just copy this and paste inside the
+
+search box here press enter.
+
+Now we can see one element is matching.
+
+So this is called absolute XPath.
+
+So we can directly get it from the browser.
+
+And we can also use selector Hub to capture the observed XPath.
+
+So if if you have a small page and very few elements, you can also manually write the XPath.
+
+But most of the times it is difficult to write manually because we need to go to each and every tag,
+
+and if you miss any small tag then you cannot locate this element.
+
+So better to go with this approaches.
+
+So now what I'm going to do is here uh one is a default index guys okay.
+
+So here if I look at here I'm just copying this XPath which is generated by selector hub.
+
+See this.
+
+Do you see any difference between these two.
+
+This is we copied from the browser.
+
+First one and second one is generated by the selector hub.
+
+So if I look at the difference the first tag is HTML.
+
+And here HTML of one.
+
+Why it is added one.
+
+By default we have only one HTML tag.
+
+Okay, one HTML tag.
+
+By default we have a only one HTML tag.
+
+So if you specify just the HTML, that is enough.
+
+By default it will take the first one and even you can pass the index.
+
+Also, index is always start from one, so one is a default index, one is a default index.
+
+So selector is additionally added this index.
+
+Similarly you can look at this page.
+
+There is only one body tag in this HTML.
+
+But if I look at this selector hub it is added one because there is a default number.
+
+And again d4 and dv for exactly the same because we need to go to fourth div tag.
+
+And here also it went to fourth div tag and again again first div tag, first div tag.
+
+Here also first one and first one and first one and first one.
+
+And you can see anchor tag.
+
+So here there is only one anchor tag here.
+
+If I look at this element once again inside the view there is only one anchor tag.
+
+So if you have only one tag we no need to specify the index actually.
+
+So here we have added index by selector.
+
+But even if you're not adding index, no problem.
+
+By default one will be taken.
+
+And again inside this there is only one image tag here.
+
+So we have a one image tag.
+
+We can directly specify just img tag.
+
+But selector hub is adding default indexes.
+
+But both are exactly the same.
+
+Let me copy the first one and check it here whether it is able to locate the element or not.
+
+So one element is matching perfectly working.
+
+Now if I give the another XPath which is given by the selector hub, and this will also work exactly
+
+the same way.
+
+So by default one is an index.
+
+If you have a one single element you no need to specify the index.
+
+So that is the reason for HTML for this body.
+
+For this anchor tag.
+
+For img tag we have not specified any indexes, even though if you have index, if you want to specify,
+
+just say one.
+
+One is a default index in XPath.
+
+Okay.
+
+So these are two are comes under absolute XPath.
+
+So let us try to use one of the XPath.
+
+And let us try to locate the web element.
+
+So what is the method we have to use to locate the element in playwright we have one method we have
+
+used page dot locator.
+
+And inside this we can directly put the XPath and this particular locator method actually return the
+
+element so that we need to store in a variable.
+
+Or we can directly put this in the expected in assertion.
+
+So I'm just storing into the variable logo.
+
+Now I'm expecting this logo.
+
+Yeah.
+
+Now what is the method for visible test to be visible.
+
+To be visible.
+
+So this is an assertion.
+
+And what type of XPath we have used here is absolute XPath which is full XPath or complete XPath okay.
+
+So let us try to run this.
+
+And also I will try to add relative XPath.
+
+And then I will run both once.
+
+Now let us see the relative XPath.
+
+How to write a relative XPath.
+
+So again in the relative XPath is customized.
+
+So we can create a relative XPath in by using different things.
+
+So different options are there in relative XPath.
+
+But the major most of the times the syntax we need to know.
+
+So to write a relative XPath.
+
+So the syntax is what.
+
+First we need to start with the slash slash.
+
+So absolute XPath is always start with the single slash.
+
+Whereas relative XPath is always start with the slash slash and then specify the tag name of the element
+
+in the bracket.
+
+Specify the attribute using at the root symbol at the rate, and whichever attribute available for that
+
+element.
+
+Specify the attribute equal to.
+
+In the single or double quotes, we can just specify the value of that particular attribute.
+
+This is the syntax of writing relative XPath.
+
+This is a syntax of writing relative XPath.
+
+First we need to start with slash slash tag name of the element at the attribute name and the value
+
+of the attribute.
+
+Now, by using the syntax, we can create our own relative XPath.
+
+And also we can customize this.
+
+We can add number of operators, number of XPath functions.
+
+I will show you all the all the things.
+
+First we will try to understand the basic thing.
+
+So this is the relative XPath.
+
+So for the same logo element I'm trying to use relative XPath.
+
+So first we will see how to create our own XPath.
+
+And later we can see how we can select how we can generate it using Selector Hub.
+
+Because Selector Hub is a built in plugin which is available which will automatically generate.
+
+We no need to bother about this, but we need to understand how to generate the XPath by using syntax
+
+entry perspective, which is important.
+
+Now let's go back to Selector Hub.
+
+Now I want to write my own XPath which will able to locate this element.
+
+Now according to the syntax.
+
+What is the first thing here is syntax.
+
+Let me write it here.
+
+Slash slash tag name in the bracket at the rate attribute equal to single quotation.
+
+We say value single or double quote.
+
+This is syntax actually.
+
+Now according to the syntax.
+
+Now you tell me, what is the tag name of this image?
+
+Tag name slash slash img bracket.
+
+And we can use any of these attributes.
+
+So we have something called alt attribute here.
+
+So title just a attribute is there.
+
+But there is no value associated with this title actually.
+
+But there is a value associated with this order.
+
+So we can use this.
+
+Alt is an attribute and the value is also there.
+
+So here I can say at the rate order.
+
+So you can see here this is the beauty of selector hub.
+
+As soon as you start typing something selector hub is automatically giving the auto suggestions.
+
+So alt equal to you can specify the value of this.
+
+Now when I enter, one element is matching okay, so this is how we can simply write our own XPath using
+
+our syntax.
+
+And if you don't want to create you can just copy from here the selector is automatically given this.
+
+Now I'm trying to use this XPath to get the same element, but this time this is a relative XPath.
+
+Same page dot locator instead of absolute XPath, I'm simply writing a relative XPath.
+
+And again, if you want to store in a variable you can store in a variable.
+
+Then you can simply say x.
+
+But suppose I don't want to create any variable.
+
+So what.
+
+We can do this I want to put this entire thing in inspect directly.
+
+You cannot expect inside the expect.
+
+I'm passing this entire element after finding it.
+
+Now we can put the assertion so dot to be visible.
+
+So if you don't want to use this external variable, you can directly put this entire statement inside
+
+the expect and then add assertion.
+
+So both are exactly the same.
+
+But here we use something called absolute XPath which is full XPath.
+
+And here we have used relative XPath.
+
+So first let me run this and then I'll tell you I'll explain the differences between both absolute and
+
+relative relatively sparse.
+
+So to run this test, what I'm going to do is let me.
+
+You can also run through command prompt.
+
+So today we will try through Command prompt okay.
+
+Because we already learned through UI right.
+
+So let me run through Command prompt.
+
+So how we can run it using Pytest command py test day 21 day 21 slash.
+
+The name of the test is what test?
+
+So if we just type tab key which will automatically give this okay dot star is representing the current
+
+project directory okay.
+
+This is also another way to specify the path.
+
+So dot slash is representing the current project directory inside this 21.
+
+And these are test.
+
+And what are the options we need to provide here.
+
+We want to run headed mode simply say headed.
+
+And we are not printing anything in the console.
+
+If you want to print something and see the detailed information I say iPhone X, iPhone V, right?
+
+So let me run this now And after doing these two.
+
+Oh, I will try to wait some time here so that the page will be closed very fast.
+
+So page dot wait for timeout.
+
+I'll say 5000 milliseconds.
+
+I'm just waiting here so that we can see the page properly.
+
+So now I'm running it.
+
+Okay so this is not run properly.
+
+So we missed it.
+
+Something by test markers.
+
+By test pictures I think the command is not correct by test.
+
+Uh.
+
+Hyphen.
+
+Hyphen headed.
+
+Right.
+
+So we missed hyphen hyphen hyphen hyphen v.
+
+Okay.
+
+So now it is collected one item and launching my page.
+
+Yeah.
+
+So now end with the some error.
+
+So let us see what is an error.
+
+So what exactly it is saying is expecting to be visible with timeout.
+
+And with this particular XPath is not able to find properly and.
+
+Okay.
+
+Uh, just a moment.
+
+So this is correct.
+
+Okay.
+
+So we need to put slash properly.
+
+Uh, this is the first XPath.
+
+Actually not the second one is talking about the second or first one.
+
+So let us start with the double slash body double for one okay.
+
+Everything is fine I don't see anything okay.
+
+So let's try to run one more time and then we'll see.
+
+So actually we can start with the single line.
+
+We will see that uh every time index can be changed.
+
+So that's the reason we never prefer the XPath okay.
+
+So because in this particular hierarchy, even if you small thing is get changed because that is a common
+
+thing.
+
+Most of the web pages Uh, the changes keep on happening.
+
+So in that case, definitely this will be disturbed.
+
+So we never use this.
+
+If you have a static pages and if you feel like content is exactly same, it never change.
+
+Then you can use it for some times, but otherwise not recommended okay.
+
+So let's try one more time.
+
+Okay.
+
+So now it is get passed.
+
+So you can look at this guys.
+
+Actually it should start with single slash.
+
+But playwright is allowing with the double slash.
+
+So even it is a relative XPath or absolute start with the double slash.
+
+But rest of the slashes you can put single slashes.
+
+Okay so this is our XPath syntax.
+
+This depends on operating system guys.
+
+But in most of the times in the past when you're writing the parts uh, on windows we will use backward
+
+slashes.
+
+On Mac OS.
+
+We will use forward slashes.
+
+So normally if I look at this path for example.
+
+So we are using backward slashes because I'm currently using windows.
+
+But if you go with the Mac you can see forward slashes okay.
+
+Depends on operating system.
+
+It will keep changing.
+
+But in XPath perspective we have to use forward slashes only.
+
+Okay.
+
+For XPath perspective, when you write absolute XPath or relative XPath we should always use forward
+
+slashes okay.
+
+So I will show you many example just to have some patience okay.
+
+Now this is the second one relative XPath.
+
+So absolute XPath and relative XPath.
+
+So now we'll see what is the difference between both the XPath.
+
+What is the difference we have noticed so far.
+
+What are the differences we have noticed so far.
+
+The first absolute XPath will start from the root node, whereas relative XPath will directly jump to
+
+the element because we provided the tag name.
+
+So it will check the tag name first.
+
+So what are the elements are having this tag.
+
+And again, if you have a multiple elements which are having same tag, then it will check the attribute.
+
+So based on the attribute it will filter the element.
+
+Sometimes this XPath may also match more than one element.
+
+Certain requirements.
+
+Okay.
+
+So we need to write a proper XPath.
+
+So what is your exact requirement.
+
+You need to know first whether you want to locate a specific single element or you want to locate group
+
+of elements.
+
+So I will also show you that example how to locate multiple elements.
+
+How to work with the multiple web elements okay.
+
+So now these are the two different XPath.
+
+The first difference is what the XPath start with the root node of HTML, whereas relative XPath will
+
+directly jump to the element based on the tag and attribute.
+
+And the second difference is absolute.
+
+XPath will navigate each and every tag.
+
+So even if you want tag is got disturbed on the web page, this XPath will be broken.
+
+So this won't work.
+
+But in the relative XPath there is no chance of breaking the elements Image because we are not navigating
+
+through the Dom.
+
+Actually, we are not.
+
+Even though the element, the location or places got changed on the web page.
+
+Still our relative expert will able to locate that element.
+
+But in observed XPath, if the element location is got changed in the web page.
+
+For example, today the logo is here tomorrow.
+
+If this logo is put inside the right side, then absolute XPath will definitely fail, but relative
+
+XPath still will pass because even though this element location is got changed, the attribute won't
+
+change.
+
+The tag name won't change.
+
+So in that particular case observed, XPath will definitely fail, whereas relative XPath will always
+
+pass.
+
+Okay, so these are the differences.
+
+And which one is the faster relative.
+
+XPath is always faster because we no need to navigate to each and every tag.
+
+So if you want to use XPath in our automation, most of the times we prefer to use relative XPath,
+
+not the observed XPath.
+
+This is not recommended.
+
+Not recommended.
+
+Okay.
+
+Next one.
+
+So this is all about absolute and relative XPath.
+
+So in the relative XPath there are again various options.
+
+We can specify.
+
+Uh I'll show you one by one.
+
+So first let us start with the XPath functions.
+
+There are different functions are there.
+
+And these functions especially we will use to uh handle dynamic elements.
+
+In the next example I will show you how elements are dynamically changing and how we can handle them.
+
+By using XPath writing proper XPath customized XPath, we need to write okay.
+
+So before that, let me explain what are the different options which we can use in XPath?
+
+Okay.
+
+Now let me comment this for now or else you can have it.
+
+Not a problem.
+
+Next.
+
+So the third thing is XPath with the Contains.
+
+This is very popular function which is available in XPath.
+
+So we will use this most of the times to handle dynamic elements.
+
+Most of the time the attributes are keeps changing.
+
+In those cases we will prefer this and there are two more methods.
+
+Start with start contains one method and there is another method called start with method and text is
+
+another method is there.
+
+So we use these methods very commonly along with relative XPath.
+
+Okay.
+
+Now let us see how we can write this function in relative XPath.
+
+So for example let's say uh here.
+
+Go to the web page again.
+
+So in this particular web page there are multiple products in this uh bottom bottom of the page.
+
+So you can see there are multiple products are here.
+
+Now how many products are there.
+
+Totally six products are there.
+
+So among these six products I want to capture the products which are having computer, let's say here
+
+there is a computer keyword here also one computer keyword.
+
+Here also one computer.
+
+So how many products are there here?
+
+Totally four products are there which are having computer as a keyword.
+
+Now I want to write an XPath.
+
+I want to write an XPath which is matching with the elements which are having computer.
+
+That's my requirement.
+
+So how we can do that.
+
+So let's try our own XPath now.
+
+So let me inspect one of the element.
+
+So let's see where exactly these elements are provided.
+
+So if I inspect one of the element this is anchor tag which is part of H2 tag.
+
+Actually this is a part of the div tag.
+
+This is one item.
+
+This product item is representing one item.
+
+Now we can look at this.
+
+So these are item boxes 123456 are there.
+
+So these six are exactly representing what.
+
+These six are exactly representing six items in the product six items.
+
+But I want to write an XPath which is matching with only those four elements.
+
+Only the four elements.
+
+Okay, so first of all, let me write an XPath which is matching only with the six element all six elements.
+
+Okay.
+
+So let's go to Selector Hub.
+
+Now I'm writing one XPath.
+
+So if I look at this all these items are in div tag only.
+
+But if you expand every div tag right.
+
+So this is not this one.
+
+Start from here.
+
+So this is the first item.
+
+The second item this is the first item right.
+
+So if I look at this inside the div tag this is a picture.
+
+Actually these are the details.
+
+If I go back to the details here this H2 tag.
+
+This is actually this H2 tag is actually contains a title.
+
+And if you expand the h2 tree also there is another tag called anchor tag.
+
+So now we need to write XPath to capture this H2 and anchor tag.
+
+These are the two important elements.
+
+And again this.
+
+This is the same as H2 anchor tag is followed in every item.
+
+So if I go back to the second item also go to the div.
+
+Go to the details.
+
+Now you can see H2 anchor tag.
+
+Same again.
+
+If you go back to the any other item, uh, any other items or item box and expand this, go to the
+
+details.
+
+Now you can see H2 anchor tag.
+
+So in every item H2 anchor tag we need to capture.
+
+So simply for right slash slash H2 is my tag name.
+
+So seven elements are matching.
+
+But there is one more heading.
+
+This heading is also matching with this actually along with the products.
+
+So to filter them you can also add something called anchor tag.
+
+So I'm simply adding anchor tag absolute XPath.
+
+Only six elements are matching.
+
+So if I write an XPath like this is it absolute XPath or relative XPath.
+
+Is it or relative XPath.
+
+Can you confirm this?
+
+What type of XPath it is absolute and relative.
+
+Can I put single slash here.
+
+Still matching six element.
+
+So actually this is a C.
+
+It seems very similar to the relative XPath right?
+
+Sorry, but it is absolute XPath similar to the absolute x.
+
+But actually it is a relative XPath.
+
+Why?
+
+Because when I say slash slash h2 it will directly jump to h2 tag.
+
+Have you specified any hierarchy here from HTML root node?
+
+No, we are not passing any path, right?
+
+So we are directly jump to the H2.
+
+When I say slash slash h2, it will directly jump to the h2 tag.
+
+But inside the H2 we are going to anchor tag.
+
+So again if you put double slash relative XPath single slash absolute XPath H2 slash single slash absolute
+
+XPath.
+
+So here there is no much difference.
+
+So if I say H2 slash slash a exactly six elements are matching six elements are matching.
+
+Now my requirement is I want to filter them.
+
+I want to capture only the titles of the products which are having computer.
+
+Okay, only four are there.
+
+Now we want to capture them.
+
+So how we can do that?
+
+We need to find one common thing in all the titles.
+
+So what is a common thing?
+
+Computer.
+
+That keyword is a common in every title right.
+
+So here we need to provide attribute.
+
+So normally we will provide an attribute.
+
+Right.
+
+Attribute means what single element.
+
+But here we need to use something called contains.
+
+Contains.
+
+This is the XPath function contains.
+
+This is the XPath function.
+
+Whenever I say function that should having open brackets.
+
+So the function take parameters.
+
+So here the contains function take two parameters.
+
+The first parameter is a.
+
+The first parameter is an attribute.
+
+So here where we can see this computer keyword actually inside the href attribute right.
+
+So if I go back in everywhere you can see here laptop which is href attribute here.
+
+Also the laptop wherever you see the laptop that should be part of the href attribute.
+
+So here I'm using attribute name is.
+
+Whenever you say attribute that should be, start with the at the rate at the rate h ref comma comma.
+
+That is the first parameter.
+
+Second parameter is what what h ref should contain because we are using contains function here.
+
+So we need to specify the partial text.
+
+What is that computer.
+
+So when I write this XPath exactly matching four elements.
+
+Now when I use this XPath how many elements it is returning.
+
+Now how many elements it is returning.
+
+This XPath returning more than one element means it returning multiple group of elements.
+
+Now let us use this XPath to capture all the four elements for products.
+
+So in the yesterday's assignment also I have given the same thing.
+
+But there you have to use CSS.
+
+Here we are using XPath right.
+
+So now I'm writing a locator.
+
+Just observe page dot locator and I'm directly keeping this XPath.
+
+Now this particular XPath is a returning group of elements or four elements.
+
+It is returning or four products are returning.
+
+We can simply say so I'm storing them in a variable called products.
+
+Now if you want to count how many products are there okay.
+
+This is matching with the number of products.
+
+But I want to count them exactly as per my expectation.
+
+The product should be four or 5 or 6.
+
+We have some expectation right, that we need to validate so we can get the products count.
+
+How to get the product counts.
+
+Once we get this elements into a variable, we have a method called count.
+
+So this will actually returns the number of elements which will be captured into the variable.
+
+So if I just try to print you can just print here okay.
+
+So we can just print here number of products and say products count.
+
+Like this.
+
+Okay, simply we have just printed, but we need to do validation here.
+
+So to do the validation what we can do, we can use expect of expect of what?
+
+Whatever products we have captured here the products dot to have count to have count how many products
+
+we are expecting actually how many products we already captured here.
+
+Right products dot count that you can directly pass or else we can.
+
+If you already know the requirement, let's say if you are expecting four products exactly, you can
+
+pass four here.
+
+That is also fine.
+
+Or if you don't know how many products are there then you can pass this products dot count inside this
+
+to have count method.
+
+Okay, so this is how we can do it, or else we can store this product count in some other variable
+
+in another way.
+
+How we can do it.
+
+Product count.
+
+You can put another variable products and another variable is what products underscore count two variables.
+
+Now we can use this variable here also here in the assertion.
+
+So many ways we can do that.
+
+So this is how we can do validation of multiple products.
+
+So here I have written XPath which is matching with the group of elements.
+
+Getting all the elements.
+
+Find how many are there and put print them and also validate them to have count.
+
+So when it will work, if the number of products are multiple, then you can use to have count.
+
+So this will actually compare number of products.
+
+Okay so let's run and see how exactly this will work.
+
+So let's go to Command Prompt and then write it once again.
+
+Now it is launching my page.
+
+So it is still running.
+
+Perfect.
+
+Now it is.
+
+Get past.
+
+Now you can see products.
+
+Count is exactly four.
+
+Right.
+
+So this is how we can still use contents.
+
+I will show you more number of example how to handle this uh by using uh how to use this for handling
+
+dynamic XPath and so on.
+
+Okay.
+
+So here we don't need any collections or anything.
+
+So by default this locator will return something called a locator type.
+
+So this is a different type of object okay.
+
+This is a different type of object.
+
+It is returning locator actually.
+
+So it is returning locator means we can find the number of count.
+
+Okay.
+
+So collection will be written in the different case.
+
+Not here I will also cover that part in the next example.
+
+Hold on okay.
+
+So here uh no.
+
+So if you want to use the length because the product is not a collection here guys okay.
+
+So you don't have a length because when you have to use length, length function is there.
+
+Right.
+
+In Python we have seen for list collection, set collection, tuple dictionary.
+
+For all of them we have a length because there are multiple items are there in the collection.
+
+But here this locator method won't return any collection.
+
+It won't return any collection.
+
+It is returning something called locator type of an object.
+
+So that's the reason playwright itself is provided this count function inside the locator class, so
+
+that we are going to use it here in case any something is returning, any collection or list or set
+
+or something else, then we can use length function.
+
+Okay.
+
+So that is how we need to use XPath contents.
+
+Right.
+
+So we can also work with the looping statements here I will come to that.
+
+Hold on.
+
+Just listen first right.
+
+So now the next one.
+
+So XPath contains we have seen.
+
+And also I'm going to show you a few things here.
+
+Uh we already captured the all the products in this, right?
+
+But I want to get the first product.
+
+So we already captured four products.
+
+Among those four products, I want to capture the title of the first product, first product information.
+
+I want to grab it the first product information.
+
+So when I say anchor tag is here, right.
+
+So if I look at this, any element in the anchor tag, this whole element is written actually.
+
+Okay.
+
+And I want to get the first element among the four.
+
+I want to get the first element and the first element text I want to capture the simple computer is
+
+there, right?
+
+I want to capture this.
+
+So how to grab the first element.
+
+So the products are having many elements.
+
+The four elements.
+
+So this is actually returns four among the four elements I want to capture the first one how to capture
+
+the first one.
+
+So take the products variable.
+
+You can simply say take the products variable dot.
+
+we have an option called first.
+
+First.
+
+And this will actually return the first element.
+
+And from that element we need to extract the text value from that element.
+
+We need to extract actual text value is what this is actual text value.
+
+So to get the text value or text content from that element, we have to use one method called text content.
+
+Very important.
+
+Most of the times we use this.
+
+This is exactly equal to get text method in selenium.
+
+In selenium we have a get text method right.
+
+We use get text for getting the text from the element.
+
+Similarly, the text content method in the playwright will be used to get the text from that particular
+
+element.
+
+So from the multiple products, we are getting the first product.
+
+And for that first product we are getting the text content.
+
+Now let us try to print this and see it is printing right or not.
+
+So I'm just printing something here first computer Product.
+
+First computer product.
+
+So products dot first dot text content.
+
+So text content is nothing.
+
+But what text content will get the text of that particular web element.
+
+Right.
+
+So similarly I want to get the last element text content of the last element among the four.
+
+So for that also we have one method called uh last.
+
+I don't think so.
+
+We will see products.
+
+Dot.
+
+Yeah we have a last last dot text content.
+
+Now I don't want to get first and last, but I want to get some middle one.
+
+Like I want to get second or third one based upon the number I want to get.
+
+So then what you can do, we can specify end print.
+
+And here I can say in the computer product.
+
+So product dot instead of last use end end of you need to specify the number which one you want to get.
+
+So normally it will start from one only.
+
+Okay so 1234 products are.
+
+Then I want to get the third product.
+
+So I say three dot text content n of three dot text content.
+
+So this is how we can use.
+
+So products dot n3 dot text content.
+
+So first last N3.
+
+So products contains a multiple products.
+
+Among those products I'm getting the first one and getting the text content last one.
+
+Again getting the text content.
+
+So nth one and getting the text content right.
+
+So let's go and execute once again.
+
+So it is launched in my page.
+
+Done.
+
+So now you can look at this.
+
+This is the first element and I think the last one.
+
+And whatever the number we provided the same simple computer.
+
+So let's check it once.
+
+Uh, okay.
+
+So the method actually getting the index from zero okay.
+
+So if I look at this which one is the first one.
+
+Here is this is the first one second third and fourth.
+
+So what is the first one.
+
+Build your own cheap computer.
+
+So this is the first one.
+
+First one is correctly written.
+
+And the last one is what simple computer is.
+
+The last one is also written correctly.
+
+And n means third actually.
+
+So 0123.
+
+So it is counting from zero, even though the count is uh, when you count, it is counted from one.
+
+So this is the one difference you need to notice here.
+
+So count method when you use this count method counts from one okay.
+
+Counts from one.
+
+Remember when I use nth method, nth method will take the index from zero.
+
+So nth the method will take index from zero to x index from zero.
+
+So zero means what first element.
+
+Okay.
+
+So now if I say second element then it will give you correctly.
+
+Okay.
+
+Now you can see this is the first element.
+
+This is the last element.
+
+And this is the second element.
+
+Second means third element actually because index is starting from zero.
+
+So we can also use this function.
+
+These are all pre-write functions playwright functions.
+
+So all these functions last first nth count.
+
+These are all related to locator related class.
+
+So this locator method will actually return locator type of object.
+
+So you can see locator type of class is returning.
+
+So this object is basically what locator type of object Okay.
+
+So these methods are specific to what locator specific to playwright.
+
+Now.
+
+So instead of getting last first and in the what I'm going to do is I want to use a looping statement
+
+to print all the titles of the products.
+
+So totally for products we capture.
+
+Right.
+
+So for total for products, I want to capture the titles.
+
+And then each title I want to print using looping statement using looping statement.
+
+Then how we can do that.
+
+So we already captured all the products here.
+
+And individual product title we are able to capture by using text content.
+
+Right.
+
+So from the products we extracted first one last one or int one and we are extracted the text content.
+
+So text content method will able to extract the text content of specific element specific element.
+
+Remember.
+
+So when I say products dot first it is written the first product that's the actual single product.
+
+From that we are able to get the content.
+
+Similarly, products that last returns a one product.
+
+And for that product we are extracting the text content.
+
+Similarly, this is also same.
+
+So the text content will able to return the text of the single element.
+
+Always.
+
+It cannot return text of all the products.
+
+Okay.
+
+So if you want to get the text of all the products at a time, we have another method called all text
+
+contents.
+
+So that is the method we have to use specially.
+
+So now I'm using take the products here.
+
+We have already captured it dot products dot.
+
+We have a method called all text contents.
+
+So text content will return the text content of single web element, whereas the text contains all text
+
+contents.
+
+This will return text contents of all the products.
+
+Now we can store all the text contents into a variable called product underscore titles.
+
+So now if I put this cursor this is actually return list collection.
+
+It is returning the list collection now.
+
+So if I have a list collection we can use a looping statement to get all the titles right.
+
+Or we can directly print also.
+
+So let me just try to print and see product titles, because once we get them into a list format, we
+
+can do whatever you want.
+
+So I'm just printing them.
+
+So in which format it will print in the list format it will print.
+
+And after that we can also use looping statement.
+
+So if you want to use a looping statement how we can do it.
+
+So let me write a looping statement.
+
+Also.
+
+This is one way.
+
+But if I want to get individual title and print them in the looping format in the looping statement
+
+by using looping statement, I just want to print the titles in individual format.
+
+Assay for can take some variable I in product titles.
+
+Product titles.
+
+Then print I.
+
+So how exactly this loop works from the product titles?
+
+Because we already captured all the product titles using all text contents.
+
+So this is written all the titles.
+
+Now we are reading one by one.
+
+The first product title will be stored in.
+
+I then print it here.
+
+The second round of execution second product title will be stored in I.
+
+Then again print it.
+
+So this loop will repeat multiple times till it prints all the product titles.
+
+So I'm just write a simple message printing product titles using looping statement using looping statement.
+
+Now let us try and execute.
+
+So here we are getting the product titles in the form of list collection.
+
+And here we are getting the titles.
+
+We are just printing the titles one by one using looping statement.
+
+And before using these two, first we need to get the text contents of all the products.
+
+So here all text content is a method which will return the text content of multiple elements or multiple
+
+products.
+
+So that is a usage.
+
+Okay let's run and see.
+
+Now go back to the command prompt.
+
+And then run it.
+
+Perfect.
+
+So now we can look and see product two titles in the form of list collection.
+
+It is these are first item, the second item, third item and fourth item.
+
+And also by using looping statement we have printed all the titles of the four products.
+
+Okay, so by using looping statement also we can get or we can get the text contents of all the all
+
+the elements and we can print them.
+
+So in this example two things you need to understand text content and all text contents.
+
+Important entry question.
+
+So what is the difference between text content all text contents or in other way they can ask how to
+
+get the text of the element, or how to get the text of group of elements.
+
+So then you need to remember this all text contents text content.
+
+So these methods I'm frequently use in many examples.
+
+Just remember this I won't repeat again in future.
+
+So text content will return the text of the element single element and all text contents method will
+
+return the text of group of elements.
+
+Okay, so now contents is over.
+
+So next one is start with function.
+
+So we have another function called start with.
+
+So let us see how we can work with the start with function XPath with start starts plural starts with.
+
+So this is one more function we have.
+
+Okay.
+
+So now this time I'm going to get the products from this list which are starting from build.
+
+How many products are there.
+
+I want to grab the products which are starting with build.
+
+How many products are there?
+
+So Abhishek, I already told you that statement at the beginning itself, right?
+
+It is exactly same as the get text method in selenium.
+
+So when I'm explaining this method, I've started with that statement because people already know selenium,
+
+so they are already aware of it.
+
+So this is exactly equal to of get text method Okay.
+
+And the all text content is exactly equal to of get options method in selenium.
+
+We have a get options method in selenium, right?
+
+This is exactly equal to get options method, which will get the options from multiple elements.
+
+And this is exactly equal to get text method okay.
+
+Now let us see the start with the function.
+
+So how many products are starting with the build.
+
+How many are there.
+
+One.
+
+This is the one two and three.
+
+Total three products are there.
+
+So now I want to grab them.
+
+So what is the common thing in this.
+
+All the titles are starting with the build build keyword right.
+
+All the products starting with the build.
+
+So we can make use of it.
+
+So let's see how we can do this.
+
+So I'm writing the XPath again.
+
+So page dot locator page dot locator okay.
+
+First we will write in the selector hub.
+
+And then we will use it in our automation.
+
+Now inspect this element.
+
+Go back and go to selector hub now.
+
+So how to grab the element slash slash H2.
+
+Seven elements we say slash a total six elements.
+
+Now we need to filter them.
+
+Total six elements.
+
+We need to filter them.
+
+How to filter.
+
+We need to provide proper attributes.
+
+So here again where exactly this title is present inside the href attribute right h href attribute.
+
+So if I inspect one of this element you can see in H2 anchor tag in anchor tag is having h href attribute.
+
+So here I can use h href attribute.
+
+But I want to look at multiple elements which are starting with all the titles are starting with the
+
+build.
+
+So whenever you want to use something which is starting with something, you need to start with function,
+
+start with.
+
+So how we can use it.
+
+Simple starts hyphen with start siphon with in the open bracket and specify at the rate Comma.
+
+And here important thing because we are saying start with when I say start with you don't need to specify
+
+the complete title just to specify the title which is starting with what.
+
+So in single or double quotation.
+
+So what is the starting with build.
+
+Just specify that now zero element.
+
+So what is zero element.
+
+Because you can see h ref equal to what is the in the in the title we are able to see build here right.
+
+But actually this text is displaying on the UI.
+
+But what is an actual value of h href attribute slash build slash build.
+
+Even if you look at any other element for this.
+
+Also h equal to slash build.
+
+So we need to provide this one because we are using href attribute.
+
+Right.
+
+We should not use a text here.
+
+Slash build slash is also part of the value.
+
+So when I enter this, three elements are matching.
+
+Now this XPath is returning.
+
+How many elements?
+
+Three elements are returning.
+
+Now I'm grabbing it.
+
+Go back and use this.
+
+So start with function.
+
+We can use like this.
+
+So if you want to get a group of elements which are attributes are having or which attributes names
+
+are starting with something, we can specify that common thing.
+
+And this will actually return the products.
+
+So I'm just storing in the another variable I can call it as a building products.
+
+Another variable I'm storing.
+
+Okay.
+
+So now tell me how to count them.
+
+How to count.
+
+Count of building products.
+
+Simple building products dot count.
+
+Sorry.
+
+So building products dot count.
+
+This will actually count the number of building products.
+
+Now how to put the assertion?
+
+Expect whatever building products we capture.
+
+Put them dot.
+
+We need to count.
+
+What is the method two underscore have underscore count.
+
+Here we can directly specify this building products dot count.
+
+Or if you know the value you can directly hardcode this.
+
+That is fine.
+
+So this is how we can use start with function right.
+
+Now let us run one more time.
+
+So in the next example I will show you how to use.
+
+Start with contains to handle dynamic elements.
+
+Yeah.
+
+So now you can see count building products are three exactly working fine fine.
+
+So now contains a start with there is another function called text to function text XPath with text
+
+function.
+
+So this is also most of the times we will use uh we will see how to use here.
+
+So text function.
+
+So normally uh there is a link here register.
+
+So I want to locate this element or I want to check this is visible or not.
+
+If I inspect this element register element this is actually what a link hyperlink.
+
+And this is actually text inner text.
+
+So by using text uh text is representing an actual inner text okay.
+
+So the text is representing inner text of the element.
+
+And the text of the element.
+
+So do you know what is the difference.
+
+Do you know what is the difference between text and inner text.
+
+Know the difference between text and inner text.
+
+Suppose I have some element, let's say.
+
+Um.
+
+Some input tag.
+
+Okay.
+
+Here I provide some value is equal to text equal to some x y z.
+
+Okay.
+
+So this is one element.
+
+Now I will create one more element.
+
+Let's say uh you can take something called anchor okay.
+
+Anchor or you can take another input.
+
+Input uh some name equal to some ABC close welcome.
+
+Close input tag is got closed here okay.
+
+Now let's say I have two element.
+
+This is a HTML of the first element this HTML of the second element.
+
+Now if I look at the first one do we have inner text in this inner text.
+
+Inner text.
+
+No.
+
+So we do not have an inner text.
+
+So anchor is nothing but a whenever a See anchor tag whenever you see a link, right?
+
+So this link is starting with what a a is representing an anchor tag.
+
+RF is an attribute of the anchor tag.
+
+I think these are the basics guys.
+
+You please go through my previous session first class locators first session which is important.
+
+You need to know what is attribute.
+
+What is anchor tag?
+
+What is a tag name until unless you know you cannot understand I can't do anything.
+
+So these are the basics okay.
+
+So if I look at this first statement do we have inner text in this.
+
+No we have a text attribute which contains some value.
+
+But we do not have any text in this.
+
+But here we have an inner text.
+
+So this is called inner text.
+
+So here actually the element is partially closed.
+
+But where is the actual closing.
+
+Here it is closed.
+
+Input tag is closed here.
+
+So this is provided.
+
+This is called inner text okay.
+
+Here welcome is inner text.
+
+Inner our text, so the text method is always representing the inner text.
+
+Text method is representing the text of the element inner text of the element.
+
+Okay.
+
+Now if I look at this register or register link so do we have inner text for this.
+
+Yes.
+
+What is an inner text Register is an inner text.
+
+Now let us try to locate that element using text function.
+
+Page dot locator.
+
+So before that let me write it here.
+
+Okay.
+
+So inner text we have.
+
+So what is the tag name.
+
+Here is anchor tag.
+
+So slash slash a is representing a link.
+
+Now I'm using text function text equal to text function.
+
+Not taking any parameters.
+
+But we can compare it text equal to what register.
+
+So which element it will point.
+
+Now register one element is matching Okay, so text a function representing an inner text or any element
+
+you can locate by using this text.
+
+Any element in the sense that element should have some inner text.
+
+So such type of elements we can locate by using text function.
+
+Now I can use this locator here.
+
+So double quotations inside the double quotations not allowed.
+
+So we can simply keep single quotation.
+
+So this is the link element.
+
+What is what is what type of link.
+
+It is.
+
+Registration link.
+
+So registration underscore link.
+
+Now I just want to verify this is visible or not.
+
+So to verify expect registration link dot to be to be visible.
+
+This is our assertion text function.
+
+So text function we can use like this.
+
+Similarly we also have uh last and position two more functions.
+
+So before that let me run once again.
+
+We just checking the visibility of the register link again.
+
+If you want to click on the register, you need to use click method perfectly fine.
+
+So now another function XPath XPath.
+
+These are all relative XPath guys okay.
+
+Only in the relative XPath we can use all these functions XPath with last function.
+
+We don't have a first function.
+
+We have a last function.
+
+So let's see how to use this last function.
+
+Okay.
+
+So again go back to the page.
+
+So here in this web page.
+
+And if you go bottom of the page under the followers section there are multiple options.
+
+Are there.
+
+How many links are there under followers.
+
+12345 links are there okay.
+
+Now my requirement is I first want to go to this follows section.
+
+This particular section.
+
+And from these five elements I want to get the last element.
+
+So first I want to get all these five elements from the followers.
+
+Among them I want to get the last element.
+
+Okay I want to get the last element.
+
+So we can write XPath in many ways.
+
+But one of the way is by using last we can do it.
+
+So let me show you this.
+
+So where exactly the follow is present.
+
+First let us inspect.
+
+This is all one section actually.
+
+See it is properly highlighting like this.
+
+Now we can properly highlight this.
+
+You will see actually.
+
+So this is a div tag which is highlighting.
+
+Follow us column follows.
+
+This is a follows.
+
+So now I'm writing XPath for this.
+
+And Selector Hub is giving one XPath.
+
+I'm taking help of this.
+
+Now if I enter one element is matching.
+
+So what is this element?
+
+Actually the entire box?
+
+The entire one div tag.
+
+This entire box.
+
+Now inside this div tag follows is what h3 tag?
+
+We don't need that.
+
+We need items.
+
+So all these items are called list items.
+
+So all these items are present inside the ul.
+
+UL is nothing but a user list.
+
+Inside this every ally is representing one list item.
+
+Every ally is representing one list item.
+
+So I just want to skip this H3 and UL directly.
+
+I want to get all allies because it is a relative XPath.
+
+We can directly jump into la slash LA five elements.
+
+Exactly five elements are matching.
+
+Now among these five elements I want to grab the last one.
+
+What is the last one?
+
+Google plus that is an option I want to get.
+
+So in this case what you need to do you can provide the index also.
+
+So if I just put bracket and whichever number you given that element is matching, you can see here
+
+say three hours is matching.
+
+When I say for YouTube is matching when I say five, Google plus is matching.
+
+So this is also correct.
+
+Okay.
+
+But sometimes uh index keeps changing.
+
+So in that case we can what we can do, we can use something called last function.
+
+So I can say bracket same bracket inside the bracket.
+
+Instead of passing index we use a last function list of bracket.
+
+This is one way use.
+
+Either you can pass index or you can use last.
+
+So this XPath is actually returning the last element from this list.
+
+Now I'm writing this page dot locator.
+
+Provide this.
+
+And this will actually returns what Google Plus link.
+
+Google plus link.
+
+So another way is what we can simply pass instead of last.
+
+You can put the index.
+
+Okay, this is an array index.
+
+Now I got the Google Plus link.
+
+Now can we verify the text of this element Google plus or not.
+
+Because we have just provided uh lie of last.
+
+So this is also returning the last element.
+
+So from the last element I want to verify the text of this.
+
+If I go back and expand this lie so do you have inner text here.
+
+Inner text.
+
+Yes.
+
+So if you have an inner text we can verify this by using two have text method.
+
+We can use two have text method to verify this.
+
+Again to grab this value, what is the method we have to use to grab this value text content you can
+
+use.
+
+But I want to verify this value to have text method you can use assertion method.
+
+Now I'll put one assertion directly expect off this Google Plus link.
+
+Not to have text to have text.
+
+What is the text we are expecting Google plus.
+
+So this is the one.
+
+This is the text in our text we are expecting like this.
+
+So this is the last function.
+
+And we do not have the first function.
+
+But we have a position.
+
+So based on the position we can get it.
+
+Suppose I'm repeating the same thing.
+
+So XPath with position position is another thing.
+
+So I can look at this page dot locator.
+
+And instead of first first we do not have only we have a last.
+
+And if you want to specify position you can specify instead of last we can say position bracket equal
+
+to.
+
+So which position you can say two one whatever.
+
+So in whichever element you want to get, you just specify the position.
+
+That's it.
+
+So in the second position what is the value which we have here.
+
+This is one.
+
+This is a two.
+
+In the second position we have a Twitter element.
+
+So what is this link.
+
+Actually this is a Twitter link.
+
+Right.
+
+So again you can put the expectation expect and take this Twitter link and just provide it here.
+
+Okay.
+
+So this is how we can validate sorry guys to have text Google plus to have text we need to provide the
+
+text right.
+
+Okay.
+
+Now go back to the Twitter.
+
+Grab the inner text and then provide here.
+
+So this is how we can use text function.
+
+Last function position.
+
+These are all relative xpaths okay.
+
+Now let's go back and run.
+
+Okay, now all the tests are executing one by one.
+
+Yeah.
+
+Now, somehow it is unexpected value.
+
+Google plus.
+
+Okay, so leave last Google plus.
+
+Are we giving correctly.
+
+Okay so let's try one once again and see.
+
+So the value should be correctly given.
+
+So Google Plus okay this is our Google Plus link.
+
+Okay.
+
+So let's run one more time.
+
+So why we are not directly copying relative XPath is needed to construct every time.
+
+See, I'm just showing you how to create our own XPath.
+
+So if you want to generate by using Selector hub you can get it.
+
+Nothing wrong, but you need to practice how to.
+
+You have to know how to create our own locators.
+
+That is important in perspective.
+
+That is important.
+
+Okay, that's the reason I'm telling you how to generate this XPath.
+
+But certain XPath we cannot generate through selector of selector hub is giving the XPath for specific
+
+web elements.
+
+Okay.
+
+So we need to customize sometimes but not always can get directly XPath from the.
+
+Selector hub okay right.
+
+So expect to have text with the timeout five minutes 5000 Milliseconds it is waiting.
+
+Just a moment.
+
+Google plus link.
+
+Right.
+
+So page dot locator div class column follow us like last okay perfectly fine to have underscore text.
+
+Okay maybe because of time it is getting failed okay.
+
+Unexpected value it is giving actually.
+
+So let's copy this value one more time and check it once.
+
+So note is actually failing at the Google Plus.
+
+It's not the Twitter.
+
+So Twitter is okay but it is failing it here.
+
+Um this is a locator okay.
+
+That is fine actually.
+
+So this is a locator okay.
+
+The locator to have text is Google Plus.
+
+Page dot locator div class column follows text content.
+
+So no need.
+
+Actually I no need to capture the text content because to have text will automatically get the text
+
+and compare with this.
+
+There is no problem in this.
+
+This problem is a different.
+
+Okay, so let us put some wait time out here and see page dot wait for timeout say 5000 milliseconds.
+
+So that method is correct to have text Google plus and the text path.
+
+Whatever we have written is also correct.
+
+This XPath is exactly matching with that element.
+
+And you can also cross check here if you have a doubt.
+
+See Google Plus is matching.
+
+This is also correct.
+
+And if you go to position.
+
+And position two Twitter is also matching okay so let's run one more time and see.
+
+Assertionerror.
+
+Again, expect Google Plus link to have text and twitter link.
+
+Sorry guys, I have done mistake actually.
+
+Sorry, sorry.
+
+So actually, we need to provide this one right here.
+
+So then it will match.
+
+Okay, let's go and execute.
+
+So when you copy pasting or you'll miss something sometimes.
+
+Okay.
+
+So now it is get passed.
+
+Right.
+
+So this is how we can use a different functions with the XPath.
+
+So now we will see how we can handle dynamic elements using XPath especially by using contains method.
+
+Contains method we can use.
+
+So I'll start with method.
+
+Also we can use sometimes.
+
+So let us see how we can handle dynamic elements using XPath.
+
+One small example another ten minutes we will finish.
+
+So test underscore I'm creating another test test underscore are dynamic XPath.
+
+Dynamic XPath.
+
+So here I'm writing one simple test.
+
+So I can say def test underscore handle dynamic elements.
+
+And page fixture from the page class.
+
+Now let us import them.
+
+Okay.
+
+So now I'm going to show you a small scenario where the attributes are dynamically changing.
+
+Okay.
+
+So look at this page.
+
+So in this particular page I have one button called start button.
+
+This is a dynamic button.
+
+So dynamic button in the sense what.
+
+Suppose if I look at this element and this is the element right.
+
+So if you want to locate this element.
+
+How to write an XPath.
+
+Slash slash button.
+
+Inside this you can put any property you can say at the rate name is available name equal to.
+
+Let us say start name equal to start.
+
+So now one element is matching.
+
+This XPath is perfectly fine to locate this element okay.
+
+Now suppose I'll perform some task on this.
+
+Let's say I'm clicking on this button.
+
+Now it will turn into stop.
+
+So will this XPath works in this case.
+
+After changing this the properties have been changed.
+
+Here you can look at this previously name was what start but now it becomes a stop.
+
+So will this XPath works?
+
+No.
+
+If I enter zero element.
+
+Now again if you want to locate this element what we should do now we should change this value.
+
+Then it will match.
+
+Now this is a dynamic.
+
+So my requirement is I want to write one XPath, which is able to handle in both the cases, whether
+
+it is in start state or it is in stop state in both the cases.
+
+My XPath single XPath should be able to handle without doing any changes.
+
+So that's how we need to write an XPath.
+
+So there are many ways are there.
+
+So I will show you how we can write our dynamic XPath which is matching with multiple elements.
+
+The first approach we should not hardcode this value stop or start.
+
+So we need to use certain functions.
+
+So first let us start with the button I'm using text function.
+
+First I'm using text function text equal to text equal to what.
+
+Start when I say this.
+
+Will it work or not?
+
+Text equal.
+
+To start I'm saying zero element.
+
+So when this will work.
+
+Actually when I say start state it will work.
+
+But again it is turn into stop state.
+
+It won't work.
+
+So I can provide a multiple text function.
+
+So this is the one text function I can use one operator called r or operator or text of equal to stop
+
+stop.
+
+So we can also specify the r operator.
+
+What I'm saying is r operator.
+
+Also we can use.
+
+So now what will happen.
+
+Either text value is start or text value is stop.
+
+At least one should be true at a time.
+
+Right now this particular XPath will able to match the element in both the cases.
+
+Now when I run this one element is matching again, I'm clicking on this becomes stop.
+
+Now again, same XPath will able to match.
+
+So this is one type of XPath.
+
+We can use it okay.
+
+So another one.
+
+So any other way to do this other than text function can we use attribute directly.
+
+Yes we can also use attribute.
+
+So let me show you.
+
+So name attribute itself I'm using at the rate name equal to what start name equal to start.
+
+So this will match one element.
+
+If it is start state then it will match.
+
+Now once you click on this this won't work.
+
+So now here I'm so I can use R operator R at the rate name equal to stop.
+
+Now this will work in both the cases.
+
+Now in the stop state it is working again.
+
+When you turn into start still it is working.
+
+So by using R operator we can do that.
+
+So this is one more option which we have to handle this element.
+
+And using contains method.
+
+Also we can handle it.
+
+So let me show you.
+
+So to use contains method we need to find one common thing into names.
+
+So what is a common thing in this.
+
+Suppose in the start state the name is stop.
+
+After getting into the stop or start again, it is starting to start or stop vice versa.
+
+Now, in the start and stop, what is the common thing we have?
+
+First two characters are common.
+
+Street is a common.
+
+So can we use a start with function?
+
+Yes.
+
+So we can use start with function.
+
+So to use start with or contains anything we can use.
+
+So first let us use contains function.
+
+So to use contains function in the button you can use contains off contains off at the rate name there's
+
+an attribute.
+
+And what should it.
+
+It should contains s t.
+
+It should contain s t.
+
+Then close this bracket.
+
+Now one element is matching.
+
+Even if you change the state, still one element is matching.
+
+So by using this contains.
+
+Also we can handle this in certain scenario.
+
+Now instead of contains can we use start with start with.
+
+Yes.
+
+So here I can use contains instead of contains I'm using starts with starts with when I say starts with.
+
+We need to specify at the rate name.
+
+Comma is the same thing.
+
+This is also working fine.
+
+Even if you change this start state it is working fine.
+
+So this is also correct.
+
+So these are the different ways we can write XPath for locating dynamic elements contains and start
+
+with.
+
+Okay.
+
+So let us try to use and see simple example I show you.
+
+So what I'm going to do is I'm just going to launch that page page dot go to.
+
+And here let's go to this page.
+
+And now.
+
+So I just want to locate this element I I'll try to keep clicking on this button so that the state is
+
+keeps changing.
+
+Right.
+
+So I will simply write one looping statement actually.
+
+So for I in I'm using a range function five times.
+
+I will repeat this loop means five times I will click on the button and each time my click should be
+
+successful.
+
+Okay, so here I'm writing locator page dot locator.
+
+And you can use any of this locator whatever I mentioned here any all the locators perfectly fine.
+
+So if you want I can put them here.
+
+At the above input okay.
+
+So you can just get it from here so you can use one of them.
+
+Anything is fine.
+
+So I'm using the first one for now.
+
+Range colon is missing okay.
+
+So this is a element and this is basically button.
+
+So I'm getting this button.
+
+Now I want to perform click action on the button.
+
+Simply what you can do button dot click.
+
+And I will also wait for some time page dot wait for timeout.
+
+And each time I click, I will wait for two seconds.
+
+So so that we will able to see whether it is clicking or not.
+
+So start and stop.
+
+Vice versa, vice versa.
+
+It is.
+
+Keep continuing.
+
+Right.
+
+So now let us see this XPath is working in both the states.
+
+Start and stop.
+
+So let's go back to the command prompt.
+
+And I'm running the test.
+
+Test underscore.
+
+Dynamic XPath.
+
+Dynamic.
+
+XPath headed mode hyphen hyphen v.
+
+So we clearly see whether it is able to clicking on the button or not.
+
+Now we can just look at this stop.
+
+Now it is turning to stop again turn into start again stop again.
+
+Start five times I'm just clicking after stop.
+
+Then it will automatically exit.
+
+So in every case this XPath is able to handle the element.
+
+Okay.
+
+And can we simulate the same scenario using CSS?
+
+CSS yes.
+
+We can also use CSS for this type of scenario.
+
+Let me show you this.
+
+Another example.
+
+Comment this I copy the same thing.
+
+Handle dynamic elements using CSS by using CSS.
+
+How we can handle again in CSS.
+
+Also we can use a multiple approaches are there.
+
+So I'll show you all the approaches one by one in CSS also.
+
+So the first thing is what is this.
+
+This actually the tag name is button right.
+
+So we can use like this button.
+
+And when I say okay button tag and attribute combination.
+
+So we already know right tag and attribute how to specify button is a tag and attribute is what name.
+
+So I say name equal to start.
+
+So when I write CSS like this tag and attribute combination, will it match with only one element?
+
+But once it is turned into stop, it cannot match.
+
+Okay, but then how?
+
+We can specify our operator here, or to specify the Or operator?
+
+You no need to write any keyword.
+
+Simply just say comma.
+
+Ah okay.
+
+So this is one element not comma.
+
+So this is one attribute.
+
+Now you can just give one space and then specify the other thing.
+
+So I can say one comma and then button.
+
+Same thing.
+
+You can just copy paste.
+
+So whatever the attribute and whatever tag name attribute is specified along with that comma another
+
+attribute and another tag and attribute.
+
+Again tag is optional in everywhere.
+
+So here you can say stop.
+
+That's it.
+
+So this is able to match in both the cases.
+
+So now it is turning to start.
+
+Still it is matching one element again turn into stock still matching with one element.
+
+So this is one option using CSS.
+
+These are all xpaths and using CSS.
+
+We can handle this.
+
+This is CSS.
+
+So tag attribute tag.
+
+And again if you remove the tag name is also fine.
+
+Okay.
+
+This will be able to handle this one option which is available.
+
+And this is R.
+
+There is another option using Star and Carrot.
+
+Also we can handle say button name equal to.
+
+So I want to identify one common thing instead of specifying all the attributes.
+
+I just want to if I look at this zero element button name equal to start because it is stop state now
+
+one element.
+
+Now I want to specify the star.
+
+So we need to start with the basically.
+
+So in the last class we have seen start with what is the symbol for start with in CSS.
+
+Anybody remember what is symbol for.
+
+Start with Carrot symbol.
+
+Right.
+
+Carrot symbol we can use a start with.
+
+So let me use it.
+
+So name here we use carrot symbol carrot and simply say start.
+
+That's it.
+
+First two characters this is able to match.
+
+Now we can see even if you change into stop still it is able to work.
+
+So this is actually equal to start with in XPath.
+
+So in XPath we use something called start with right.
+
+This is actually equal.
+
+To start with I'll write it here.
+
+Start with.
+
+This is equals to start with index path okay.
+
+So can we use contains in here contains.
+
+Yes we also have contains in CSS but not a function symbol which is star star representing.
+
+So this is also able to match the element in both the cases Star is a representing contains.
+
+This is also correct.
+
+So this is exactly equals to what.
+
+Equals to contains in XPath.
+
+Okay.
+
+So these are the different ways which we have in CSS.
+
+Now let me start using one of them.
+
+So I can use anything you can use.
+
+Let me try to use this one.
+
+Start with go back.
+
+And I try to modify the locator.
+
+So if when I say page dot locator here you can provide either CSS or you can provide an XPath.
+
+Anything you can pass.
+
+So we don't have a separate functions here.
+
+But in selenium we have a separate functions.
+
+Okay CSS.
+
+For CSS separate locator separator function.
+
+And for XPath there is a separate function.
+
+But here for XPath and CSS.
+
+For both we use the same method called locator.
+
+Okay, now let us run the same test, same thing I'm doing five times.
+
+I'm repeating every time.
+
+It will click on the button and we'll see whether it is working or not.
+
+So five different ways we have CSS.
+
+See it is still clicking on the button.
+
+Start stop again start again stop.
+
+So multiple times the same button is clicking and perfectly fine.
+
+So we are able to achieve this using XPath and CSS.
+
+But can we achieve this using playwright built in locators.
+
+Playwright built in locators?
+
+This is the dynamic element.
+
+We have a role right get by role.
+
+But in the get by role can we specify that.
+
+Yes.
+
+But we need to take the help of a regular expression there okay.
+
+So using playwright locator also we can achieve this.
+
+But we need to take the help of regular expression.
+
+So let me also show you that part.
+
+Uh, this is by using CSS.
+
+Okay.
+
+This is using XPath.
+
+So through practice you will able to familiar with all these things guys in the day one itself.
+
+You won't able to learn all these things only through experience.
+
+You will get it so through CSS.
+
+Now let's copy the same thing.
+
+This time I'm trying to use a playwright specific built in locator using playwright locator.
+
+Okay, now so let's comment the previous one.
+
+Same thing.
+
+Now how we can write a playwright locator.
+
+So here this time I'm going to use get by role.
+
+So how to use get by role.
+
+Playwright locator.
+
+So get by role.
+
+We have rights.
+
+So page dot get by okay I can directly write it here.
+
+Go back here.
+
+Because this playwright locators we cannot check in the selector.
+
+Hub selector hub is only meant for CSS and XPath.
+
+So here we will try to write directly.
+
+So page dot get by role.
+
+And what is the role of this element.
+
+Basically it is a button right.
+
+Button role is what button.
+
+So specify that role is what button comma comma.
+
+We need to specify the one attribute or the name of the element.
+
+So inner text.
+
+Also we can specify name equal to.
+
+Normally if you want to locate a specific element you can directly say name equal to start or stop you
+
+can specify.
+
+So this is able to locate start button.
+
+And this is able to locate stop button.
+
+But I want to locate both the ways stop and start.
+
+In both the cases I want to locate with single method.
+
+So we need to take the help of regular expression to use regular expression.
+
+We need to import one module called R which is comes from Python itself.
+
+Now, now if you want to write a regular expression for this particular name, you need to simply say
+
+name equal to.
+
+Instead of specifying the value directly, you can use one method called r dot compile.
+
+This is the method we have to use for regular expression re dot compile.
+
+Keep that value in the bracket like this.
+
+Now we should not hard code the entire value.
+
+It should support both stop and start.
+
+So what I'll say s dot start.
+
+First two characters I'm taking and rest of the things.
+
+It can be anything and this is actually regular expression.
+
+So we use one symbol called r r.
+
+This is also important.
+
+This is actually regular expression.
+
+okay.
+
+So this will actually return the element store that in a variable.
+
+So after that we can click on that element and we can perform the action okay.
+
+So in this particular cases better to go with the CSS or XPath okay.
+
+That is become very simple.
+
+Okay.
+
+Let's go back to the chart.
+
+Let's go back to the window and then run the test one more time.
+
+Dynamic experts.
+
+So now it is started.
+
+The page now started clicking on the button.
+
+Now it is turning to stop again.
+
+Start again.
+
+Stop.
+
+Start.
+
+Stop.
+
+Done.
+
+Okay, so this is how we can use a different type of locators.
+
+We have seen playwright locators and we have seen XPath.
+
+Also we have seen CSS.
+
+So these are the three types of locators supported in playwright.
+
+And as I said most of the times we prefer to use CSS.
+
+Okay.
+
+So if you have any graphic kind of thing we never automate such type of these scenarios.
+
+Okay.
+
+There are certain criterias when you're automating something.
+
+There are certain criterias.
+
+So if the criteria is matching then only we will pick the test cases for automation.
+
+We don't automate each and every test case because graphs are more dynamic.
+
+Depends on data, right?
+
+If the data keeps changing, graphs also keeps changing.
+
+Even videos also we cannot automate.
+
+So there are certain things are this we will discuss later.
+
+So these are a few important locators guys.
+
+Okay XPath CSS and playwright.
+
+So you need to make familiar with these locators.
+
+And then tomorrow we will continue further things.
+
+We'll stop here for today's class.
+

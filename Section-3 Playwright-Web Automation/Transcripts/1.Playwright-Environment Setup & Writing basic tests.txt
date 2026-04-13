@@ -1,0 +1,2770 @@
+All right.
+
+So from today we're going to start playwright.
+
+So as part of today's class we will see our introduction part like how we can set up the environment.
+
+And then we will see the architecture, how exactly playwright works internally and what kind of protocol
+
+it will follow.
+
+And after that, we will see how we can set up playwright and how to install playwright plugin.
+
+And then we'll see how we can write a basic test case.
+
+Web test case.
+
+So as I said, beginning playwright supports both web web automation as well as API automation.
+
+So we can achieve both type of automation testing using playwright.
+
+It supports both web automation as well as API automation.
+
+So initially we will focus more on web automation.
+
+So first we will start with the web automation testing.
+
+We will learn all the things.
+
+And once we complete web automation then we will go with the API automation okay.
+
+So as part of today's class we will see the introduction plan.
+
+So as I said beginning playwright will support both web and API automation.
+
+And since we are using a playwright along with the Python.
+
+So we need to install a plugin.
+
+So Python is basically a programming language.
+
+What we have understood so far it's a programming language.
+
+But what is Pytest.
+
+We have also learned about Pytest.
+
+So what is the use of Pytest?
+
+It is basically a framework.
+
+Or we can we can also say it is a testing framework.
+
+It is a testing framework developed, developed on top of or developed using Python.
+
+Okay.
+
+Using Python.
+
+So we have a testing concept for Java.
+
+Similarly Pytest is also one of the testing built in testing framework developed using Python.
+
+So playwright is also available as a plugin on top of Pytest.
+
+Okay, so playwright is available Well as a plugin on top of Pytest.
+
+So whenever I say it is a playwright is available as a plugin on top of Pytest.
+
+So what is the prerequisite?
+
+Obviously.
+
+What's the prerequisite if you want to install playwright?
+
+So what?
+
+What should be the prerequisite?
+
+We need to have Python and also we need to install Pytest.
+
+So if you have these two components or these two installations then we can straight forward.
+
+We can install a playwright component.
+
+Okay.
+
+So what is the prerequisite to install playwright prerequisite is what.
+
+First we need to install Python.
+
+So earlier we have already done with the installation process right.
+
+So we no need to install again.
+
+So the same installation we will continue with.
+
+And then we have to install Pytest also.
+
+So to install pytest we need to simply give one command called pip install Pytest.
+
+So that is the one command we should give.
+
+So once we have installed Python and Pytest then we can start installing, uh, playwright.
+
+So because playwright is available on the top of Pi test framework.
+
+So now we have discussed about Pi test, how to write the test and execute it in the same process.
+
+We follow even playwright also.
+
+Okay.
+
+So these are the two prerequisites.
+
+So to install playwright to install playwright we have certain commands install playwright.
+
+So there is an official document very clear and very neat document is available for uh even playwright
+
+also just to Google and find out playwright Python.
+
+So when you go to their official documentation this is how.
+
+So as of now playwright supported multiple languages right.
+
+So here you need to select Python.
+
+So they have given detailed information.
+
+Exactly installation process.
+
+So here if I look at this installing playwright Pi test.
+
+So playwright is implemented on top of Pi test.
+
+So this is the command we have to execute.
+
+So pip install, pip test, hyphen, playwright.
+
+And after installing of this command, this is the first thing.
+
+So what this command will do this command will actually install pi test playwright okay so pi test playwright
+
+plugin will be installed.
+
+This is the first step.
+
+Step number one.
+
+So as I'm, uh, I'm already assuming like you guys have already installed Python and Pi test so far
+
+because we are working with them from the last 15 to 16 sessions.
+
+Right.
+
+So I'm not going to show you again installation of Python and Pi test, same installation, same thing.
+
+We will continue with.
+
+The only additional thing is we need to just install pip test.
+
+Playwright okay.
+
+This is the command we have to run through CLI.
+
+And if you run this command pip install pi test playwright.
+
+So this is going to install playwright pi test playwright a plugin okay.
+
+And this itself is not enough.
+
+This is for writing our automation test cases okay.
+
+We can write a automation test cases using this particular plugin.
+
+But once you write your automation test cases, we should execute on multiple browsers.
+
+So playwright is also provided their own browser browser engines we can say.
+
+So we have to install them also.
+
+So install browsers playwright we can say playwright browsers.
+
+So what are the difference between our local browsers and playwright browsers.
+
+Basically every browser will work based on some engine.
+
+For example, if I look at the Chrome browser we have edge browser, we have Firefox browser, okay.
+
+And we have a Safari browser for Mac.
+
+So these are the different browsers currently available in the market, right.
+
+So how exactly these browsers will work internally?
+
+Every browser will follow a kind of an engine.
+
+So for example we have a chromium engine.
+
+The engine name is chromium.
+
+So by using this chromium, the chrome will work.
+
+Actually, the chrome is implemented on top of this chromium engine.
+
+Similarly Microsoft Edge also using the same engine internally.
+
+So that's the reason you can find the same kind of features in Chrome and Edge browsers, because at
+
+the back end, both browsers are having same kind of engine.
+
+And for Firefox also there is an engine called Firefox Engine, and for Safari there is engine called
+
+as WebKit.
+
+So for every type of browser there will be a different kind of engine internally runs.
+
+So how exactly playwright works.
+
+So playwright is provided the browsers in the form of their engines.
+
+So we need to install chromium, Firefox and WebKit.
+
+As of now these are the three engines they have currently supported.
+
+So if you run automation on chromium that means what we have already tested on Chrome and Edge.
+
+So we no need to separately run test on Chrome and Edge because internally the chromium is a main engine
+
+which will run behind the Chrome and Edge browser.
+
+Okay, for Safari, we have a WebKit.
+
+WebKit is a an engine.
+
+Almost all Mac based Mac OS based browsers.
+
+WebKit is a one more type of engine which will support internally.
+
+So apart from this installing Pytest playwright plugin, we need to also install these browsers.
+
+Okay, so to install these browsers also we need a command.
+
+We need to run one command which is py test install sorry pip install py test.
+
+This is the one command.
+
+Only two commands.
+
+We need to run through command prompt.
+
+Okay.
+
+Pip install py test hyphen.
+
+Playwright.
+
+This is the one command.
+
+And to install playwright browsers we need to install another command.
+
+Okay.
+
+These are the only two commands we need to run from the command prompt.
+
+So let's see.
+
+They have already given the documentation.
+
+I'm just getting those command from this documentation because we have already have Python setup.
+
+We already have a pi test also, and if not, you can also install pi test by using another command
+
+called simple install pip install.
+
+What's the command to install pip test pip install pi test.
+
+So this is the command but Python.
+
+To install Python we need to have installer through installer we need to download.
+
+So through installer we can install Python only through installer through UI.
+
+It is possible there is no command line for installing Python.
+
+So through installer file you can you can install Python.
+
+But pi test is available in the command prompt.
+
+So once we install Python successfully then we can run this pip install pi test which will install pi
+
+test.
+
+And after that we can run another command called pip install Pytest playwright.
+
+After that, to install browsers we need to execute another command called pip install pip test.
+
+Okay so these are the few commands we need to execute to set up the environment.
+
+So as I said again playwright provided their own browsers.
+
+We are not going to use our local browsers.
+
+Okay.
+
+So we already have Chrome browser Firefox browsers right.
+
+So I'm using these browsers.
+
+I'm browsing some information from the.
+
+These are my local browsers.
+
+Our playwright cannot interact with our local browsers.
+
+So playwright will come along with their own browsers browser synthesis.
+
+They provide engines basically.
+
+And the chromium means Chrome or Firefox means Firefox.
+
+WebKit is nothing but a Safari or any other browser you are working on Mac.
+
+Okay, so as far as I know, Safari browser most of the people will use on Mac OS.
+
+So at the back end WebKit is a engine they will run.
+
+So currently playwright is supporting.
+
+These are the three engines chromium, Firefox and WebKit.
+
+And these engines also acting as browsers.
+
+Okay.
+
+So when you run our automation testing, playwright will launch the chromium browser that is actually
+
+Chrome browser itself.
+
+Okay, chromium means if you run this chromium, that means it covers both chrome and Edge.
+
+You don't need to run the test cases separately on edge.
+
+If you run it Chrome.
+
+Similarly, if you run the test on edge, that means you no need to run them in the chrome.
+
+Again, one more time.
+
+So playwright consider these two browsers are exactly the same.
+
+Okay, so chromium Firefox and you will see how exactly playwright will open the browser.
+
+You can see all the actions on the browser.
+
+Okay.
+
+How exactly we do automation and we run the tests on browser exactly the same thing the playwright will
+
+also do.
+
+I'll show you in few minutes.
+
+Just hold on for have some patience.
+
+Okay, so this is how installation process.
+
+This is simple installation process.
+
+And don't compare with the selenium.
+
+So selenium is having totally different kind of architecture.
+
+So there we will use something called W3C protocols okay, HTTP request and HTTP response once we get
+
+there is a two way communication.
+
+So that's the reason selenium scripts are very slower.
+
+When you compare with the playwright execution.
+
+Playwright will execute test cases very fast.
+
+Okay.
+
+So we need to install these commands to set up the playwright.
+
+So what we will do is we will go back to the PyCharm because we already set up the Python project earlier.
+
+And also we have set up the Py test which is already available.
+
+Now.
+
+What are the new commands we have to execute.
+
+So we need to execute only two commands pip install py test playwright pip install py test.
+
+So these are the only two commands you need to execute.
+
+Okay.
+
+After that we will go and further okay.
+
+So these are the different browsers currently playwright is supported okay.
+
+So if you want to test or if you want to run the test cases specific version of the Chrome browser,
+
+then again we have to depending on something called lambda test or Browserstack.
+
+Some third party cloud environments are there.
+
+So there it is possible.
+
+But by default if you run the tests in the playwright internally, they will use only chromium engines
+
+or Firefox or WebKit.
+
+So we don't consider about the version.
+
+So if anybody introduce a new version in the chrome is nothing but what they have introduced some new
+
+features on the chrome.
+
+But automation point of view, the execution is always same, even if it is a going for old version
+
+or newer version, it doesn't make any difference.
+
+Okay, so you will slowly understand going forward, but don't go beyond the stick to this concept.
+
+Slowly will understand once you start introducing the new concepts.
+
+Okay, still we are discussing about environment setup.
+
+Okay, so these are the only two commands we have to run because we already have Python and pip test.
+
+So only this is the first command.
+
+This is the second command.
+
+First command will install very faster but The second command will take some time, 1 or 2 minutes it
+
+will take.
+
+And after that we can start working with the playwright.
+
+So I already installed these two commands in my PyCharm.
+
+Simply what you need to do is just go to your PyCharm and open the terminal.
+
+So we already know about this earlier.
+
+We have installed plugins right.
+
+Same thing.
+
+Go to the terminal.
+
+And here you need to simply give one command.
+
+You can simply say py test we already installed.
+
+So pip install playwright pip install py test playwright py test hyphen playwright.
+
+So this is simple command you need to run.
+
+So once you command this run which will finish few seconds.
+
+And after that one more command you have to run pip install playwright okay first install py test playwright
+
+plugin.
+
+And after that install browsers.
+
+So this command will install the browsers pip install playwright internal browsers.
+
+So basically it will install browser engines, not exact browsers.
+
+When you run the automation, it will run on the particular engines.
+
+It seems very similar to the browser, so don't worry, you can see all the execution on the browser.
+
+Okay, so these are the only two commands.
+
+You just run the command prompt.
+
+Even if you're not able to run here, you can directly open the command prompt even if you are working
+
+on Mac.
+
+Also, you can open the terminal and run the command from the command prompt.
+
+So wherever you want you can just install them.
+
+Okay, so these are the only two commands guys.
+
+Nothing but but if you learn playwright in TypeScript or JavaScript or Java.
+
+So there is a lot of setup you need to do.
+
+But in Python it's very easy.
+
+Okay.
+
+Just to do commands you need to run it will set up everything.
+
+Okay.
+
+We already know how to install IDE, python py test.
+
+And additionally these are the only two plugins we need to add to work with the playwright.
+
+Okay, so if you want you guys can try this Parallely.
+
+So just install.
+
+This command will be done within few seconds.
+
+And this will take time because it will pick all the browser servers and installation will take time.
+
+Okay, so now once the setup is ready, then we will start writing our automation test cases.
+
+Okay.
+
+So let's see how we can automate the test cases.
+
+Let's go back to PyCharm and let me close this terminal now.
+
+And I'm going to create a new folder and just continue with the same project.
+
+And if you want you can create a new Python project.
+
+Again you need to firstly do everything or else you can just continue with the existing project.
+
+So because already created a new project, I'm just going to create a new directory for today's class.
+
+I say day 18 and from today we are starting with the playwright.
+
+So I can say day 18 hyphen p w.
+
+So I'm just giving a new directory.
+
+So now we need to start creating a playwright test cases.
+
+So let us see how to create a playwright test.
+
+First lesson I will clarify all the questions at the end of the session.
+
+Don't type anything.
+
+Just listen to what I'm saying.
+
+If you face any issues, I will check it at the end of the session.
+
+Okay?
+
+Right.
+
+So listen carefully.
+
+If I miss any point, I don't repeat again.
+
+Don't type anything.
+
+If you keep on typing, you won't listen.
+
+At the end of the session, I will check all the issues and clarify your questions okay.
+
+All right so day 18 iPhone.
+
+So new folder is got created.
+
+And inside this just like a pie test how we have created the test cases in the pie test how we have
+
+executed in the same fashion we follow for playwright test cases.
+
+Also okay internally we are just writing playwright test methods, but inside this we are writing playwright
+
+code and the naming conventions are exactly the same.
+
+Event module name or method name or function name should start with the test underscore.
+
+Okay, that is sure.
+
+The same naming conventions we have to follow, just like a pie test.
+
+So I'm going to create a new module and I'll name it as a test underscore playwright.
+
+Test.
+
+underscore simple a module I'm creating.
+
+So in one single module we can create any number of test functions.
+
+And each test function will test something on the web, web browser or web application.
+
+Okay.
+
+So let us see how to write a simple test.
+
+And after that I will also explain about synchronous and asynchronous programming and what is the difference
+
+and which approach we have to follow in Python.
+
+So I will discuss all of them.
+
+Hold on for few seconds okay.
+
+Now.
+
+So let us see how we can write a simple test case.
+
+Very simple test case in pi test.
+
+So whenever you want to run a simple test case or if you want to create a test case.
+
+As usual we need to first write a test function.
+
+This is simple module okay.
+
+In the module, just like a pi test, we are creating a new function test function.
+
+How to create a test function def keyword right def test underscore I say verify page url have written
+
+simple test function.
+
+Simple test functions.
+
+My.
+
+What is the name of the test function?
+
+Test underscore verify page URL.
+
+So inside this test function what I'm going to verify is I just launched my web page.
+
+And then I will verify that URL is correct or not.
+
+So whatever application on the URL I'm opening on my browser which is currently open or not the same
+
+URL which I'm opening or not, I want to just verify that.
+
+So inside this particular test function.
+
+So we need to write a playwright code.
+
+But before writing the playwright code playwright is provided a built in fixture that is called page
+
+fixture.
+
+Built in fixture called as a page.
+
+So what is a fixture?
+
+We have understood in the previous class what is a fixture?
+
+Fixture is a reusable function which will perform certain task right, which will perform certain task
+
+or sometimes it will also return something for us.
+
+So by default, playwright is provided one fixture called as a page fixture so that we need to specify
+
+here.
+
+This is built in fixture.
+
+We have not implemented any fixtures.
+
+We are trying to use a built in fixtures provided by playwright.
+
+So whenever you want to use any fixture or external fixture inside our test function, how we can specify
+
+the fixture inside the bracket.
+
+Okay, now the same fixture we are going to use inside the function because this fixture is having again
+
+so many methods, so we need to access them.
+
+But again, if you want to access this particular fixture, fixed function or predefined fixture, we
+
+need to import this from where we need to import.
+
+Playwright is provided two packages.
+
+So one package is from playwright, from playwright uh from playwright dot sync API, async API.
+
+These two are important guys.
+
+So from the playwright we use either sing underscore API.
+
+Async underscore API.
+
+So these are the two approaches which we have to write our automation test cases.
+
+I'll tell you what is there and what is there.
+
+And what is the difference between these two.
+
+Okay.
+
+First we will start with the sync API.
+
+So playwright dot sync API is a kind of a package.
+
+Predefined package is provided by playwright.
+
+From this we need to import page class.
+
+You need to import the page class.
+
+So page is a class which is provided inside this particular package or module whatever.
+
+So this particular class is provided inside this.
+
+So this particular picture whatever we are accessing is part of this class.
+
+Because the fixtures we can also create inside the classes.
+
+Right.
+
+So whatever fixture we are accessing here this is a part of this class.
+
+So we have to specify that from which class this fixture is able to access.
+
+So whenever a accessing the feature from the class, we need to specify the syntax.
+
+Okay, so the first rule is what?
+
+Whenever you want to write your automation code, we have to import this particular thing from playwright
+
+dot sync import not only page.
+
+There are many things are there.
+
+I will import later.
+
+So for now I need only page class which contains a page feature.
+
+Okay so this is the first rule.
+
+And now we will implement the test function.
+
+So any in any automation test or any automation code what is the first task we will do.
+
+We will launch our browser and we will open the application URL.
+
+Right.
+
+So here I'm trying to use the same feature page.
+
+This particular feature I'm accessing page.
+
+Inside this page there are so many methods are there.
+
+These are all the different methods provided by playwright itself built in methods from where these
+
+methods are coming from playwright itself.
+
+So here we have a function called go to method go to.
+
+And inside this we need to pass a URL and whichever application you want to access, you can simply
+
+pass the URL of the application.
+
+So what this function will do this what this method will do.
+
+This method will actually launch this application URL on the browser on which browser Chromium or Firefox
+
+or WebKit.
+
+By default, playwright will follow chromium browser by default.
+
+If I run, the test will be executed on chromium that means Chrome or Edge, whatever.
+
+Okay, so how do we know it is a fixture or a parameter?
+
+So you can just put the cursor on it.
+
+It will show you actually.
+
+So if I put here it is starting with the uppercase character.
+
+Right.
+
+If I just place the cursor on it it will show you it is a class actually.
+
+Okay.
+
+And fixture names will normally start with the lowercase Characters.
+
+Picture.
+
+Pictures always start with the lowercase characters most of the times.
+
+Okay, so we have discussed many things about the picture in the previous classes.
+
+Please go through and watch those recordings.
+
+So this class is only for playwright not discussing about the pictures.
+
+There's a huge concept.
+
+I have already taken 1 or 2 hour session in the previous sessions about the picture.
+
+I think Pi test first class.
+
+Please go through if you're not understood.
+
+I cannot repeat here again one more time.
+
+Okay, sorry for that.
+
+So picture is not reusable function in single sentence.
+
+I can say picture is a reusable function.
+
+Either we can create our own picture or we can use built in pictures.
+
+In the previous classes I have shown you how to create our own picture and what is the use of it.
+
+But here we are trying to use a built in picture page is a built in picture provided by playwright.
+
+Okay that's it.
+
+Now this particular line will open the URL on the browser.
+
+So after that we need to do some validation also.
+
+Right.
+
+So how to do validation.
+
+What validation, what kind of validation we do in this verify the page URL.
+
+So whatever URL are provided here, whether it's opening the same URL on the browser or not, we need
+
+to check it.
+
+So we need to add some kind of a assertion.
+
+And here playwright is provided their own assertions.
+
+We are not going to use Py.test assertions.
+
+Okay.
+
+Py.test is also having their own assertions, but we are not going to use it here.
+
+Py.test assertions.
+
+Mostly we use with selenium, but here playwright itself is provided their own assertions validations,
+
+so we are going to prefer them.
+
+So to add assertion we have to use one method called expect okay expect.
+
+So whenever you are using this expect we have to import this expect also.
+
+This is also comes from the playwright dot sync API.
+
+So what is this expect?
+
+In the expect we have to pass the page fixture whatever fixture we are referring here.
+
+Same fixture page fixture dot here we need to call the Assertion method.
+
+So what is a method to have URL?
+
+There are so many assertions are there.
+
+We will discuss them in the separate class.
+
+Okay, so 1 or 2 classes we will spend more.
+
+Only on assertion types.
+
+So expect of page dot to have URL.
+
+So this required a parameter.
+
+So what kind of URL we are expecting.
+
+This is same URL I'm going to expect.
+
+So you need to just specify the URL.
+
+Simple steps.
+
+So first step will launch the application with this URL.
+
+Second step it will verify.
+
+So in the whatever the page we have opened here on the same page we are expecting this URL should be
+
+there.
+
+So this is called expect.
+
+We are expecting.
+
+What is the testing.
+
+Testing means what we should do some validation right.
+
+So when you open this particular page what we are going to expect.
+
+What is the test name here.
+
+Verify page URL.
+
+Right.
+
+We need to check the URL is correct or not.
+
+So when you're launching this particular page what you are expecting.
+
+The page contains this URL.
+
+So that's the reason we put expect.
+
+Expect is a function.
+
+It is a method.
+
+Okay.
+
+And what this will do we can provide our own expectations.
+
+So what exactly we're expecting that is all about assertion a validation point.
+
+So whenever you do some kind of validation on the browser on the web page we use this expect function.
+
+Okay.
+
+So in expect of page dot there are so many methods.
+
+Are there different type of validations we do every time.
+
+We don't do same kind of validation right.
+
+So different validations we will do for different validation.
+
+We have a different methods.
+
+Are there all the methods we will able to access from the expect itself because we are using expect,
+
+we need to import here.
+
+This is a basic structure of writing the test case in Pytest.
+
+Playwright.
+
+Okay, first we need to create a test function.
+
+We should pass a page picture that should come from the page class.
+
+So we need to import this And page dot.
+
+Go to.
+
+Go to is a command or method.
+
+Inside this go to we need to provide the URL so which will open the URL in the browser.
+
+And after that we are expecting this page should have this URL simple test.
+
+And by default when you run this test, our py test, our py test or playwright will run this on the
+
+chromium.
+
+Chromium in the sense you need to consider that as a Chrome browser or edge browser.
+
+Okay, so how to run the test in playwright?
+
+Simple, because we have only one test for now.
+
+You can click on this triangle, run the test, or else you can just right click and run the test or
+
+through command prompt.
+
+Also, we can run the test.
+
+So most of the times we prefer to run the test using command prompt, because through the command prompt
+
+we can provide multiple options like on which browser we want to execute.
+
+Or do you want to execute parallel or serial, or you want execute headless mode or header mode?
+
+All these options we can provide through Command prompt.
+
+But if you run through UI, we cannot provide such type of options properly.
+
+So only through command line we can provide those options.
+
+Even when you're integrating our framework with the CI CD.
+
+The commands will be very, very useful.
+
+Okay.
+
+So now we'll see how we can do this.
+
+So expect is a function in which we need to pass a page picture.
+
+So this is used for validations.
+
+So validations whatever URL we are passing here once it is launched my application we are checking that
+
+page is having the URL which we provided here or not.
+
+This is our expected URL.
+
+This is our expected URL that should be there in our browser or the page.
+
+So what.
+
+Here we are passing.
+
+This is our passing URL.
+
+So we are passing this particular URL in the browser.
+
+But after passing and after launching the browser we are just checking whether the URL is same or not.
+
+Whatever you are passing here, that is the same or not.
+
+Here we are just passing the URL in the browser.
+
+Here we're verifying the URL is correct or not.
+
+For that we have added this expected ought to have URL.
+
+Okay.
+
+So now let us see how to run this.
+
+To run this simply go to Command Prompt.
+
+And if I run like this what will happen.
+
+Let me show you.
+
+So I'm just running this test okay.
+
+Now it is launching.
+
+It is open my console and it is running by default.
+
+You can see it is running on the chromium.
+
+By default it is taken chromium.
+
+So after running this it will show the result in the window itself.
+
+Can just look at here.
+
+Okay.
+
+Now you can see it is collected one item and it is get passed.
+
+But have you seen any browser launching any URL?
+
+Nothing.
+
+That means what?
+
+By default playwright will run our test inside in headless mode There are two kinds of modes, are there?
+
+I'll tell you.
+
+Anybody know what is headless and headed mode?
+
+Headless and headed mode.
+
+There are two modes of execution.
+
+Two modes of execution.
+
+Anybody have any idea?
+
+Headless means what headless means.
+
+What?
+
+No UI.
+
+We cannot see any UI.
+
+We cannot see any actions on the UI.
+
+Everything will be running on the back end itself.
+
+And finally we can see only result passed or failed.
+
+That's it.
+
+That is called headless mode.
+
+Execution.
+
+Headed mode execution is nothing but what we can see the UI with all interactions, all the interactions
+
+with the all the elements which are there in the web application.
+
+Okay.
+
+So that's the difference between headless and headed.
+
+So by default playwright will follow headless mode execution.
+
+So that is the reason even if you run this we are not able to see the browser or anything.
+
+Even if you run through command prompt.
+
+See, I'm running through command prompt.
+
+Go to terminal and clear.
+
+And then how to run the Pi test.
+
+Test case.
+
+Pi test space.
+
+Directory name is what?
+
+Day £0.18 w slash.
+
+Name of the module test underscore playwright dot pi.
+
+And what are the options we need to provide here to see the output in the console.
+
+Hyphen hyphen v.
+
+Right.
+
+So now we can see it is giving an error.
+
+So directory is not correct.
+
+Sorry pi test day 18 hyphen p w forward slash test underscore playwright dot p y.
+
+Okay so what is wrong in this?
+
+Unrecognized arguments.
+
+Sorry.
+
+There is a space here.
+
+Okay, so now it is running.
+
+Now you can see this one item has got collected and executed.
+
+But have you seen any output here?
+
+It's just giving.
+
+See one.
+
+It's just passed.
+
+That's it.
+
+But still we are not able to see any UI or anything.
+
+That means what?
+
+By default, playwright will run the test in headless mode only.
+
+Okay, so how to run the test in headed mode?
+
+So now I want to see the browser is open.
+
+The URL is visible or not.
+
+So we need to just look at that.
+
+So to run our test in the headed mode we need to just pass one parameter here.
+
+We need to just pass one parameter in the same command in the CLI mode.
+
+Clear same command hyphen hyphen headed.
+
+I'll give the list of commands.
+
+You can keep it with you later.
+
+You can try this.
+
+So hyphen hyphen headed.
+
+So when you give this option now you'll able to see the browser launch.
+
+You can see this.
+
+This is my browser.
+
+See the same URL which is opened on the browser and launching the page.
+
+Done.
+
+It is automatically closed.
+
+So now we are able to see on the UI.
+
+So this is called headed mode of execution.
+
+Headed mode of execution.
+
+Okay.
+
+So this is how we can simply create and run the test.
+
+So I'll show you another test case.
+
+So let's go and close this.
+
+Now I'm going to run another test function.
+
+So in this function we're just verifying the URL.
+
+Now we want to verify the title of the web page the title.
+
+So let us open this URL.
+
+Don't practice.
+
+Now just listen I will share all the information later after session is completed.
+
+Don't do any practice parallely.
+
+Just listen.
+
+So this is the webpage how we can find the title.
+
+Here is you can just go back and view page source.
+
+By default.
+
+This page is having some title here somewhere.
+
+It will show.
+
+You can see this is my title.
+
+So I just want to verify it is displayed the right page or not.
+
+So URL is correctly displayed here.
+
+URL is correct.
+
+We verified that, but the right pages got displayed or not.
+
+So how we can identify how we can confirm the page is right or not based on the title of the page.
+
+This is the common validations.
+
+Most of the times we do for web applications.
+
+So title validation we have to do.
+
+So.
+
+Let me add one more test function to verify the title of the web page.
+
+So how we can verify the title of the web page.
+
+So for that I'm going to create another test function for every type of validations.
+
+Better to create a multiple test functions.
+
+So that will be helpful if you put all the validation in one test function uh, in tomorrow.
+
+Suppose one validation is got fail, another validations will be automatically skipped.
+
+Okay, so make sure each and every validation is having separate test functions okay.
+
+So test underscore.
+
+Now this time verify the title of the web page.
+
+Verify the title of the web page.
+
+Now I'm writing another test function okay.
+
+So what's the first thing we need to do?
+
+Whenever you create a test function, we need to get a page.
+
+Fixture.
+
+Page from where?
+
+Page class.
+
+Right.
+
+So what is the first task we need to navigate to the web page.
+
+So to navigate to the web page I can say page dot go to same step again same URL I'm passing one more
+
+time.
+
+Same.
+
+So now this will navigate to the page.
+
+After that we need to verify the title of the page.
+
+So how to verify the title of the page.
+
+Okay.
+
+Suppose before expectation.
+
+Before adding the expectation I want to get the title and print in the console window.
+
+I want to capture the title, but most of the times we don't do like that in our automation test.
+
+But in selenium, Java is a totally different case because Selenium Java, we don't have a built in
+
+assertions concept there.
+
+But here, without getting the title, without capturing the title, we can directly put the assertion
+
+using expected.
+
+So how we can get the how we can put it simple again one more time.
+
+Expect are we need to pass a page picture and this time we want to verify the title.
+
+Right.
+
+So dot to have title.
+
+This is a method to have title.
+
+So what is the title we are expecting is we need to specify that correctly so where we can find the
+
+title.
+
+So here we can find the title at the beginning.
+
+At the header place you can find the title.
+
+So don't put anything else.
+
+Space is also considered exact title.
+
+You need to just provide here okay.
+
+So now this is our expectation for us right.
+
+So now let us run the test.
+
+So I just open the browser and then I just verified the title.
+
+Simple test.
+
+Very basic test.
+
+Don't go very advanced for now I'm just going with the basics now.
+
+So once you understand the basic then we will see the advanced one.
+
+Right now again go back to the terminal and then run the both the tests.
+
+So now if I run this module by default, both the test will be executed right.
+
+But I want to run only the second test.
+
+Second test function.
+
+Then how we can do through command prompt.
+
+So here you need to just specify.
+
+So module name dot p y colon colon colon colon test underscore verify title.
+
+Okay.
+
+This is how we need to access the specific test function from the module.
+
+And if you don't specify this by default module will be executed.
+
+So again I'm running in the headed mode itself.
+
+So when I run this error found.
+
+So no match in any of the module I think the name is not correct okay.
+
+So let me specify this.
+
+So exact name we have to specify very carefully.
+
+So py test day 18.
+
+Test.
+
+Underscore.
+
+playwright dot p y colon.
+
+Colon.
+
+Test.
+
+Underscore.
+
+Verify r title.
+
+Verify.
+
+Title.
+
+Hyphen.
+
+Hyphen.
+
+So is this spelling mistake anything?
+
+No.
+
+Hyphen S iPhone V.
+
+Hyphen.
+
+Headed.
+
+Headed.
+
+Okay, so now it is collected one item.
+
+You can see my browser is launched and URL is launched.
+
+And after that it will just verify the title and it will close.
+
+So if website is responding slowly it will take some time.
+
+Otherwise it will go very fast.
+
+Okay now my page is launched.
+
+This is a chromium.
+
+Actually, it seems very similar to the chrome itself.
+
+So now you can see my one test is passed so my expectation is got passed.
+
+Okay.
+
+So this is how we can simply write a test.
+
+Test functions in playwright and we can execute them.
+
+Okay.
+
+So now sometimes we can also use some kind of a regular expression.
+
+Sometimes in this particular URL I no need to provide the complete URL.
+
+I can also use some shortcut here.
+
+And also you can use some shortcut with the regular expression.
+
+Also you can use we can see that later.
+
+And before that let me show you something.
+
+So here in the two test functions what exactly we are doing is we are just opening the browser and verifying
+
+something.
+
+So here we are verifying the URL is correct or not.
+
+And here the title is correct or not.
+
+But I want to actually capture that information.
+
+Let's say I want to capture the URL at the runtime, or I want to capture this title at the runtime.
+
+So is there any possibility to get them?
+
+Yes.
+
+So let's go to the first function one more time.
+
+So before expectation I'm just want to capture the URL from the page simply what you can do page dot
+
+URL.
+
+So this will actually returns the URL of the page so you can load them, or you can save them in the
+
+URL.
+
+I can say my URL, you can put some variable like this.
+
+And after that you can just print.
+
+So URL of the application.
+
+My URL okay this is how we can simply capture.
+
+But anyway we already have this expectation directly.
+
+So we are not going to use this my URL inside this expectation.
+
+So because we can directly pass it here.
+
+So this will actually print the URL.
+
+Same thing.
+
+We can also capture the title of the page.
+
+So after launching it we want to capture the title same page dot title.
+
+So this will actually return the page title.
+
+And you can store that in another variable.
+
+And if you want you can just print that in the console window title of the page.
+
+And say my title.
+
+So this is how we can also capture the data and without capturing the.
+
+Also we can directly put the expectation like this.
+
+So now I'm going to run both the test functions directly.
+
+So to run both the test functions how we can run it same command.
+
+But instead of specifying the test function just specify only module test underscore module playwright
+
+dot hyphen hyphen header.
+
+So I'm running this in the headed mode I'm running this in the headed mode.
+
+Now run it now this time two items are collected.
+
+So now it is running the first test function.
+
+After completion of the first one then it will start second one.
+
+We can also run them Parallely I'll show you that.
+
+So now first one is done.
+
+So now this is a second one.
+
+Okay.
+
+So now we can look at here two items are collected.
+
+First one is passed.
+
+Second one is also passed.
+
+So this is the title we have already printed the information.
+
+Right.
+
+So URL of the application is.
+
+This is captured information title of the page is this one.
+
+So like this we can also write the tests okay.
+
+Now before going to the execution I will show you different commands or different ways of executing
+
+this different options.
+
+So before discussing that I'll try to introduce something called synchronous and asynchronous.
+
+So interview perspective this is important.
+
+Listen carefully.
+
+Synchronous versus asynchronous.
+
+Synchronous versus asynchronous nature.
+
+This is basically nature of the programming language synchronous and asynchronous.
+
+So let us try to understand the concept.
+
+But it is important to understand in playwright TypeScript and JavaScript but in Python we never follow
+
+this concept.
+
+Okay, so why it is?
+
+Why we don't follow.
+
+I'll I'll explain this.
+
+So let us try to understand what is synchronous and asynchronous nature of the programming.
+
+I will clarify questions at the end of the session.
+
+Listen this concept.
+
+So let us say in the programming we have written some steps like this number of statements okay.
+
+So when executing your program by default it will go on line by line execution.
+
+Right.
+
+First statement will execute, then second statement third and fourth and something like this.
+
+So first statement is got executed.
+
+And at the back end it will perform some task.
+
+So the statement is got executed.
+
+Suppose I have used go to command go to I provided some URL.
+
+So what exactly this will do internally.
+
+It will call the.
+
+It will go to the server and hit some kind of a function.
+
+And then open the URL in the browser.
+
+So that means whenever you call this method by passing some parameter at the back end.
+
+It is doing some task.
+
+It is performing some task right?
+
+If this task is completed, then I can come back and execute another statement.
+
+If the task is completed, then I will come back and execute another statement again.
+
+This statement sent to the request to the server and do some task.
+
+And once this task is completed again, I will come back and execute another statement.
+
+If you go this particular procedure, you can call it as a synchronous nature synchronous.
+
+It will go to server task will be completed.
+
+Then only next statement will be executed again.
+
+Task will be completed the back end.
+
+Then only it will go to next step.
+
+This nature is called as a synchronous nature of the programming.
+
+Okay, this is one thing.
+
+Asynchronous means what?
+
+In some programming languages, if I execute this statement, it will do the task, but it won't wait
+
+to complete this task.
+
+Parallely.
+
+This task is keep continuing.
+
+But meanwhile the second statement will go and trigger.
+
+And again this will also do some task at the back end.
+
+But again next statement will go and trigger.
+
+This nature is called asynchronous nature.
+
+Asynchronous nature.
+
+So what is a problem in asynchronous and synchronous nature?
+
+We don't have any problem because once the task is completed then it will go to next statement.
+
+It will successfully execute again, the task is complete, then it will go to next one.
+
+So in synchronous programming nature we don't have any problem.
+
+But when you come to asynchronous nature or if any programming supports asynchronous nature, then problem
+
+come into picture.
+
+So what is the problem?
+
+When I run the statement it will perform certain task at the back end, right?
+
+So this statement, this task won't be completed.
+
+But before completing this task the next statement will keep executing.
+
+Definitely this statement will fail or not because it is depending on the previous request request.
+
+So once the previous request is successfully completed, then the second statement will successfully
+
+execute.
+
+But in asynchronous nature, what will happen is this task.
+
+Keep continuing, but the next statement won't wait for the previous statement to complete.
+
+So second statement keep continuing.
+
+Like this.
+
+This is problem in the asynchronous programming languages.
+
+Okay, so in asynchronous programming language normally we use certain terminology called as a promise
+
+promise.
+
+So promise is nothing but what what is promise in general term some assurance right.
+
+Promise is nothing but some assurance.
+
+So promise is nothing.
+
+But what suppose when I run some test or some statement, it is running in the back end.
+
+Some task is running in the back end.
+
+If the task is completed, that means what promise is fulfilled?
+
+Promise is fulfilled.
+
+If the task is still in progress, is still not completed, Then we can say promise is in progress.
+
+Sometimes task may failed.
+
+Task may failed also.
+
+Right.
+
+Suppose I'm you.
+
+I'm opening the URL by using go to command.
+
+But some application is not responding.
+
+The URL is incorrect.
+
+Then what will happen?
+
+Task may be failed.
+
+So in that case, promise will be failed.
+
+So promise can be fulfilled or completed.
+
+Promise can be in progress or promise can be failed or denied.
+
+Promise can be denied or failed.
+
+So these are the different states of the promise okay.
+
+So if the promise is fulfilled or if the promise is completed or task is completed, then I will go
+
+to next statement and again second statement.
+
+Send some request to the server.
+
+Again, task is in progress.
+
+I should not go to the next statement until the task is fulfilled or promise is fulfilled.
+
+So to handle this kind of a situation.
+
+What we will do normally we will use something called await.
+
+Keyword await.
+
+What is meant by await?
+
+So in asynchronous programming languages, especially when you run a certain statement, it will start
+
+running the task at the back end.
+
+So we need to wait till that particular task fulfill the promise or fulfill the task.
+
+For that, we need to put await statement before every statement you write in a programming.
+
+If I write ten lines of code before all the ten lines, you need to write a statement.
+
+So what this await will do.
+
+It will wait till the promise is fulfilled.
+
+Once it is fulfilled, then it will come back and execute the statement.
+
+So especially in asynchronous programming nature and asynchronous programming languages, we use await
+
+for waiting the statement or to fulfill the promise.
+
+Await is nothing but what it will wait the statement to fulfill the promise.
+
+And in whichever test function, you will use all the statements in the test functions inside the test
+
+functions, right?
+
+So in whichever test function you have used, these await statements before the test function, we will
+
+use something called asynchronous keyword async keyword.
+
+So await async is combinedly.
+
+We have to use.
+
+We cannot separate them.
+
+So when I use await inside the statement in front of the test function, we have to use async.
+
+These two are interrelated.
+
+If we if I use await here.
+
+But if I forgot to put async async keyword here, these things will not work.
+
+Await will not work.
+
+Okay.
+
+And when you're working with the playwright plus JavaScript or playwright with TypeScript, this is
+
+important because TypeScript or JavaScript are completely asynchronous nature.
+
+They don't follow the synchronization, they follow the asynchronous nature totally.
+
+So that is the reason this promising handling it and awaiting asynchronous function creation.
+
+This is all compulsory.
+
+But when you're working with the Python it is supported both, not Python.
+
+Exactly.
+
+Playwright py test.
+
+We have installed one plugin called playwright py test plugin write playwright plus py test plugin.
+
+So this plugin supported both asynchronous and also synchronous.
+
+Both the APIs are supported.
+
+So that is the reason we can write the test function either using synchronous way or asynchronous way.
+
+So asynchronous again if you want to use again every test function we need to define by using async
+
+keyword by using await keyword, lot of stuff is there.
+
+So simply to avoid that playwright py test is recommended.
+
+Synchronous nature of writing the test function.
+
+So all playwright python test teams everybody will use synchronous methodology.
+
+You don't go for asynchronous methodology.
+
+But sometimes when you do API testing, especially this kind of nature, we need actually.
+
+So that time I will explain what exactly asynchronous is.
+
+Nothing but.
+
+So for now, just for your understanding, I will show you one simple example.
+
+Don't worry about if you do not understand for now.
+
+So let's go back now we have written these two test functions in which approach?
+
+We have written these two test functions by using synchronization or synchronization Sync API.
+
+We have imported this playwright dot sync API.
+
+That means what we have followed the synchronization process.
+
+We no need to use await or async anywhere in our test functions.
+
+Okay, suppose now I'm going to write another test by using asynchronous nature.
+
+By using asynchronous nature.
+
+Now you will see that.
+
+Let me close this.
+
+I'm creating another.
+
+But we never follow this approach just for your understanding because playwright by test is supported
+
+both approaches.
+
+Okay now I can create another one.
+
+Test underscore playwright.
+
+Underscore async.
+
+I'm just giving a module name like this okay.
+
+So same function.
+
+Uh, whatever.
+
+I have created this one I'm just going to copy here.
+
+But instead of importing this async API we need to import from playwright dot sync playwright dot sync
+
+async API.
+
+This one we need to import again same import page expect these two are exactly same.
+
+So what is the only difference between these two?
+
+Here we are trying to use synchronous API.
+
+Here we are using to use asynchronous up.
+
+So whenever you are imported this page and expect from asynchronous API before that function we should
+
+specify async keyword.
+
+This is mandatory now because we are writing the test in asynchronous Approach or asynchronous mode
+
+that is mandatory now.
+
+And when I create asynchronous function, we cannot directly get the page fixture here.
+
+So we need to create the we need to create our own chromium.
+
+We need to create our own stuff.
+
+Everything.
+
+Because this is asynchronous nature.
+
+We cannot directly do like this.
+
+So what how we can do is we can just remove this part.
+
+So inside this test function we need to create our own asynchronous function.
+
+Basically this is also asynchronous.
+
+But internally we need to create our own customized asynchronous function.
+
+I'm going to show you this.
+
+Don't worry if you're not understood because we are not going to follow this approach.
+
+That's the one reason.
+
+Second reason is we are not going to use this actually.
+
+So in the upcoming sessions, once we start API testing, then you will understand what is the exact
+
+usage of asynchronous nature of writing the program.
+
+So now I'm writing something called async with keyword I'm using.
+
+So I'm writing a simple function asynchronous function async underscore playwright as p.
+
+So here basically p is representing an alias of this particular function.
+
+This is actual function P is an alias.
+
+The p is representing this whole thing.
+
+Async underscore playwright is a user defined name.
+
+You can give whatever name you want.
+
+This is a a function a test function, just like a test function.
+
+Inside this I'm going to create a normal function.
+
+So inside this we need to keep this everything we need to keep inside this.
+
+But again what is this p P is representing what p is representing an alias of this function.
+
+So we need to create our own chromium browser here by using p p dot chromium.
+
+So here we need to use something called.
+
+Browser browser equal to await p dot.
+
+So as soon as you say P, it should come with the, uh, options.
+
+It is not coming.
+
+Means we have not properly imported the package from playwright dot async API import.
+
+Okay.
+
+Sorry.
+
+Uh.
+
+Expect page is okay, but we need to also import something else called, uh, this one.
+
+This is also built in actually.
+
+So import async underscore playwright comma page comma expect okay now this async underscore playwright
+
+we are implementing inside the test function.
+
+So actually this is a function.
+
+And we are giving some alias.
+
+And with this alias we are going to create our own browsers and our own uh applications.
+
+So you can say await p dot.
+
+Here you can see chromium, Firefox, all the browsers.
+
+You can see here by using normal async asynchronous nature.
+
+Also we can create our own browsers.
+
+But here it is not possible.
+
+Here we have to create our own.
+
+Otherwise we cannot directly access the existing one.
+
+Ibid p dot chromium dot.
+
+There is a method called launch.
+
+So this particular method will actually launch the Chrome browser.
+
+And that I'm going to refer with some variable here called browser.
+
+Okay.
+
+Why am I putting his await here.
+
+Because this particular method will run at the background.
+
+But it it runs the background actually chromium dot launch.
+
+It will perform certain task in the background.
+
+So we need to wait till this task is completed.
+
+We need to wait till the statement returns a promise.
+
+That's the reason we have to put await here.
+
+Similarly, by taking the help of this browser also we can specify the URL so browser dot in the browser
+
+we are opening the new page.
+
+So take the new page method.
+
+This will return the new page.
+
+This will return the new page on the same browser whatever we created here.
+
+So that page also we need to keep our weight before and that we are storing in another way.
+
+I can call this a my page now browser has got created.
+
+My page is also created.
+
+Now these three statements we can run under this my page.
+
+So my page dot URL expect my page dot to have URL.
+
+So this is how we need to write our test function by using asynchronous mode or asynchronous approach.
+
+This is also built in function okay.
+
+So we need to import this from this particular package.
+
+This is the approach.
+
+Now how to run this again same procedure.
+
+Go to the terminal and run this command I can say test underscore playwright underscore async dot p
+
+y same in edit mode I'm going to run.
+
+So now I'm just running it.
+
+Yeah.
+
+Now it is failed.
+
+So why this failed.
+
+Yeah.
+
+You can see a message.
+
+Async def functions are not natively supported.
+
+So you need to install a suitable plugin for your async framework.
+
+For example, they have given some plugins.
+
+So if you want to follow this asynchronous nature of coding, you have to install one of this particular
+
+package.
+
+The most popular package is one.
+
+This plugin is this one.
+
+Okay, this we need to install.
+
+So that is a prerequisite for this.
+
+So prerequisite.
+
+Prerequisite for async asynchronous.
+
+Execution is what install this particular py test.
+
+So how to install it.
+
+Same command pip install py test async I o py test async.
+
+This is the command.
+
+So if you run this command in the in the console window here, this particular Plugin will be installed.
+
+And this is especially for asynchronous nature, not for normal.
+
+Asynchronous nature.
+
+So I have already installed this in the command prompt.
+
+But why again?
+
+Still giving this error because only installation is not sufficient.
+
+We should also specify one.
+
+Marker here which is by tested dot mark mark dot async io I think I will.
+
+This is the same thing actually.
+
+So at the rate pytest dot mark dot async.
+
+So whenever I am accessing the py test here you have to import the py test.
+
+Also import py test okay.
+
+So this is the procedure of writing the test function using asynchronous nature okay.
+
+So now let me run this.
+
+So now it is collected one item.
+
+and it is running.
+
+So in which mode?
+
+I have run one passed?
+
+Okay, see this header mode only right.
+
+So I have run edit mode only.
+
+So let me run once again.
+
+Okay.
+
+Let me clear this.
+
+Which test case I'm running here.
+
+Test underscore playwright async p y header mode okay.
+
+So one collected item.
+
+So it is successfully executed actually uh but still there are some warning expected URL and but still
+
+it is get passed here somewhere.
+
+We forgot to put a wait or asynchronous somewhere we forgot.
+
+So that's the reason it is not giving.
+
+So here we put await.
+
+Here is a fine okay here we forgot to wait.
+
+So before assert.
+
+Also almost in every statement we need to put await.
+
+So these two we don't need for now.
+
+So here we are referring to my page.
+
+Right.
+
+So here we need to put a wait.
+
+This is master.
+
+Here we are just storing this in the variable.
+
+So in those cases for browser my page we don't need a wait.
+
+But when you call these two functions we need a wait here okay.
+
+Now let me run once again.
+
+Now one item has got collected and it should open the browser.
+
+But still it is giving some error.
+
+So assertion error to have URL with the timeout okay it is basically timeout issue.
+
+Let me run once again.
+
+Okay so page URL expected to be this one.
+
+So where we have specified the URL we have not specified anywhere right.
+
+So we are expecting but we are not specified.
+
+The URL where we have specified go to go to.
+
+We have missed it okay.
+
+So once we create this page then we have to use my page dot go to right.
+
+So we forgot this actually.
+
+So go to we need to specify the URL of the application like this.
+
+So then we can do verification.
+
+So here do we need to use await here.
+
+Definitely because this is also running in the background.
+
+It should complete the promise.
+
+So await should be used okay.
+
+Let's go and execute.
+
+Clear I'm running edit mode I should see the browser instance.
+
+Still running.
+
+So yeah so one is get passed.
+
+But still I'm not able to see the browser Bypass header.
+
+Yes.
+
+Okay, now it is past, but somehow it is not executed in edit mode.
+
+So let me run like this.
+
+Actually, we should pass hyphen.
+
+Hyphen headed.
+
+So then it will run on headed mode.
+
+Even it is asynchronous nature of coding, so it should launch the browser every time somehow.
+
+It's still not launching the browser.
+
+Just a moment.
+
+Let me put the option here headed.
+
+So we can also pass this parameter somewhere in this method.
+
+Okay.
+
+We'll check it later.
+
+Okay.
+
+So this is actually the way of writing the test function using async API.
+
+So what we need to understand is we can write the test function in two different approaches, either
+
+by using sync API or async API.
+
+So mostly in TypeScript and JavaScript we follow this particular approach because Python or Pytest is
+
+supported synchronous nature.
+
+So we directly follow this.
+
+So by default supported synchronous nature okay.
+
+But this approach is useful when you do the API testing.
+
+Because in API's whenever you send a request it will do some task at the background.
+
+So we need to still wait till the task is completed, till the request and we will get the response
+
+right once we need to wait till we get the response and then we will perform the next task.
+
+So in that particular scenario, this approach will be very useful.
+
+And especially when you do web automation, we don't need to send the request and response every time,
+
+so the browser will take care of it.
+
+So that's the reason we go with the normal synchronisation approach.
+
+So these are the two approaches which we have.
+
+So for web automation most of the time we prefer synchronous way of writing the test function.
+
+For API testing we will try to prefer the asynchronous nature of writing the test automation.
+
+So these are the two different approaches.
+
+But if you go with playwright or TypeScript or JavaScript everywhere we follow asynchronous nature okay.
+
+By default JavaScript TypeScript follow the synchronization.
+
+Asynchronous await is mandatory okay.
+
+So this is how we need to write.
+
+So now let me show you quickly a few commands.
+
+Uh let's go back to the previous test function and I will show you different option to run the test
+
+functions.
+
+There are various commands.
+
+Are there all the combinations we will see.
+
+So normally to run all the tests by default play test a playwright will follow the headless mode.
+
+Right.
+
+So when you give this command and I'm going back to the previous test okay.
+
+Test underscore playwright dot p y.
+
+And by default, if I run this, it will run both the test function in headless mode.
+
+So by default is a headless mode.
+
+I'm running both again one more time.
+
+So collected two items, and once these two tests are completed then directly it will show pass or fail.
+
+That's it.
+
+So now first one is completed passed and again running the second one.
+
+Verify title.
+
+By default it is running on the chromium.
+
+So we can also specify on which browser we want to run it.
+
+So now both the tests are passed.
+
+So this is headless mode of execution as I said before.
+
+So to make it headed more simply we can say hyphen hyphen headed.
+
+So if I give this command now it will launch the browser inside the uh it is launching application inside
+
+the browser.
+
+See this application is open.
+
+First test is got completed and this is the second step.
+
+So both the tests are running on the headed mode.
+
+Okay I will write I, I'll give the document which contains all the sequence of commands.
+
+I'm not writing here.
+
+So later you can go to the document and execute all the commands or okay.
+
+So another command we have.
+
+Suppose this command will run the test in the headed mode.
+
+But I want to run my test on specific browser like by default.
+
+Which browser is launching chromium.
+
+But I want to specify the browser.
+
+Also like Firefox, I want to run.
+
+So simply you can specify another parameter.
+
+Give one space hyphen hyphen browser hyphen hyphen browser, give one space and then specify it WebKit
+
+or Firefox whatever.
+
+So even though WebKit support Mac OS, still you can run WebKit on windows because we have our own playwright
+
+internal browsers which are already installed.
+
+So we can run our test using chromium.
+
+Here you can put Chromium or Firefox or WebKit.
+
+I'll show you all three.
+
+So chromium we already seen.
+
+Now you can say browser Firefox.
+
+Now this time both the tests will be executed on Firefox.
+
+Now you can look at this.
+
+This is my Firefox browser.
+
+Now this is my first test is running on the Firefox browser.
+
+Done.
+
+Now it is second test running on the Firefox browser.
+
+And you can also specify the multiple browsers.
+
+Let me show you this.
+
+Okay.
+
+Now both are passed on Firefox browser.
+
+Suppose I want to run on both Chrome as well as Firefox.
+
+So then give one more option give one space hyphen, hyphen browser and chromium.
+
+So now two tests will be running on two different browsers.
+
+Let me run this.
+
+And which mode I'm running in headed mode.
+
+Let's run it.
+
+Now four items are collected.
+
+Why four items?
+
+Because I'm trying to run two tests in two different browsers.
+
+So totally four tests should be running on two different browsers.
+
+So now Firefox first test is completed.
+
+And this is the second test on Firefox.
+
+Done.
+
+And now this is chromium again.
+
+The first test is running on the chromium.
+
+First test is running on the chromium.
+
+And now after the second test is also going to run on the same chromium browser.
+
+Is running.
+
+Yeah, it is done.
+
+So totally four tests are got executed.
+
+So these are the two tests on Firefox.
+
+These are the two tests again same two tests on the chromium okay.
+
+Suppose I want to run them parallely.
+
+So as of now, tests are running one after another.
+
+Now I want to run them parallelly.
+
+So simply what you can do is specify this browser.
+
+By default chromium.
+
+Okay, so you no need to specify the chromium also by default.
+
+So for now this command will run the test functions in serial mode one after another.
+
+But I want to run them parallel mode.
+
+So to run them parallel mode in pi test we have seen one option.
+
+What is that?
+
+And to run the parallel test we need to also install one plugin.
+
+We have already discussed about this x dist right to run the parallel test.
+
+Parallel test we have a one plugin called x.
+
+So we have already installed area.
+
+So if you have that plugin installed then only you can run them in parallel mode.
+
+So now in the parameter also we need to pass something.
+
+If you want to run the parallel mode we need to specify the number of workers.
+
+So how can we specify the number of workers?
+
+There are many ways hyphen n equal to two.
+
+So if I say two workers two test functions will go parallely.
+
+Or you can say like this hyphen space two.
+
+This is also right syntax or py test is introduced.
+
+Another option.
+
+So this hyphen n is a from comes from the py test.
+
+Actually playwright is given.
+
+Uh another option here.
+
+Hyphen hyphen num processes.
+
+NUM processes.
+
+This is the option you can use either equal to two or you can use space two.
+
+Two is not constant value.
+
+You can put three for up to five.
+
+No problem.
+
+Depends on the number of tests.
+
+Okay.
+
+This is the option which is provided by playwright.
+
+Additionally.
+
+So even if I simply say hyphen n also it will work as usual.
+
+So now I'm specifying two and two test functions one single browser two parallel test.
+
+tests.
+
+Now just observe this.
+
+I'm running this.
+
+Now you can see two workers.
+
+Now this is one browser.
+
+This is another browser.
+
+Two browsers are running parallelly, two test runs are running parallelly on two different pages.
+
+This is.
+
+We can.
+
+This is how we can achieve the parallel testing.
+
+So we can run the multiple tests parallelly.
+
+Okay, so understood all these commands.
+
+This is important.
+
+So even if you're not understood about the asynchronous asynchronous nature, forget about this.
+
+This is not much important for now.
+
+Just I'm showing you I'm just showing you like this is the approach is also available.
+
+If you look at the code somewhere else you don't will be you won't have any confusion there.
+
+Okay.
+
+So if you want to make headless and parallel, yes you can.
+
+The parameters are up to you.
+
+You can pass any number of parameters.
+
+Suppose if you want to make it headless parallel you can simply remove this parameter.
+
+Then at the back end it will execute parallelly.
+
+Okay.
+
+And suppose I put headed mode.
+
+And also I want to specify the browsers two browsers.
+
+Yes.
+
+You can specify how we can specify hyphen hyphen browser.
+
+Hyphen hyphen browser.
+
+What is the browser.
+
+Chromium.
+
+And also I want specify Firefox hyphen hyphen browser Firefox.
+
+So totally how many tests will be running if you give this command?
+
+How many total test will execute?
+
+How many tests will be executed?
+
+If this command are totally only two test runs, only two test functions.
+
+And here I am giving two browsers, two browsers, two functions.
+
+So totally four.
+
+Totally four.
+
+Not eight.
+
+Right.
+
+Each test function will be executed on the Chromium and Firefox right here two here two.
+
+Totally four test functions.
+
+How many workers are running?
+
+Two workers.
+
+Two workers are running.
+
+Okay, so now let's see how it is going to work.
+
+Now you can see two workers for items.
+
+This is one browser.
+
+This is one because we have given only two workers.
+
+So only two browsers will open at a time.
+
+So you can see now some of the tests are completed.
+
+Now again another two I think in the chromium two tests are completed.
+
+Parallel execution.
+
+Now open the Firefox.
+
+Both are completed.
+
+Parallel executions went very faster.
+
+You can look at the see these two are.
+
+This is Firefox verify page URL verify page URL chromium.
+
+And this is again Firefox.
+
+This is again chromium.
+
+So two test functions are executed on two different browsers parallelly.
+
+So you can also combine all these commands like this.
+
+This is very helpful when you're working with the CI CD concepts.
+
+Okay so I'll give the document which contains everything you can just go through it.
+
+Whatever I have discussed during the session everything I provided.
+
+So setup auto environment, install Python py test.
+
+If you don't have you need to install or else continue with the existing installation.
+
+So install py test playwright and playwright install.
+
+This will take some time.
+
+Need to wait till 100% it is completed and after that this is optional.
+
+Okay, if you want to suppose you already install Pytest playwright tomorrow the new version came in
+
+the market.
+
+Then if you want to upgrade it then you can install this command.
+
+You no need to uninstall again simply if you already there then you can simply say pip install playwright
+
+hyphen u.
+
+So this command will get the latest version.
+
+And I have already told you difference between synchronous and asynchronous nature.
+
+And as I said in Python playwright you don't always need async await because it provides sync API.
+
+So as I said two APIs are provided.
+
+So one is sync API.
+
+Another one is async API.
+
+So this is actual sync API.
+
+This is async API.
+
+We are going to use only sync API but not async API.
+
+So this is the point you need to remember.
+
+So sample tests have given.
+
+And these are the commands I have shown you how to run the tests in the console window.
+
+So running all the tests run the test in edit mode, run the test on different browsers, run specific
+
+test function and run the test parallel.
+
+You need to have this particular installation.
+
+I think in the previous class we have already done it.
+
+So these are the different options we can use to run test parallel on multiple browsers.
+
+Okay, so do this practice for now.
+
+Just do all the installation setup and try to write the test functions and try to execute and see everything
+
+is going smoothly or not.
+
+So then the next class we will go further.
+
+So we'll try to understand what are the other testings we can do on the web and how to interact with
+
+the elements.
+
+What are the different locators are supported by playwright.
+
+There are many things are there.
+
+We will discuss slowly, step by step, one by one.
+
+Okay, so that's it for all for today's class.
+
+And tomorrow we will continue.
+

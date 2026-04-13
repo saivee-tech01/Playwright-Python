@@ -1,0 +1,2530 @@
+All right.
+
+So in the previous classes we have seen how to locate web elements using playwright built in locators
+
+and CSS and then XPath.
+
+So from today we are going to start interacting with elements.
+
+So how we can interact with elements and how we can perform the different actions on the elements and
+
+how we can validate those elements on the web pages.
+
+So first let us start with some basic elements like how to how to, uh, perform actions on the input
+
+elements and input boxes and radio buttons, check boxes.
+
+Then we will start with some drop downs.
+
+So these are the different type of elements we can see in the next 3 to 4 sessions.
+
+We are going to focus more on the different type of web elements.
+
+We will perform different type of actions, different type of validations.
+
+And parallelly, I will also try to introduce a different type of assertions on different type of elements.
+
+Okay, so first let us start with the input elements and then radio buttons and then checkboxes.
+
+How we can handle them.
+
+So for that, I'm taking my application called Test Automation Practice Blogspot.com.
+
+So here you can see the different element GUI elements name, email, phone number, address, some
+
+radio buttons check boxes, and we have some dropdowns.
+
+So there are different type of elements.
+
+In the coming sessions I will discuss all these types of elements.
+
+Whatever I have shown you in this particular web page okay, these are all elements, a different type
+
+of elements.
+
+So today we will see how we can handle this.
+
+Input elements and radio buttons and then checkboxes okay.
+
+So let's go back to the PyCharm and create new directory for today's class.
+
+Day 22.
+
+And inside this I'm creating new Python module.
+
+And first I will create one module called test hyphen.
+
+I call it as a input box, input box, text box, text area.
+
+All these things are exactly same okay.
+
+So now first of all we need to import Port by test and the Playwright Sync API from Playwright Sync
+
+API.
+
+We need to import page and expect.
+
+Now let us start write the function test function.
+
+So test underscore function will always start with the test test underscore.
+
+Test underscore, called as a input box and page fixture should come from the page class okay.
+
+So first thing we need to launch our application as a page dot.
+
+Go to and specify the URL of the application.
+
+Listen carefully.
+
+So once we have done it, I will also give the one assignment based upon today's concepts.
+
+Okay, if you understood this well then you can perform the assignment later.
+
+So this is the this is the URL.
+
+So once you launch this URL first element which we am going to interact is input element.
+
+So this is the name.
+
+This is input box or text box email phone and this radio button checkboxes.
+
+So most of these elements are having same tag which is input tag.
+
+So if I inspect this element you can see the tag name is input.
+
+And similarly if I try to inspect some radio button here and the tag name is input and you can see the
+
+checkbox is also an input.
+
+Sometimes you can say div tags and sometimes you can.
+
+Most of the times you can see input tags.
+
+So these are all input elements because we need to pass some input.
+
+So here the text input here also this is kind of input.
+
+Selecting the radio button is one of the input.
+
+And checking the checkboxes is also a user input.
+
+Right.
+
+These are all input related stuff.
+
+So let us see how we can handle them.
+
+So first let us start with the input box.
+
+So to locate this input box simply let's inspect this element.
+
+Go to selector Hub and you can write your own CSS.
+
+Or else you can simply get it from the CSS from the selector hub.
+
+So simply it is giving one CSS hash and name hash is representing id.
+
+The value of id is.
+
+If I look at this element and this is the input element.
+
+So there is an ID here right.
+
+What is the value of id name is a value of id.
+
+So that's the reason it's giving hash and name.
+
+So this is able to locate element.
+
+This is simple CSS.
+
+Now I'm going to locate the element using CSS.
+
+So as I said before most of the times we use CSS only to locating the element.
+
+But sometimes I will also show you uh playwright locators.
+
+But XPath is very rarely used.
+
+Most of the times we can simply ignore XPath.
+
+Okay, page dot locator.
+
+And this is a CSS locator.
+
+This is actual element okay.
+
+So if you want to perform or suppose single action I want to perform.
+
+Suppose I just want to pass some text in the input box.
+
+So straight forward you can say fill and some value.
+
+You can pass like this.
+
+But I want to perform multiple action.
+
+So before passing the value I want to check this input box is visible or not.
+
+Or this input box is enabled or not.
+
+That means it is allowing us to provide the value or not.
+
+Some some input boxes will be disabled state.
+
+So in that case we cannot pass any value into this.
+
+Right.
+
+So first before passing the value we need to check whether this is visible or not and then enabled or
+
+not.
+
+So whenever I want to perform multiple actions on this element, better to store this element in a variable
+
+okay.
+
+So I can create some variable called I can say text underscore box, some variable I have created so
+
+that I can refer this variable multiple times.
+
+So now I can verify this element is visible or not.
+
+So the first validation I'm taking here is on the input box.
+
+So the first validation is what visibility and enable or not visibility and enable inability.
+
+So these are the two things I'm going to verify.
+
+So before filling the data.
+
+So to do this we have a method called expect and pass this input element text box element.
+
+Right.
+
+So how we can check the visibility of the element.
+
+Same method which is common for all the elements.
+
+Just the presence of element or visibility of the element, visibility of the element.
+
+And enable or not we can verify.
+
+So simple expect text underscore box or text underscore box is an element actual element dot to be visible.
+
+So this method is common for all elements guys okay.
+
+Not only input box.
+
+If you want to check the visibility of the radio button checkboxes drop down image links.
+
+So this method is a common for every type of element.
+
+Because just we are verifying only visibility the presence of element on the web page.
+
+So this method is a common for all the elements.
+
+Now this assertion will make sure that element is visible or not.
+
+Now I want to verify the enable or not because only element is presence.
+
+Element presence is not enough.
+
+We need to also check the disable or enable or not.
+
+Then only we can pass the value.
+
+So I can put expect.
+
+So text underscore box and to check the enable or not.
+
+Again we have a method called to be enabled to be enabled.
+
+And again for every method there is an opposite method also there like if for example let's say to be
+
+visible.
+
+Suppose if you want to test this in a negative way, not to be visible.
+
+Similarly not to be enabled for every method there is an opposite method, is there?
+
+So to be visible and to be enabled.
+
+So these two assertions will check whether the element is visible or enabled or not.
+
+Again, this is also same for almost all the web elements now.
+
+So once we verified this, then I will try to pass some value into the input box.
+
+So then okay.
+
+So before passing I can also do some assertions on the element.
+
+These are all GUI validations.
+
+These are all related to GUI validation.
+
+So here in these two validations we just verifying the visibility and enabled.
+
+So I want to verify the attributes also because every element is having certain attributes.
+
+I want to verify those attributes.
+
+So for example let's say this particular element if I inspect this element again one more time first
+
+name and you can see there are multiple attributes.
+
+Let's say class ID Maxlength the placeholder required type there are multiple attributes are there.
+
+So I want to verify a particular attribute and the value of the attribute also.
+
+So for example this particular input box allowed maximum 15 characters.
+
+So the Maxlength attribute is there.
+
+So according to my requirement I just want to verify this element should accept only 15 characters or
+
+not.
+
+So this attribute clearly says this is the maximum length is only 15.
+
+So this is a validation I want to do.
+
+This is the validation I want to do.
+
+So this particular element is having maxlength attribute or not.
+
+If it is having that value of that attribute 15 or not we need to check okay.
+
+So to do this we can add one more assertion here.
+
+So check the attribute of the element again.
+
+This is again same for all types of elements.
+
+Check any attribute of the particular element, not only one attribute.
+
+We can check all other attributes of of the element.
+
+So take the same aspect and take the same element.
+
+And here there is one more method called to have attribute.
+
+So you no need to remember all the methods.
+
+Just if you just type dot two, it will display all the methods you can choose appropriate method and
+
+to have attribute.
+
+And here we need to pass two parameters.
+
+The first parameter is what is the name of the attribute?
+
+And if I go back to the page and let me take max length.
+
+So this is the name of the attribute max length comma.
+
+And what is the value of the attribute 15.
+
+We are expecting according to the requirement according to the value.
+
+So this particular assertion will check.
+
+The textbox is having max length attribute which is again having 15.
+
+This is the validation if you instead of 15.
+
+If I give something else, this assertion will fail.
+
+Okay, but if we want to capture the value of the attribute.
+
+For example, here I'm just directly I put the assertion.
+
+Now for example, I want to capture this value, not only this attribute.
+
+If you want to capture the value of any other attribute from this HTML from the Dom.
+
+So then we have one method called get attribute.
+
+Even in selenium.
+
+Also we have the same type of method get attribute method.
+
+So by using that we can get the attribute value of from that particular element.
+
+So apart from this assertion this assertion will verify the maximum length 15 or not.
+
+Suppose if we want to capture or get the attribute of the element then you can use it.
+
+So this is again same for all kinds of element.
+
+Get get an attribute.
+
+Get an attribute of the element.
+
+So any element if you want to get the attribute and value of that element simply you can use a one method
+
+called get attributes.
+
+Input element.
+
+So this is a element web element dot get attribute.
+
+This is a method get attribute.
+
+And inside this we need to specify which attribute we want to get.
+
+Let's say I'm passing max length here.
+
+Now what this will return.
+
+Actually this will return the value of this particular attribute.
+
+So whichever attribute you specified inside insert the double quotation here.
+
+This particular method get attribute method will return the value of this particular attribute.
+
+Similarly, if you say, for example, when I say class, then it will return form control.
+
+When I say id then it returns name, and if I say placeholder then it returns enter name like this.
+
+So if you want to get a value of the property of the particular element, then we can use get attribute.
+
+Get an attribute of the element and this will return something for us.
+
+So we can put that value as a max length.
+
+Then you can print it.
+
+So we cannot use this value in the assertion because in selenium especially playwright Python we don't
+
+have assertions provided to verify the data okay.
+
+So assertions are provided to verify the elements.
+
+So that is the one important thing we need to understand here because there is a difference between
+
+playwright and TypeScript.
+
+JavaScript playwright with Python.
+
+So if I go back and see playwright Python and let me show you.
+
+So go to the assertions and these are the list of assertions provided.
+
+And if I look at each and every expectation we need to pass a locator as a parameter.
+
+Locator means what the element locator.
+
+Right.
+
+So these are all the methods are provided.
+
+And other than this you can see all expectations all expect methods return are taking the only locator
+
+part.
+
+And only one expect is taking the response.
+
+Because we will use this for API testing and rest of all the all of them, we can use it for web testing
+
+and only locator is taking.
+
+This is Python.
+
+So if I look at this JavaScript TypeScript I'm I'm selecting NodeJS which is basically related to JavaScript
+
+and TypeScript.
+
+Now look at here.
+
+So they are providing assertion for locators.
+
+These are all locators we can pass, but additionally it is also providing other type of assertions.
+
+Here we can pass the values also, but these things are not available in Python.
+
+Okay, so we cannot compare the value.
+
+We cannot check the date on the web page.
+
+We can verify the.
+
+Or we can put assertions only on the elements and their attribute values.
+
+Okay.
+
+So that is the reason if I go back here we put validation like this.
+
+Expect we need to pass the locator element locator.
+
+Then to have attribute attribute name and value.
+
+But again if you want to capture the length then you can use an additional method like this get attribute
+
+of max.
+
+But once you get this max length, you cannot write assertion.
+
+Another assertion.
+
+To compare this max length.
+
+Again, if you want to put any other assertion by test assertion, you can put in the test.
+
+Also, we have assertion right?
+
+You can say assert max length equal to I can verify 15 like this.
+
+Double equal to is a operator.
+
+So you can put like this.
+
+So this is the variable.
+
+This is a py.test suggestion okay.
+
+But when you're working with the playwright Py.test assertions we are not going to use.
+
+Okay.
+
+So most of the times we use always playwright playwright assertions, not the py.test assertions, but
+
+when you working with selenium and Py.test there, we prefer to use Py.test assertions.
+
+But here we are not going to use Py.test assertions.
+
+Okay, so what we need to understand here is playwright with Python provided assertions only on locator
+
+elements or elements locator, but not the value.
+
+So here.
+
+What is this max length?
+
+The value we captured from by using get attribute.
+
+So this value.
+
+If you want to compare, we cannot put any assertion.
+
+But in playwright TypeScript and playwright Java we have a special methods are there Like we can use
+
+expected value to be like this.
+
+You can put in the to be.
+
+If I pass the value it will compare.
+
+But in selenium, Python, in PyTorch, Python we don't have such options.
+
+So just this we can use it for only for printing purpose.
+
+I can say maximum length of input box.
+
+I can just print maximum length.
+
+So we are not going to do anything with this.
+
+So because this assertion anyway it is validated max length is 15 or not, it is just for only printing
+
+purpose.
+
+I have written this okay, so few things we have seen so far.
+
+So we verified visibility of the element and enable or not.
+
+And also we have verified the value of the particular attribute.
+
+And then we can also capture the value of the particular attribute.
+
+So these are the few things a few validations we can do on the input boxes.
+
+And finally we can put the text so how we can pass the text in the input box we have already used many
+
+times.
+
+Right.
+
+What is the final method?
+
+We have fill passing the value or fill the text in input box.
+
+Fill the text inside the input box.
+
+So we have one method called fill.
+
+Fill the text.
+
+So to fill the text, simply text underscore box dot fill off.
+
+Here you can pass some value.
+
+So you can pass whichever value you want like this okay so these are the few operations.
+
+Most of the times we will do.
+
+And one more thing I'll show you.
+
+Suppose here I have already filled some value.
+
+So once I fill this value what will happen?
+
+Normally this value will go and fill inside the text box.
+
+Now I want to capture the value from the input box.
+
+And can we see this value anywhere in the HTML?
+
+After entering here.
+
+Can we see this value anywhere in HTML?
+
+No.
+
+Right.
+
+The same properties are still there.
+
+These are fixed attributes.
+
+They won't change.
+
+So if you want to capture this value from this input box because we don't have any attribute.
+
+So to capture this value from the input box we have one method called input value method.
+
+So after filling the text I'll try to get the value from the input box.
+
+Simply what I can do get the input input value from input box.
+
+So I have already filled that value, but I want to just capture it.
+
+Simply take this element text box dot.
+
+The method is what input text sorry input value.
+
+Okay so this will actually return the value.
+
+So whatever value we have entered that will be returned.
+
+So I'm just storing in the variable entered value.
+
+And again we cannot do any validation on this because this is simply value is just used for printing
+
+purpose.
+
+So I can say value entered is value entered.
+
+That's it.
+
+So this is how we can do different type of actions and validations on input boxes.
+
+Most of the times, even if you find a big input box like test area and all these are the common operations,
+
+and there are certain assertions which are common for all kinds of elements, especially these two.
+
+And this is also same common.
+
+And this is especially for input box.
+
+And again this is again common.
+
+So we can verify the value of attribute for any other element.
+
+And again this input value is there.
+
+This is also related to only input box.
+
+Okay.
+
+But rest of the methods or assertions are related to all kinds of elements.
+
+So this is how we can work with the input box element, whichever type of input box we can find.
+
+We can do like this.
+
+Now let us try to run the test.
+
+And before that to see all the data.
+
+I can just put some wait for timeout so that I can see the UI properly.
+
+5000 seconds okay, now to run this, what I'm going to do, I'm just going to modify the configuration.
+
+I will pass in headed mode and just apply.
+
+So once you provided this option, you can directly run the test in the headed mode on chromium browser
+
+by default.
+
+Say okay now go and run it.
+
+So very simple.
+
+Just do one round of practice.
+
+You will be aware of it.
+
+So finally it will perform all the validation.
+
+Now you can see the value is also entered in the same input box.
+
+And then it is got passed.
+
+Now you can see the maximum length of input box 15 has got printed and the value which we have captured
+
+here using input value is also successfully captured here.
+
+Okay, so this is the one important thing you need to remember.
+
+Okay.
+
+So in Python, in a uh, in playwright especially whatever expectation or whatever assertions provided
+
+by playwright using those assertions, we cannot verify the data values like string value, integer
+
+value, we cannot verify.
+
+Okay, so that's the reason we use uh input box and to have attribute and text value.
+
+So here we cannot do anything with the maxlength.
+
+And here also we cannot do anything with the enter.
+
+We cannot anything means what.
+
+We cannot put assertion on these two.
+
+If you still want to put assertion on these two, you need to go with the py.test assertions.
+
+And just we can compare the values using assert command okay.
+
+So this is simple.
+
+And with this understanding you can try with any other type of input elements.
+
+Okay.
+
+Now let's move on to the next type of elements.
+
+Radio buttons and checkboxes are important.
+
+Now what is the difference between radio button and checkbox?
+
+Both are providing for options only right?
+
+Just for selecting an options.
+
+But in radio button we can select only one radio button at a time.
+
+We cannot select multiple.
+
+And this is the radio buttons group.
+
+And in the checkboxes we can select more than one checkbox.
+
+This is also checkbox group.
+
+We can select more than one checkbox.
+
+We can call it as a check or uncheck check or uncheck select or unselect.
+
+And if you already selected mail button and if you select another one, it will automatically disable.
+
+So in the radio buttons we can select only one radio button at a time.
+
+Checkboxes.
+
+We can select multiple checkboxes.
+
+It depends upon your choice.
+
+Okay so we'll see how we can handle them.
+
+So very simple.
+
+Uh, let me take a new file.
+
+Test underscore.
+
+I call it as a radio buttons.
+
+Okay, so in the radio buttons again I'll write import py test and sync API.
+
+And let us write another test function.
+
+Test underscore.
+
+You can call as a radio underscore buttons page feature comes from the page class.
+
+All right.
+
+So now I'm again launching the same page.
+
+And here page dot go to this will launch my page.
+
+Now we need to uh locate the radio buttons okay.
+
+So now we go back and see uh there are two radio buttons.
+
+Currently we have there are two radio buttons.
+
+Uh, currently we have.
+
+So yeah two have attribute method accepts two arguments.
+
+Both are strings.
+
+Okay.
+
+We can look at this.
+
+First of all let me go back and see.
+
+Just a moment guys.
+
+Go to input box.
+
+I verified this one right.
+
+So get attribute of what?
+
+Maxlength Max length is a attribute that you can put in the double quote and the value is there.
+
+So value is also part of the double quote right.
+
+So that you can directly put.
+
+So both are strings.
+
+Both are strings.
+
+And if I go back and see the implementation of this get attribute.
+
+So everything is a string str and str.
+
+So both are strings only strings are allowed and attribute and the value of attribute.
+
+That's it.
+
+Okay.
+
+Now come back.
+
+So go to the radio buttons.
+
+So this is the page.
+
+Now I want to deal with the two radio buttons here.
+
+So by default none of them are selected okay.
+
+No one is selected.
+
+Now I want to first locate some radio button because we can select only one radio button at a time.
+
+So to locate this radio button I can still inspect this element.
+
+And also one more thing guys.
+
+These elements if you want to locate you can also use uh get by rule on get by label.
+
+Also because these are the labels actually.
+
+But I'll try to use CSS if you want to use labels you guys can go ahead and use it.
+
+I think somebody is writing something.
+
+Please don't do anything okay.
+
+Okay.
+
+So now let's inspect this radio element.
+
+I'm inspecting this male radio element.
+
+If I look at this just a circle.
+
+You need to inspect and see what are the attributes.
+
+Are there input class ID name some type and value.
+
+So these are the attributes which we have.
+
+So if I go back and see selector hub it is straight forward showing some CSS.
+
+So it basically it is user ID attribute.
+
+So hash is representing id the value of id is what male.
+
+So this is locating the male radio button.
+
+So I'm taking this one.
+
+And how to locate this element page dot locator.
+
+Pass the CSS.
+
+So this will actually return the radio element.
+
+So I'm just putting inside the variable male underscore radio right.
+
+So now I want to add some assertions on the same assertions.
+
+In the input box.
+
+We have seen two types of assertions like we can verify the visibility and enable or not.
+
+So same thing.
+
+We can use it for radio button.
+
+Also visibility of the element and enable not.
+
+So instead of textbox just pass radio button element.
+
+So these two will verify visibility and also enable or not.
+
+And after that we can also check whether it is already checked or not.
+
+So as of now it is not checked.
+
+Right.
+
+So by default these none of the radio buttons are not checked.
+
+So I want to verify the default state of this element.
+
+So by default it is not selected.
+
+That means it is not checked.
+
+How we can verify that.
+
+Take this element.
+
+Take this element and we can put that in the assertion expect of and here.
+
+So normally if you want to verify it is checked or not.
+
+So then we can use a method called to be checked to be checked.
+
+So this method will pass if is already checked.
+
+But if you want to verify that it is not checked right.
+
+We want to verify it should not be checked.
+
+That's our that is our expectation.
+
+So we can add opposite.
+
+So instead of using not to be checked, to be checked simply, we can say not to be checked for every
+
+assertion method there is an opposite method also there.
+
+This is the negative testing.
+
+So the mail button not to be checked.
+
+That is my expectation.
+
+So it should pass actually because by default the radio button is not checked.
+
+Okay.
+
+This should pass.
+
+This assertion should pass.
+
+Negative test.
+
+Now here I'm verifying what mail radio button should not be checked.
+
+This is the by default feature.
+
+Now I want to check that particular radio button.
+
+So after verification of this now I want to verify I want to check it.
+
+So how we can check or select select or check radio button.
+
+So for that what I can do is we can simply take this element whatever mail button we have taken so again,
+
+right.
+
+One more assertion expect of mailto dot simple call one method called uh, check.
+
+Sorry, we need to just perform the action.
+
+This is an action method.
+
+Selecting and check radio button is what is an action we will perform.
+
+So here this is assertion.
+
+But we are not performing any action on the element.
+
+So before performing action I'm just verified this is not checked.
+
+So after that I'm performing action.
+
+So mail underscore radio dot check check.
+
+So this is the method.
+
+So this will actually select the radio button.
+
+So after selection I can do this validation one more time.
+
+This validation one more time.
+
+And this time what is the method we are expecting here.
+
+It should be checked.
+
+So dot to be checked dot to be checked.
+
+So before checking it should not be selected or should not be checked, but after checking it should
+
+be checked.
+
+So multiple validation.
+
+Okay, so these are the few things we can do on the radio buttons.
+
+It's very simple and straightforward.
+
+But in check boxes we have multiple things to discuss.
+
+But check radio buttons is very straightforward.
+
+So let us run the test and see.
+
+And this is test underscore radio buttons.
+
+Again I'm running in edit mode hyphen hyphen headed.
+
+So I'm not printing anything in the console.
+
+I'm just added all verification points or assertions and then I'm directly executing it.
+
+Run this by test.
+
+Okay.
+
+So it went very faster.
+
+So we are not able to whether selected or not right.
+
+So what I can do is I can put some wait time page dot wait for timeout 5000 seconds.
+
+Now let us run one more time.
+
+We will able to see whether it is selected or not.
+
+See?
+
+Just notice here.
+
+Yeah.
+
+The male is got selected.
+
+Same thing we can do for female.
+
+Also done.
+
+So this is how we can do certain validations on the radio buttons.
+
+Because at the time we can select only one radio button.
+
+Now let us see the checkboxes in the checkboxes.
+
+We can do many number of operations because we can select one checkbox multiple checkboxes.
+
+And we can also capture the values of the checkboxes the different things we can do.
+
+So let me create another one.
+
+New Python file.
+
+Test underscore checkboxes.
+
+So again same thing.
+
+So first we need to import py test then import sync API and write the test function.
+
+So test underscore test underscore.
+
+Checkbox.
+
+Test.
+
+Underscore.
+
+Checkbox.
+
+And here.
+
+Page feature and page class.
+
+Okay so here I'm going to show you multiple operations.
+
+Listen carefully.
+
+This is important for for interview perspective.
+
+Also they can ask different questions from this okay.
+
+So now first thing let's launch the page page dot go to and launch this URL.
+
+So after launching this year, the first and most action I'm going to do is first we will uh select
+
+the one checkbox.
+
+We will try to select the one checkbox.
+
+Let's say I want to select Sunday or I want to select Tuesday.
+
+So whichever the checkbox you want to get you can get it okay.
+
+So here because we are working with multiple checkboxes and uh instead of uh okay.
+
+So if you want to work with a group of checkboxes, better to go with the CSS or else.
+
+We can also use get by label because there are multiple labels are there.
+
+These are the labels.
+
+So by using this label we can access corresponding checkboxes.
+
+Okay.
+
+So now what I'm going to do is let us say Sunday inspect the Sunday.
+
+Sunday is a label actually can see the direct label tag and input.
+
+So both are there in the same div tag.
+
+So in this particular case you can use label directly.
+
+But sometimes the input is there in another div tag label is there in another div tag.
+
+Then you cannot use label.
+
+And we have noticed this scenario in our application.
+
+Okay.
+
+So here both the labels are part of same div tag.
+
+So we can use label to get the input element okay.
+
+So this is again Playwright locator I'm trying to use it here.
+
+So my requirement the first requirement is what selector Specific check box.
+
+Let's say I'm going to select Sunday check box.
+
+Select a specific checkbox.
+
+Single check box I'm talking about here.
+
+So how to select page dot I'm using Playwright Locator here.
+
+You can still use CSS for single element I'm just showing label get by label get by label.
+
+And what is the label of the first Sunday element is Sunday.
+
+The label itself is Sunday.
+
+Just provide here.
+
+So this will actually get the element locator that I'm going to store in a variable called Sunday underscore
+
+checkbox Sunday underscore checkbox.
+
+So this is the element.
+
+Now on this element I will put multiple assertions.
+
+So first I will check this one.
+
+First how to select the checkbox.
+
+Same method in the radio method, whatever the, uh, in the radio button, whatever method we have
+
+used same method which is check, dot check.
+
+So we have captured the checkbox element here using label and we have checked it.
+
+The Sunday's got checked it.
+
+But how we can verify whether it's checked or not.
+
+How we can verify.
+
+Same.
+
+Just like a radio button.
+
+Expect take the same element and how we can verify it is checked or not.
+
+Dot to be checked.
+
+That's it.
+
+Simple verification.
+
+I grab this checkbox element and check it and then verify it is successfully checked or not.
+
+One simple validation.
+
+Okay, so I will also put page dot timeout five seconds.
+
+So let us see whether it is properly checked or not.
+
+So I'm going to run it I'll pass arguments hyphen hyphen added okay now run this.
+
+You just like a radio button.
+
+There is not much difference.
+
+Yeah.
+
+Now you can see the first.
+
+The checkbox is not selected.
+
+So get by label is properly working.
+
+Now let us see few more operations.
+
+What we can do on the checkboxes.
+
+This simple very basic thing right?
+
+We just capture the element and perform the check action.
+
+And then we verify whether it's checked or not.
+
+Now I'll perform another action.
+
+Let's say sometimes we need to work with the multiple checkboxes not only single checkbox.
+
+So my requirement is I want to count total number of checkboxes.
+
+I want to count the total number of checkboxes.
+
+And also I will try to perform a different actions like selecting all checkboxes at once.
+
+Or I want to select the first three checkboxes, or I want to select last three checkboxes, or I want
+
+to select checkboxes based upon my choice or two or more checkboxes.
+
+Randomly I want to select.
+
+So there are various actions we can do on this.
+
+So before that, uh, let us see how we can grab those checkboxes, all the checkboxes into a variable.
+
+So here we can write one CSS for all these elements.
+
+But the CSS will return one locator type of object.
+
+So that is not a listed type of object actually.
+
+So if you have a list type of object then only we can work with independently.
+
+Then only we can work with independent checkboxes.
+
+But if all the checkboxes are in the form of locator format, we cannot work with independent because
+
+there are multiple are there.
+
+So here I'm going to use some approach I'll show you.
+
+So what is the thing we need to do is step number one.
+
+So here count Number of checkboxes.
+
+Let us see first.
+
+Okay.
+
+So step number one what I'm going to do is step number one.
+
+Step one.
+
+I will maintain all the labels in a list collection.
+
+So whatever labels are there for all these checkboxes I will maintain all the labels in one single list
+
+collection.
+
+So how we can create simply you can say days equal to like this.
+
+This is the list collection.
+
+Basically right list is what which contains a group of values.
+
+What are they actually these are all the labels.
+
+And by using these labels I will get the each and every checkbox.
+
+By using these labels I will get the checkbox just like a first approach.
+
+So when I pass label here we are able to get the checkbox right.
+
+Similarly, for every label, I will pass each and every label inside this label method and it will
+
+get the checkbox box and that I'm going to store in another list.
+
+I'm going to store in another list.
+
+Simple logic.
+
+I'll explain.
+
+Reason this.
+
+This is a very crucial part.
+
+So what I'm going to do is here we have multiple check boxes.
+
+Each check box is having labels.
+
+Now I will maintain all the labels in one list like this.
+
+Sunday, Monday, Tuesday, Wednesday and so on.
+
+So this is a list I maintain.
+
+Now what I will do is I will write one looping statement inside the loop.
+
+I will read each and every label from this list by using get by label method.
+
+We have a get by label method right here.
+
+I will pass this value and what this will return.
+
+This will return actual checkbox element.
+
+And that element I will store in another list.
+
+Another list.
+
+So here actual checkbox will be stored Sunday checkbox Monday checkbox, so on.
+
+So the main list is what this one.
+
+This list maintains the labels of all the checkboxes.
+
+Then inside the looping statement I will read each and every label one after another.
+
+And also I will apply this get by label method.
+
+By taking this label and this get by label method will return the actual checkbox element or locator
+
+of the checkbox element that I am going to store inside the another list.
+
+This is another list, so I will call it as a checkboxes list.
+
+Here we call it as a days labels which contains only labels, and I will apply this get by label method
+
+for each and every label, and grab all the elements into another list.
+
+Now what is this checkboxes list contains all the checkboxes in the form of element locators.
+
+Okay, so this is the logic I'm going to apply Listen.
+
+This very crucial.
+
+And now I maintain normal list.
+
+So by using this list one by one I will read each and every label.
+
+And then I will get the checkbox just like this get by label.
+
+So I'm start writing the for loop.
+
+And before writing the for loop what I'll do is I will also create one.
+
+Checkboxes.
+
+Empty checkboxes.
+
+Empty list.
+
+How to create an empty list like this.
+
+Empty list.
+
+So now in the looping statement I will read each and every label, apply this particular method get
+
+by label.
+
+And once I get a checkbox that I'm going to store in a checkboxes list okay, that is the procedure.
+
+Now let me write a for loop.
+
+So for day in days.
+
+So how exactly it will work.
+
+What is the days here.
+
+This is a list collection which contains the labels now from the days.
+
+The first label will be stored in day.
+
+First label.
+
+First round of execution.
+
+First label.
+
+Now inside this for loop I will use page, dot, get by label and whatever label I'm getting inside
+
+the day that I'm going to pass it here.
+
+Now what?
+
+This will return actually by passing label I'm getting the actual checkbox element and that I'm going
+
+to store in a actual variable called just checkbox.
+
+Now again, one more thing I want to do.
+
+So by passing this label inside the day, I capture the checkbox and where we want to add the checkbox.
+
+Now inside the checkbox is collection.
+
+So in the next statement just append this checkbox to the checkboxes list collection.
+
+How we can append checkboxes dot.
+
+We have a method collection method called append right append.
+
+Now you can pass it.
+
+This is the procedure.
+
+Okay.
+
+This is a step one and step two.
+
+So step one is what we have done is we just created a list array or list collection which contains only
+
+labels.
+
+And another list collection is empty.
+
+Now by using this looping statement, we read each and every label, one after another and get the checkbox
+
+element by using the label and append or add that particular element into the checkboxes.
+
+And once this full loop is completed, what this checkbox list collection contains.
+
+What this collection contains checkboxes.
+
+Actual checkbox elements, not the labels.
+
+By using labels, we already grabbed all the checkboxes into checkboxes list collection.
+
+Understood, everyone.
+
+So this is the logic.
+
+Okay, so now let me simplify this.
+
+So instead of writing this loop like this, we can also do it within a simple shortcut approach.
+
+Is this.
+
+Let me show you this one single statement.
+
+We can finish everything.
+
+Instead of writing this looping statement, I can write a single statement.
+
+I think in previously have not seen this syntax.
+
+This is new syntax.
+
+Just observe.
+
+Check box is equal to check boxes equal to in the list itself.
+
+I will write this page dot get by label day.
+
+Then I will start writing for loop for day in days.
+
+This is single statement.
+
+Instead of writing three statements using looping statement, I just written single statement.
+
+Let me tell you how exactly this will work.
+
+Same thing.
+
+First, it will start executing from here.
+
+So from for day in days.
+
+What is this days?
+
+Days is a list collection.
+
+So from this particular days it will take the first value.
+
+What is the first value from the days Sunday that will be stored in the day variable?
+
+And that is again passing into this particular function.
+
+And this particular function return the element that is going to add to the checkboxes.
+
+So the multiple actions are doing in one single statement.
+
+This is the shortcut approach.
+
+I'll repeat again.
+
+Listen carefully.
+
+So what is the first value from the days Sunday.
+
+So from the days Sunday will come into day first two label is what Sunday label I'm talking about label.
+
+Now the day contains a Sunday label and that again it will pass into the function.
+
+And what is the label we are passing Sunday and get by label Sunday means what it will actually return
+
+the checkbox and once it is written the checkbox element that it is added to the checkbox list collection.
+
+Because overall we put in one list, this is the first round.
+
+So first round what the checkbox contains a Sunday check box.
+
+Now the next round of execution, second round Monday will be stored in day Monday.
+
+And this Monday, again passing into the get label.
+
+And that is again written the Monday element added to the check box.
+
+So second element is what in the check boxes Monday check box will be added.
+
+So like this.
+
+How many times it will repeat till it completes all the labels from the days collection or days list.
+
+This is the execution process okay, so if you do not understand this, no worries, you can try to
+
+use this looping statement.
+
+Same looping statement in the Python.
+
+It is also supported like so within the list collection itself we are able to do everything.
+
+So is this clear?
+
+Everyone please confirm in the chat box.
+
+Once again this particular statement is clear and also loop how I have written the loop.
+
+Why I have written the loop.
+
+Okay, so this is a shortcut instead of writing the looping status.
+
+Ultimately what we have achieved here by writing this, what we have achieved here, we have captured
+
+all the check boxes by using labels and store them in a variable called check boxes.
+
+Okay, so what if some value or some value is not possible here?
+
+This is for all the values I'm talking count, number of check boxes.
+
+I'm not talking about a few or some values here.
+
+Here I'm talking about all the values of check boxes.
+
+So if you want to handle 1 or 2 check boxes again that there is a different approach.
+
+So this is for all the values.
+
+So from the days we are reading each and every value into the day we are passing into this and get grab
+
+the check box.
+
+So now the check box is contains what all the check box elements in the form of elements or locators.
+
+Okay, now what we can do with this?
+
+Okay, we captured all the checkboxes.
+
+Then we can go and select all the checkboxes.
+
+And next assertion three.
+
+So we have just count the number of checkboxes you can use count function.
+
+You can use length function also here or else because you already captured the checkboxes you can also
+
+use count function.
+
+Anything is fine.
+
+You can also use count function.
+
+And here if you want to count this labels you can use length function because both are list collections
+
+only.
+
+Again this is also list.
+
+Sorry guys.
+
+This checkbox is also list.
+
+So how to find the count count print number of checkboxes.
+
+Total number of checkboxes?
+
+How many are there?
+
+So how we can find what is the checkbox?
+
+Checkbox is what is a list?
+
+Actually write checkboxes is a list collection.
+
+How to find number of items in a list.
+
+What is the method we use?
+
+List.
+
+Collection.
+
+Lynn.
+
+Okay, so we can say dot.
+
+So this will actually print the number of total number of checkboxes.
+
+So count number of checkboxes.
+
+Now the third requirement.
+
+Okay.
+
+Now I already captured the checkboxes here.
+
+Now my requirement is I want to check all the checkboxes all the checkboxes in one shot like this.
+
+All the checkboxes I want to select one shot.
+
+And also I will verify whether it is got selected or not.
+
+Suppose by default none of them are selected.
+
+By default all checkboxes are empty.
+
+Now after selecting it, I just want to check whether check it or not.
+
+Again select another one again check it select and again check it select and again check it.
+
+This process I will repeat for all the checkboxes.
+
+So then we'll see how we can do this.
+
+Third requirement Select all the checkboxes and assert them.
+
+Assert each checkbox is selected.
+
+Each checkbox is selected.
+
+Each checkbox is selected.
+
+Okay, now I captured all the checkboxes.
+
+Now I want to select all of them.
+
+So to select all the checkboxes.
+
+To select all the checkboxes, we need to write again looping statement here looping statement because
+
+we want to get one by one.
+
+This checkboxes is what a list collection and what this contains all the elements.
+
+Element.
+
+Checkbox.
+
+Elements.
+
+Now we need to read each and every element and perform the check option check operation let's say for
+
+checkbox in checkboxes.
+
+In operator I'm using in operator along with for loop.
+
+So what how it will execute from the check boxes.
+
+It will get the first check box into the variable and inside this I will check it.
+
+Check box dot check.
+
+What is the method to select the checkbox?
+
+Check.
+
+And after checking this box, I want to verify with this whether this check box is successfully selected
+
+or not.
+
+Then inside this loop itself, we can put one assertion assert check box and how we can verify dot to
+
+be checked.
+
+To be checked.
+
+That's it.
+
+So this loop will select all the check boxes.
+
+And parallelly it will also verify whether it is properly checked or not.
+
+After checking it is selected, it will be checked or not.
+
+Also verified everything will be verified.
+
+Okay, now let us run this test and see.
+
+I'll put wait time also.
+
+Because we will able to see whether all check boxes are selected or not in the third requirement right
+
+now.
+
+And because we already selecting something.
+
+Right.
+
+And if you already selected when I execute this loop it will be unselected.
+
+Because same method we will use for selecting or Unselecting.
+
+So what I will do is I will just comment the first requirement code.
+
+Okay.
+
+Right.
+
+Run the test.
+
+Okay.
+
+Now you can just notice here it should select all the checkboxes.
+
+Somehow it is getting failed.
+
+Okay.
+
+So now we'll see where it is failed.
+
+Yeah.
+
+Total number of checkboxes dot length.
+
+Length is actually a function right.
+
+So this is the function we need to put in the bracket.
+
+Uh no no no length of checkboxes.
+
+This is the actual way.
+
+Okay.
+
+Uh, by mistake I have used Java syntax.
+
+Actually, this is the Python syntax.
+
+Okay.
+
+Now let us run one more time.
+
+Okay.
+
+So we'll see.
+
+Now it is selected all the checkboxes successfully.
+
+And assertion is also applied for all the checkboxes.
+
+Done.
+
+This is one type of requirement.
+
+We selected all the checkboxes.
+
+Now another checkbox.
+
+Suppose I have a requirement like.
+
+I want to select the last three checkboxes from the list.
+
+Now I have seven checkboxes.
+
+Totally right.
+
+Now let's say you have 20 checkboxes or you may have 50 or 100 checkboxes.
+
+I don't know how many are there, but I want to select the last 2 or 3 checkboxes from the end.
+
+Let's say Thursday, Friday, Saturday I want to select from the last from the end.
+
+So then how we can do that from the last 2 or 3 checkboxes I want to select.
+
+And again all checkboxes we are maintaining in the checkboxes list.
+
+So what is the check boxes?
+
+Contains the check boxes contains all the check box elements.
+
+All the check box elements.
+
+See this again.
+
+I'm repeating this.
+
+So this is a list collection.
+
+Check box one.
+
+Check box two.
+
+Check box three.
+
+We have multiple check boxes.
+
+Now I want to get the last three check boxes.
+
+How to capture them in the list.
+
+You need to remember the list collection.
+
+You need to go back to the Python sessions for the last three items.
+
+How can we grab them from the list?
+
+We have a slicing, right?
+
+We have slicing concept.
+
+We can provide the range like in the bracket.
+
+We can provide starting and ending indexes.
+
+Remember your negative index.
+
+Also we can provide and accordingly we can grab the elements inside the list.
+
+So from the last three elements we want.
+
+So we need to provide the negative index here okay.
+
+So let me write another requirement.
+
+So the third one is done.
+
+Now the next requirement fourth.
+
+Select or check last three checkboxes I don't know what are those last three checkboxes.
+
+But I just want to select from the last three checkboxes.
+
+Okay.
+
+Or else we can do one thing.
+
+So let us enable this code.
+
+So this will select all checkboxes seven checkboxes.
+
+And after selection of all seven checkboxes I want to unselect the last three checkboxes.
+
+So selected all of them like this.
+
+Right I want to unselect the last three checkboxes selection or selection.
+
+We can do the same approach.
+
+So after selecting all checkboxes now let me read again one by one each and every checkbox.
+
+Again we need to use a looping statement itself.
+
+So let me copy the same thing, same logic.
+
+But in this logic, what exactly we are doing, we are reading each and every checkbox and we are selecting
+
+and we are verifying whether check it or not.
+
+But this time we want to get only last three checkboxes.
+
+Not all three checkboxes, not all seven checkboxes.
+
+So checkboxes is basically what list collection.
+
+So in the bracket we can give slicing operator minus three colon.
+
+So minus three means what.
+
+Actually here we need to provide the starting index.
+
+When I say only three here it will check the first three checkboxes.
+
+But I want to check or unselect or select from last three checkboxes.
+
+So we need to give minus three okay.
+
+So it will consider only last three checkboxes.
+
+And then one by one it will store in checkbox.
+
+Or you can also write like that.
+
+That is also works okay.
+
+So it will store in this check box and it will check it.
+
+And what we need to do here check or uncheck here.
+
+We already checked all the check boxes here.
+
+We want to uncheck last three check boxes.
+
+So what is the method.
+
+Instead of check use uncheck.
+
+And if you're unchecked what is the validation point.
+
+If it is unchecked what is the validation.
+
+Not to be checked?
+
+Not to be checked.
+
+This is opposite because we have unselected it unchecked so it should not be selected.
+
+This is the validation okay let's run and see now.
+
+So after selection of all seven checkboxes here we are Unselecting last three checkboxes.
+
+Let's go and run it.
+
+So slicing operator you have to use whichever way you want.
+
+Even if you use check it will be the same right?
+
+Yes.
+
+So check is used for checking the checkbox.
+
+Uncheck is used for uncheck the checkbox.
+
+That is the difference Because we already selected seven checkboxes here by using check method.
+
+Again, once you selected, I just want to unselect the last three.
+
+No, we don't use click here, check or uncheck.
+
+That's it.
+
+In selenium we have a click method we use for everywhere radio button, checkboxes button, everything.
+
+But here we have a special methods called check and uncheck.
+
+Okay let's go and execute now.
+
+So first round it is selected all seven checkboxes.
+
+Now we should look at here.
+
+Last three checkboxes should be unselected.
+
+Yes.
+
+Now we can see Thursday Friday Saturday are unselected.
+
+So this is how we can simply change the logic according to our requirement.
+
+So these type of things mostly in interviews they will ask so I'm just covering this part okay.
+
+Now another requirement.
+
+Suppose I already have some checkboxes.
+
+Let's say some checkboxes have selected, some of them unselected.
+
+Now my requirement is whatever checkboxes are already selected, I want to unselect or uncheck, and
+
+whatever checkboxes are not selected, I want to select them.
+
+Opposite you can simply call as a toggling the checkboxes.
+
+Toggling means whatever is already checked.
+
+We need to uncheck and whatever checkboxes are unchecked, we need to check them opposite.
+
+So let's see how we can do so.
+
+By the time this logic is executed, few of them are selected or checked.
+
+Few of them are not selected.
+
+Now we need to verify them and accordingly we need to select or unselect.
+
+So the next requirement fifth requirement toggle checkboxes toggle checkbox.
+
+And also we need to do verification for every uncheck or check for both we need to do verification toggle
+
+checkboxes.
+
+So how to do the toggling of checkboxes I'm same test function I'm writing all the requirements.
+
+Okay.
+
+Now again, same the previous logic.
+
+Whatever you have written, same thing we need to implement but slight change.
+
+So in this loop we are taking each and every checkbox here.
+
+And immediately we are checking it and verifying it.
+
+And even this time also in this requirement also we need to work with all the checkboxes.
+
+Some of them are selected, some of them are unselected.
+
+But I want to check all the checkboxes.
+
+I want to get all the checkboxes.
+
+So here we no need to do any changes.
+
+But before checking, before doing, checking and verifying, we need to verify whether it is unchecked
+
+or not.
+
+Right.
+
+Unchecked or not, if they are unchecked then only we can do check.
+
+Otherwise not if it is unchecked then only we can do check, otherwise not.
+
+Okay, so we need to put one if condition.
+
+Simple if this particular check box.
+
+This is the actual element right?
+
+Check box.
+
+So how we can verify that element is checked or not?
+
+Check it or not there is a method called is checked.
+
+He is a checker.
+
+Sorry.
+
+Dot is checked.
+
+So this method will return.
+
+True or false.
+
+Okay so is checking method return true or false?
+
+If it is already checked, then return true.
+
+If it is not checked then return false.
+
+Okay, so if this is return true then what we need to do check box is checked is returns true means
+
+what?
+
+It is already checked.
+
+Now what we need do we need to uncheck it.
+
+We need to uncheck.
+
+So check box dot.
+
+Instead of using check we use uncheck.
+
+And what is the validation.
+
+Not to be checked dot not to be checked.
+
+Perfect.
+
+So if the check box is already checked, then uncheck it and verify whether it is unchecked or not.
+
+Else.
+
+Else means what?
+
+We need to verify any other condition straight for if it is not checked.
+
+Means what?
+
+Suppose you check it is return.
+
+False means what?
+
+It is unchecked.
+
+If it is unchecked, what we need to do, we need to check it.
+
+So check dot check.
+
+Box dot check.
+
+And after checking again we need to put the same assertion.
+
+Expect the check box.
+
+Expect the check box.
+
+And what is the validation here to be checked.
+
+Okay to be checked.
+
+This is how we can simply write a logic.
+
+So we need to read each and every check box.
+
+If it is already checked, then uncheck and verify it is unchecked or not.
+
+And if the check box is not checked then it returns true.
+
+Returns false.
+
+Then in an else block, just check the check box and verify it is checked or not.
+
+Okay so this is how we can implement the logic.
+
+So now let us run all of them.
+
+So the first requirement is what we need to select all of them now selected.
+
+Now last three we need to uncheck first.
+
+Yeah last three is unchecked.
+
+Now first four should be unchecked.
+
+Last three should be checked according to the new logic.
+
+Now we can see first four are unchecked.
+
+Last three are again checked.
+
+So all assertions are got passed.
+
+So this is another type of scenario.
+
+Next one randomly I want to select.
+
+But in all the loops sequentially we have selected randomly.
+
+Just I want to check like based upon index.
+
+Because we have made we are maintaining all the check boxes in the list itself right here.
+
+So by by using index, whichever checkbox you want to select randomly, you can select easy.
+
+This is very simple.
+
+Now the next requirement.
+
+Sixth one randomly check.
+
+Check boxes randomly check.
+
+So for example I want to check uh 136 check boxes.
+
+Depends on the indexer.
+
+So 136 index will start from zero okay.
+
+Index will start from zero.
+
+Remember now here I will maintain indexes in a list.
+
+Again indexes equal to.
+
+What are the check boxes I want to select.
+
+I will just put some numbers.
+
+Let's say one comma three comma six three check boxes.
+
+Randomly I want to select now right.
+
+A looping statement for I in indexes.
+
+Indexes is what a list variable.
+
+Again indexes is.
+
+What is a list variable I in indexes from the indexes.
+
+The first value is what one that will be stored in I.
+
+Now I is representing what an index.
+
+Okay.
+
+Now we already have all the checkboxes in this list collection.
+
+Now I want to extract the first checkbox.
+
+Then how to extract the first item from the list using index.
+
+Can we extract using index.
+
+Can we extract.
+
+Yes.
+
+So checkboxes are I.
+
+So what this will do.
+
+This will grab the first checkbox because we are using index number checkboxes is a list collection.
+
+So we are getting the first checkbox first checkbox.
+
+So dot check it okay.
+
+And after checking it again do the verification.
+
+Expect expect this particular checkbox the first checkbox dot to be checked.
+
+Done.
+
+The next round of execution.
+
+Third index third will be stored in I.
+
+Now it will get the third checkbox and it will select and verify it.
+
+Now the next round six six will be assigned to the I.
+
+Now it will get the sixth checkbox.
+
+Then it will verify the sixth checkbox is selected.
+
+So 136 only 136 will be selected randomly.
+
+Okay.
+
+Now let me comment these logics fifth one, fourth one and the third one.
+
+Okay.
+
+Now still I'm using this checkboxes here.
+
+Let's run this code and see 136 should be selected randomly.
+
+See it is it went very faster.
+
+So 136 is got selected.
+
+So let us put wait time.
+
+And the wait time should put after coming out from this loop.
+
+Otherwise that is also will be repeated multiple times.
+
+Just run it.
+
+Now you can see first in the sense Monday okay.
+
+Because the index will start from zero.
+
+So all three successfully selected.
+
+So randomly whichever the checkbox we want to select is just able to select okay.
+
+So now the last requirement.
+
+By passing the label I want to select the particular checkbox.
+
+What does it mean I will just pass the label information accordingly.
+
+I should able to select the checkbox if I pass Sunday as an input Sunday checkbox should be selected.
+
+If I give Thursday and the third day select checkbox should be selected.
+
+So depend on the label or value which we pass as a user, then appropriate checkbox should be selected.
+
+So based on the condition, let us see this.
+
+The last requirement on the checkbox select or checkbox checkbox based on the label or the input input
+
+value.
+
+So if I give Friday Friday checkbox should be selected.
+
+If I give Sunday Sunday checkbox should be selected.
+
+So depends on the value.
+
+So what is the first variable we have to define the day week day.
+
+So I'm taking one variable called Friday.
+
+This is actually the label only okay Friday I'm taking now in the checkboxes.
+
+There are many checkboxes are there.
+
+We captured all the checkboxes in the form of elements.
+
+But here we are taking the label.
+
+So what we need to do by using this label we need to get the check box.
+
+So again we need to write a one for loop here.
+
+For the label I'm taking one variable called label in this because we already maintain the labels here.
+
+In the days we are maintaining the labels, all the labels.
+
+Right.
+
+So from the days I'm going to read each and every label one by one and compare with our expected label
+
+here.
+
+So to compare from the days, I'm taking each and every label one by one into this label variable,
+
+inside this I will compare.
+
+So how to compare this?
+
+If uh, label whatever label we are getting from the days collection equal to the week day, what we
+
+are expected here.
+
+Okay, if this is true, then what we need to do now from the days whatever label we are getting that
+
+label equal to our weekday, then we have to go and select it.
+
+So how to select it again from that label.
+
+We need to grab the particular checkbox because this is a label.
+
+So from the label we need to by using label how to get the checkbox page dot get by label and pass the
+
+label.
+
+So this will actually return what checkbox.
+
+Now we need to select the checkbox checkbox dot check.
+
+And again we can verify it is checked or not.
+
+Expect of checkbox expect dot checkbox dot to be checked done.
+
+So now if whichever label you have given here, this will match with this label and only if it is matching
+
+then only it will grab the checkbox and select it.
+
+Otherwise no.
+
+Okay.
+
+And if you want to pass this input from the console, you can pass it.
+
+We have a method write input method in the Python.
+
+So we can also dynamically pass this value and accordingly appropriate checkbox will be selected using
+
+this logic.
+
+Okay yeah this is the user input.
+
+So you can also get this value from the user by writing input function in Python.
+
+We already seen that in the Python classes.
+
+Okay same thing.
+
+You can do it.
+
+So this logic will able to select whichever the checkbox you want based upon your choice based on the
+
+label or input value by choice.
+
+Okay, so we no need to hard code this value also.
+
+So whichever the label we are passing accordingly appropriate checkbox will be selected using this logic.
+
+Now I'm passing Friday here Friday.
+
+Let's go and see whether selecting Friday or not.
+
+So I'll just put some wait time after coming out from this.
+
+And if if for loop then you have to put this.
+
+Otherwise if you keep this inside the if for loop.
+
+It will repeat multiple times.
+
+Repeat and run it.
+
+Okay, so now it is started.
+
+I have given Friday so now you can see Friday is got successfully selected.
+
+Similarly, whichever value we have input we have given input accordingly.
+
+It will go and select the value from the check boxes okay.
+
+So these are the different scenarios you need to aware of it guys got the list.
+
+Collection is most important whenever you are working with multiple elements and especially here.
+
+So when I use CSS or XPath also you can use it CSS and XPath.
+
+Also you can use it.
+
+But the problem is when I use CSS and XPath the group of elements will be not written in the form of
+
+list.
+
+Actually, the group of elements will not be written as a form of list.
+
+So then you can if you.
+
+If they are not returning as a list collection, then you cannot add these expectations actually, because
+
+expectations works in Python only on the elements, not on the values, not on the text.
+
+But if you use CSS and XPath, again you need to grab the text content.
+
+Yeah, all text content, but expectations won't work on the text content.
+
+That's the reason at the beginning I've told you that all assertions provided in Python works only on
+
+the elements and not the text values.
+
+So that is the reason we need to choose this particular approach.
+
+Okay, but if I if it is CSS, XPath is supported.
+
+But the expectations or assertions we cannot prove properly.
+
+That's the problem.
+
+But since selenium there is no problem actually because by default it will return array.
+
+So find element.
+
+Find elements we can use find elements.
+
+We can use selenium.
+
+So that is actually return a list actually array list.
+
+So in that case we don't have such problem.
+
+But here this method.
+
+Whatever I'm using, uh, CSS or XPath locator method, we are using right page dot locator method.
+
+So that won't return the array list.
+
+Actually that's the problem here okay.
+
+So go through this and practice all of them.
+
+And very important.
+
+In the next class we will discuss about some more elements.
+
+And uh you can also do an assignment I'll give you based upon today's uh concept check input boxes radio
+
+buttons and check boxes.
+
+Okay.
+
+Let's go back to this page.
+
+And here you can find different, uh, elements.
+
+Name and password are the input elements.
+
+And you can see that there are different, uh, checkboxes are there.
+
+If I inspect these checkboxes you can see the input tag okay.
+
+Input tag is there.
+
+So you can just cross check whether you're able to grab this input tag using label or not.
+
+Because there is a BR is there.
+
+But still okay BR is fine.
+
+This is just a breaking but the label input is a part of, uh, same thing, actually.
+
+So this is the actual label?
+
+Yeah, I can see this is one label.
+
+This is another label.
+
+So the label contains the input here.
+
+Okay.
+
+So you can cross check again by using this label you are able to accept this input or not.
+
+So this is these two are the input elements.
+
+These are the checkboxes and these are the radio buttons.
+
+And you can leave these drop downs and other things I will discuss this later.
+
+You can just try these things.
+
+Okay.
+
+Just whatever the requirements have shown in the sessions try to fulfill those requirements for the
+
+checkboxes and also radio buttons.
+
+Okay.
+
+So I will put this in the chat box.
+
+I will also provide the solution for this later.
+
+Uh you guys can go through and automate this okay.
+
+So that's all for today's class.
+
+We'll stop it here and we will continue in the next class.
+
