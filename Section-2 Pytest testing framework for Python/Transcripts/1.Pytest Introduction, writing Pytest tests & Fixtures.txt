@@ -1,0 +1,2909 @@
+Okay.
+
+So from today we're going to start a Pi test framework.
+
+So today we will see the introduction.
+
+So we we will see few important concepts from playwright which are also useful in automation playwright
+
+automation.
+
+So today we'll see how we can install Pi test.
+
+And what is pi test actually what is the use of Pi test?
+
+What are the different features we will get from the Pi test and how we can install and how we can use,
+
+how to write the test cases using Pi test.
+
+We'll see some basic stuff for today's class.
+
+So first of all, Pi test is a built in framework for Python.
+
+Pi test is a built in framework for Python.
+
+Python is pi test is a framework which we can use certain features in automation.
+
+So pi test is provided certain number of features which are very very helpful in our automation.
+
+So we have testing for Java right.
+
+Similarly we also have a pi test for Python.
+
+So most of the pi Python users will prefer to use Pytest uh, as a built in framework, so means what?
+
+It will provide certain features for our automation, but only by using Pytest we cannot achieve, uh,
+
+we cannot implement the full fledged automation framework.
+
+Okay.
+
+Because we are going to implement hybrid framework in which the Pytest is also contributes, uh, certain
+
+features.
+
+So Pytest is a framework Python framework.
+
+We can simply say only specific to Python.
+
+Okay.
+
+Pytest is designed only specific to Python, nothing else.
+
+It won't work for any other tool like testing works for only Java.
+
+Similarly, Pytest is also works for only Python.
+
+It is a built in framework for Python and by which what we can do, we can achieve certain number of
+
+features in our automation.
+
+So what exactly the Pytest is provided?
+
+What are the main features is provided.
+
+So mainly it is provided something called fixtures concept.
+
+And today we will discuss more about fixtures.
+
+Basically fixtures are the reusable functions.
+
+Okay.
+
+So sometimes if you're automating multiple test cases, there will be some common functions which are
+
+required.
+
+So we can make them as a fixtures.
+
+We can create a common utilities and all in the form of fixtures.
+
+And by using this Py test we can also, uh, skip the tests.
+
+So suppose I have multiple test cases.
+
+Right?
+
+And every time I don't want execute all the tests.
+
+So fewer number of tests I want execute.
+
+So we can also skip the test.
+
+Depends upon your requirement.
+
+And we can also ordering the test.
+
+Ordering means what in whichever order you want to run our test case we can control the order.
+
+And we can also do the grouping concept group.
+
+The test means what?
+
+We can group the similar type of tests like we can.
+
+We can group like sanity test or regression test, functional test, UI test.
+
+So we can group them into multiple categories.
+
+And whenever we want to execute only specific group of test, we will able to execute it.
+
+And apart from this, which is also provided something called parallel testing, which is also very
+
+important feature.
+
+So parallel testing is also provided by the Bite test.
+
+Okay.
+
+So we will see all the features uh, in today's class and upcoming sessions.
+
+Mainly these are the features even in the playwright also follow the same concepts.
+
+Playwright itself is implemented their own plugin called on top of pie test itself.
+
+So that's the reason we are going to learn pie test features before starting playwright, so that you
+
+will be able to understand playwright very clearly.
+
+So once you have knowledge on on pie test okay, so these are the few features supported by pie test.
+
+So by using this pie test framework, uh in our automation we will able to achieve all these features
+
+almost in every automation tool.
+
+Uh, even if you go with selenium or any other tool these features are mandatory.
+
+So very important features okay.
+
+Now we'll see how we can install Pytest.
+
+So to install Pytest we need to just simple.
+
+We need to give one simple command in the command prompt.
+
+We no need to download any software.
+
+We don't have any UI kind of thing.
+
+Simple one single command we have to give in terminal, which is by using pip command we have to give
+
+pip is a command pip install pip test.
+
+So if I just run this command in the console or terminal any terminal this will start installing Pytest.
+
+But what is a prerequisite for this is first we need to have a python.
+
+So once we have installed Python then only we will able to install Pytest.
+
+So Pytest is a plugin available for Python.
+
+Okay, so can we do automation only with.
+
+Yes.
+
+Normally py test is used by the developer for unit testing.
+
+Okay.
+
+So py test is used for testing purpose only not for development.
+
+So normally the developers will do unit test cases.
+
+They will implement unit test cases using py test like a testing okay, because it is having a number
+
+of features which are also very helpful for our automation functional automation.
+
+We are incorporating this tool or incorporating this plugin in our automation.
+
+That's the main purpose.
+
+Okay.
+
+Even if you don't have a playwright, still we can use Pytest for writing the test today itself.
+
+I will show you how to write the test.
+
+Still, we have not installed any playwright.
+
+We don't have any playwright configuration so far.
+
+Right?
+
+In the coming sessions I will show you how to install playwright on top of Pytest.
+
+So we are just going to install only Pytest.
+
+Today I will show you some tests how to create the test using Pytest.
+
+We will see how to run it and some more additional options.
+
+And after that, uh, in the coming sessions we will start working with the playwright along with the
+
+Pytest.
+
+Even in the Mac.
+
+Also, this is the same command you have to execute pip install, pip test, same command you have to
+
+execute on the Mac.
+
+Also, you need to open the terminal and run the command.
+
+Even you don't need to open the terminal itself.
+
+You can because our PyCharm is having inbuilt terminal.
+
+So we can just run this command inside the inbuilt terminal.
+
+So I'll show you just pip install py test.
+
+So if you want to install any plugins on top of Python we use one command called pip.
+
+This is a again package comes along with Python okay.
+
+For example, if you install Node.js you will get npm okay.
+
+Similarly, if you install Java you will get a JVM Java C.
+
+So right.
+
+Similarly, if you install Python by default you will get a pip.
+
+So by using this pip, we can install any other plugins which are developed on top of Python.
+
+So pip test is a plugin available as a plugin for Python.
+
+So to install this pip test plugin we need to use this command in future uh to perform ordering a test
+
+or grouping test parallel execution.
+
+We need to also add some more additional add ons, some more additional plugins, and to install those
+
+plugins.
+
+Also, we will try to use pip install itself.
+
+Okay, now let us run this command in the terminal inbuilt terminal inside the PyCharm.
+
+Just directly go to PyCharm and you can run the command directly in the command prompt.
+
+Also there is nothing wrong in this.
+
+Open the command prompt like this windows command prompt.
+
+We just type cmd.
+
+You will get a command prompt right.
+
+So here you can run this command like this.
+
+Or you can open the inbuilt terminal here you can see in the below in the left side you can see some
+
+options.
+
+Here you can see Python console Python packages services terminal.
+
+So you can open this.
+
+It will open the windows PowerShell even in the MacBook.
+
+Also you can open the same thing same terminal here.
+
+Just you need to enter this command pip install pi test.
+
+So once enter this command it will start installing Pi test plugins.
+
+Okay, now it is done.
+
+So it is successfully downloaded.
+
+By default it is downloading the latest version and you can successfully enter.
+
+This is the latest version.
+
+As of now we have eight four, two is the latest version.
+
+Again, if you want to uninstall again same command pip uninstall PyTorch.
+
+Suppose tomorrow if you get any new version, you can simply uninstall old version and install the newer
+
+version.
+
+And if you want to, uh, specifically say the version number, you can specify the version number.
+
+For example, let's say 8.4.2, something like this version number.
+
+Also, you can specify if I don't specify anything.
+
+By default the latest version of Pytest will be installed.
+
+So this is how successfully installed pip test.
+
+So once we have installed Pip test now we are ready to use pip test framework in Python.
+
+So let's go and clear this terminal and you can close this terminal.
+
+So once you have installed you can just close the it's a simple thing.
+
+Please focus on this.
+
+When I am saying something don't think anything or don't focus on any other thing.
+
+Simple command I have executed pip install pi test simple.
+
+If I run this command, pip test will be installed and if you want uninstall same command installed
+
+install you simply say uninstall.
+
+That's it.
+
+Okay, if I say install, the pip test will be installed.
+
+If I say uninstall, pip test will be uninstalled.
+
+Okay, only same command install and install.
+
+That's it.
+
+Pip install pip test.
+
+Pip uninstall pip test.
+
+These are the only two commands I will write it here.
+
+You can check it pip uninstall pi test.
+
+Okay, so these are the two commands.
+
+So you have to listen very carefully guys I don't repeat again and again multiple times already.
+
+I'm repeating many times.
+
+So please listen carefully.
+
+I have already told you this pip install pip test will be installed.
+
+Pi test and uninstall will uninstall the pip test.
+
+Okay, so now we are ready to use pip test framework.
+
+So we can just close this terminal and go and create same project.
+
+We can still work on it because Pytest just is an additional plugin which you have installed on top
+
+of Python.
+
+That is the only thing.
+
+Okay, now let's go and create new folder for today's class.
+
+I'll say day 16.
+
+So from day 16 we are starting Pytest.
+
+So let's say day 16 okay, so before starting Pytest and before writing the tests in the pytest, we
+
+need to understand few important things.
+
+So we have seen how to install Pytest.
+
+Right.
+
+So the naming conventions are very very important guys.
+
+So Pytest will strictly follow the naming conventions.
+
+Okay.
+
+But once you write a Python program and execution, the naming convention is not mandatory.
+
+That is up to you whether you should follow or not.
+
+But once we start working with the Pytest, naming conventions are very, very important.
+
+So let me show you what are the naming conventions we have to follow in Pytest because Pytest will understand
+
+the classes, module names and test function by using certain keywords.
+
+So I'll put those things here.
+
+Listen carefully.
+
+So naming conventions.
+
+Naming conventions are very important in PyCharm.
+
+Okay.
+
+The first thing is module names.
+
+So whenever you create a new file like this earlier we get we have given whichever way we want.
+
+But now from now onwards because we are working with Pytest, we have to strictly follow the naming
+
+conventions.
+
+So whenever you create a.py file.
+
+So normally what we will call it modules write all py files.py files also modules.
+
+So module module means what.py files.
+
+Module name should start with The test module name should start with the test keyword.
+
+Very very important okay.
+
+Module name should start with the test keyword.
+
+Module name should start with the test keyword.
+
+I'm writing in the double quotation so that you will have some examples.
+
+For example, I'm creating a new module how we can write test underscore example dot p y.
+
+This is the right convention.
+
+Or you can also write like this example underscore test dot p y.
+
+So in this particular module name either it should start with the test underscore or it should end with
+
+the underscore test.
+
+So both are correct.
+
+So this example is a just a given some name.
+
+Here you can give any name.
+
+But whatever name you have given to this module that name should start with test underscore.
+
+Or it should end with the underscore test.
+
+Both are allowed.
+
+This is the first rule.
+
+So from now onwards, whatever module we are going to create that should start with the test according
+
+to the Pi test rule.
+
+Otherwise it cannot recognize that as a module.
+
+Now the second rule class inside the module what we will create, what we can create inside the modules
+
+functions and classes.
+
+Functions and classes.
+
+But most of the times in our automation framework we never follow the classes concept.
+
+We will just follow the generic functions methodology.
+
+In case if you want to follow the classes, if you want to create any class inside the module, the
+
+class name should also start with test.
+
+Class name should start with test.
+
+Okay.
+
+So example.
+
+Test class something like this.
+
+You should not say my class and your class should start with the test keyword.
+
+So class name is.
+
+Also start with the test and don't give any underscores and everything.
+
+Normally class doesn't have an underscore.
+
+So module we have covered class we have covered.
+
+So what is the next element which we have in the module.
+
+Next element functions.
+
+If I don't use any class what we can do functions right.
+
+So the functions or test functions in Python in py test we call them as a test function.
+
+So test function name should start with again test underscore even the function name in.
+
+In py test we call it as a test function normal function only.
+
+But we test.
+
+We call it as a test function okay.
+
+So.
+
+So the function name function name should start with test underscore.
+
+Test underscore.
+
+So what is an example.
+
+I'll put this okay example for this is.
+
+So test underscore you can give whatever name you want.
+
+I'll say test underscore uh example and then bracket.
+
+This is the function.
+
+And again def keyword.
+
+We will anyway use it whenever you create a new function def keyword is mandatory.
+
+Okay.
+
+So this is how we need to create.
+
+So these are the three naming conventions we have to follow guys okay.
+
+First thing module names should start with test underscore or should end with underscore.
+
+Test class name also should start with the test and test function.
+
+Whatever we included inside the class inside the module also start with the test underscore okay these
+
+are the three rules we need to follow because pi test will identify the module with the test.
+
+If I put only test, then only by test will consider that as a test.
+
+Otherwise it won't consider that as a test.
+
+Okay.
+
+Now, by following these rules, let us start creating a few important tests.
+
+Test means still am not starting any playwright coding here.
+
+I'm just giving simple examples.
+
+And later on we will start writing actual code after 1 or 2 sessions.
+
+And meanwhile we will try to understand the Pi test features.
+
+Let us focus only on the Pi test features.
+
+Even though I'm not writing a real test case, but still you will able to understand how to write the
+
+test, how to execute, what are the options we can provide all these things?
+
+Okay, so these are the naming conventions.
+
+Now let us go back to the PyCharm.
+
+And I'm going to create first example.
+
+So I'm going to create a new module Pi test is a part of p e w.
+
+Don't know what is p w.
+
+And not sure.
+
+Okay.
+
+So let's create a new module.
+
+No no no.
+
+Py test is not part of playwright.
+
+So playwright is provided some kind of fixtures on top of py test.
+
+Okay.
+
+Playwright.
+
+At the time of implementing the playwright stuff they have make use of py test.
+
+Okay so that's the reason we are learning py test before starting the playwright.
+
+So we understand the py test features, then you will able to easily understand the py test test cases
+
+easily.
+
+Okay.
+
+All right.
+
+So now let me create a new first test.
+
+I will answer all the question at the end of the session.
+
+Guys first listen carefully okay.
+
+Now I'm creating my first test case in py test.
+
+Now we need to follow the naming conventions.
+
+So I'm giving test underscore.
+
+This is the module name right.
+
+So the module name should start with what test underscore I say some demos test underscore demo.
+
+So this is my module name.
+
+or we can consider this a test case name.
+
+Also test underscore normally or how we will write a test inside the module.
+
+We will include multiple test cases in the form of test functions okay.
+
+So inside this module I'm going to write a few tests okay.
+
+So before writing the test we have to import py test module okay.
+
+We have to import the py test module before start writing the any py test test cases.
+
+This is mandatory.
+
+We need to import py test.
+
+Now I'm creating few test methods here or test functions.
+
+Every function is a test.
+
+Every function is considered as a test.
+
+Normally.
+
+How to create a function in the python using def keyword.
+
+Right?
+
+So let's say def I can say my test.
+
+And inside this you can simply write a automation code I can normally print.
+
+I say this is This is my test.
+
+Normally this is a normal function.
+
+This is a normal Python function, right?
+
+But to make this function as a test function.
+
+So can we execute this function now directly.
+
+Can we execute like this.
+
+Can we execute this function directly.
+
+No.
+
+Right.
+
+If you want to execute this function we need to call the function how to call the function.
+
+I can say my test.
+
+So when you run this then only you will see the output here.
+
+Uh okay.
+
+So we already have installed PyCharm PyCharm.
+
+So this won't work.
+
+So in py test everything is a test method.
+
+So if I write like this this is a normal function.
+
+To make this function test function we need to definitely add test underscore.
+
+If I don't add this keyword it will throw an error.
+
+In normal Python this is allowed, and we can also call this function by specifying the function name
+
+like this.
+
+But here because we have already imported pytest.
+
+We are already.
+
+Uh.
+
+If I run this, this will throw an error.
+
+You can see launching Pytest with argument.
+
+Now, this test is.
+
+This file is running through Pytest.
+
+So pytest why it is giving an error here is because it is saying no test were found.
+
+Means Pytest is expecting this should be a test function, not a normal function.
+
+So that is the reason we have to specify test underscore and we no need to call the function Pytest
+
+itself will execute this function directly.
+
+Okay, so this is my first test function.
+
+Normally inside this body we will write an automation script okay.
+
+So let me give a different name.
+
+Let's say test underscore one.
+
+This is my test one.
+
+This is my test one.
+
+Similarly I want to run one more test function.
+
+Let's say def test two.
+
+This is another test function.
+
+Now I'm writing simple message inside this.
+
+This is my test two.
+
+So we will implement the automation code later once we start learning by test.
+
+Sorry.
+
+Playwright okay, till then I will just put only simple messages inside the test functions.
+
+Now this is my another test function.
+
+Now I'm creating another test function.
+
+Let's call it as a function name.
+
+So should be different okay.
+
+Should not give same name three.
+
+This is my test three.
+
+Now three test functions I have created in this one single module.
+
+Now observe carefully.
+
+Whenever you write these tests individually, you will get the run button here.
+
+For individual test functions you will see run buttons here.
+
+Previously we don't see this, but now we don't.
+
+We can see this because by test is identified this as a test function.
+
+Now how many tests are created inside this module?
+
+Now totally three tests have been created.
+
+Now we need to run these three tests to run these three tests.
+
+How we can run it.
+
+There are multiple ways.
+
+One approach is we can directly right click here and run Python test.
+
+So you can use this option.
+
+And this will run all three tests.
+
+We don't need to call this function like a normal function because for now these are the test functions
+
+not a normal Python functions.
+
+If it is a normal Python function we need to explicitly call the function.
+
+Otherwise it won't be called.
+
+But here these functions are py test test functions.
+
+So that is the reason we can directly run these functions.
+
+And you will see the output in the bottom here.
+
+You can see this collected three items.
+
+Collected three items means what three items in the sense what three tests.
+
+And you can see the first one.
+
+This is my first test one.
+
+Test two.
+
+Test three.
+
+By default it is passed because we haven't put any validation or we haven't put any assertion so far.
+
+So by default, all test methods are got executed and passed.
+
+You can simply say three passed.
+
+But if I look at this output can we see the print statements.
+
+So we have printed something inside each and every method.
+
+Right.
+
+But are we able to see here?
+
+Nowhere.
+
+It is not able to display any print statements.
+
+So if you run the test like this it will just executed all three tests, functional tests.
+
+But it is not giving any output.
+
+So by default py test will not display the print outputs.
+
+It won't print any outputs in the console window.
+
+It will just return only passed or failed.
+
+It will just return.
+
+Only passed or failed.
+
+Other than this, it won't print anything in the console.
+
+That's the default behavior of the py test.
+
+But I still want to see this print statements in my console window.
+
+So in that case what you can do is let me just exit from this.
+
+These are the test results.
+
+So to do this, what we need to do is if I run this directly, even if you want to run a specific function,
+
+let's say I want to only only one test.
+
+So you can click on this run button run test C run Python test.
+
+So only one is run here.
+
+Now we can see collected only one item.
+
+And you can run all the test functions at one shot by right click and run option.
+
+Or you can run individual functions by clicking on this button.
+
+These are the UI options okay.
+
+And there is another option to run the test functions through command line.
+
+Most of the times we prefer that.
+
+So let's see how we can run this test through command line.
+
+And also what is the problem if you run this test through the UI part?
+
+If I run this, you will able to see the results of those methods, but you are not able to see the
+
+print output from the print functions.
+
+Right?
+
+Print is not displaying here Even if you run the specific function.
+
+Also, you will not able to see any printer statement inside the output.
+
+But still I want to see this print messages in my console window.
+
+Then what you need to do.
+
+First you need to go to the terminal.
+
+From the terminal you should run the test.
+
+There are certain commands I'll show you.
+
+So now currently we are in the project directory and here you need to give one command called Py.test.
+
+Py.test.
+
+And just specify the name.
+
+So where are we now under day 16.
+
+So specify the folder name.
+
+Day 16 slash.
+
+And what's the module name here.
+
+Test underscore demos.
+
+test_demos.py.
+
+Again if you run only this particular command py test provide the path and specify the module name.
+
+And if you run this command this will also run all three functional tests.
+
+Now same output collected three items.
+
+And that's it.
+
+It is not giving anything.
+
+100% is not executed.
+
+Test, test.
+
+Test session starts and executed.
+
+That's it.
+
+Trees passed, but still we are not able to see the print messages.
+
+So to see the print messages, simply same command.
+
+We have to run.
+
+But we need to pass one parameter called hyphen.
+
+Yes.
+
+Hyphen.
+
+Yes.
+
+So when you pass hyphen yes what this option will do.
+
+This option will print all the print messages also inside the console window.
+
+But if you run only this one you will just see only passed or failed.
+
+You won't see the print outputs in the console window.
+
+So now when I run this now this time just observe.
+
+Three items are collected.
+
+Now you can see this.
+
+This is the message from the test one.
+
+This is a message from the test two.
+
+This is the message from the test three and three got passed by default.
+
+So what is an advantage of using this hyphen?
+
+It will display the print output inside the output window.
+
+Okay.
+
+This is an advantage.
+
+Now suppose I want to run specific function.
+
+Test specific test function.
+
+If you want to run all the functions you need to specify the module name directly.
+
+Test underscore demos dot p y hyphen s.
+
+This will run all the function tests or test functions inside this module.
+
+But I want to run specific test function.
+
+I want to run a specific test function.
+
+So then what we can do you should specify inside this module colon colon.
+
+You should not provide the path.
+
+Why.
+
+Because here we provided the path.
+
+Why.
+
+Because the module is created inside the day 16 folder or directory.
+
+But the functions or test functions are created inside the test underscore demos module.
+
+So to refer these functions or test functions we should specify colon colon and then specify the function
+
+name.
+
+Let's say I want to run only test one.
+
+I can say test underscore one.
+
+That's it.
+
+Hyphen S is common.
+
+When I run this you will able to see only one item is got collected.
+
+That is test one only test one is got executed.
+
+Okay, now there is one more option.
+
+Apart from this as we can also provide v.
+
+So v representing the verbose mode means it will also show the detailed information.
+
+Like when you run the any test function, it will show you more detailed information about the test
+
+along with hyphens.
+
+You can also specify hyphen v.
+
+Now when I run this, just observe carefully.
+
+You can see we have executed only test one, so one item is got collected.
+
+What is that?
+
+This is the test we have executed and you can also see past this individual test is got passed.
+
+So the more information is displayed.
+
+Suppose I want to run all the test functions again one more time and remove this.
+
+Specify only module name now iPhone X, iPhone V now observe each individual test is got passed.
+
+This is the additional information it is shown now.
+
+And also collectively three got passed.
+
+So these are the commands we are going to use or we can use to run this particular test.
+
+So later I will provide the notes in detail.
+
+So don't worry about it okay.
+
+Understood everyone.
+
+So this is how we can run.
+
+I will also put the run commands here.
+
+The bottom of the test.
+
+You guys can refer later.
+
+Okay so I put all the commands here.
+
+So to run all the tests in the module by test, test demos.py.
+
+And if you want to see the print statements also from the test you should specify furnace.
+
+And if you want to see the detail information individual test is passed or not.
+
+Then you can additionally pass iPhone siphon, and these three commands will run all the test functions
+
+inside the module.
+
+But if you want to run individual test function inside the module, then you have to say colon colon
+
+test function name and then you can provide the options.
+
+Similarly test function another test function.
+
+So this is nothing but what you can see all the print outputs live in the console while the test runs.
+
+And hyphen V is nothing but what it runs.
+
+The test in the verbose mode shows detailed test execution information.
+
+So most of the times we will try to prefer these two options when you run it.
+
+So this is how we can run through command prompt.
+
+Okay, so what is an advantage of running Command Prompt?
+
+We can also run the test from here right.
+
+Like this.
+
+We can write like this.
+
+We can run like this or we can run individual test like this.
+
+Then what is an advantage of using command prompt?
+
+Because in the command prompt we can provide more number of options like this Okay, now this is my
+
+first example how we can create a module and how we can create a test function.
+
+Every function is representing one test.
+
+Every function is representing one test.
+
+Similarly three test functions we have created three test functions we have created.
+
+And to run these three test functions we have a multiple approaches.
+
+One is through UI options we can run them or through commands.
+
+Also we can run them.
+
+Okay.
+
+So this is how we can create a few tests.
+
+Now let me show you few more important things.
+
+So here did we use any class concept.
+
+Class concept.
+
+No we just used only functional programming part.
+
+So just we created a few functions test functions and we just executed them.
+
+And we can also create this test functions using class.
+
+That is another approach actually.
+
+But we don't prefer throughout our playwright automation.
+
+So I'm just giving for your understanding purpose.
+
+We are not going to use this approach.
+
+So if you want to create this test functions inside the class.
+
+What we can do.
+
+Let me just comment this and just create a class.
+
+Now what is the name of the class?
+
+What is the naming convention we have to follow?
+
+What's the naming convention?
+
+Should start with the test.
+
+So I'm just giving let's say test class.
+
+And inside the class I will just keep this test functions.
+
+And whenever you create any function inside the class again the same format we have to specify it should
+
+start with the test.
+
+But in addition if you create a functions without a class, self is not needed.
+
+But if I create a functions inside the class you must pass self keyword okay, you must pass self keyword.
+
+This is mandatory rule in object oriented programming.
+
+Right now you can see one test class contains a three test functions or test methods.
+
+Now without class, we just call them as a test functions.
+
+But now we call them as a test methods.
+
+And again we can also run the same test method by using the same commands.
+
+There is no difference.
+
+And you can also directly run by using these options.
+
+And you can directly run the class.
+
+Also, if I run the class here, from here all test methods will execute.
+
+Here we no need to create any object.
+
+We no need to call any functions.
+
+Nothing in test.
+
+We never follow any such type of approaches.
+
+We just directly run the class.
+
+Or if we want to run individual test methods, you can just use these options to run it or you can run
+
+through command prompt.
+
+Also, let me open the command prompt and see the same command you can run.
+
+So same command I'm using one more time so you can see uh we need to first go to the location.
+
+So pi test.
+
+Uh, day 16 inside the day 16 test underscore demos dot pi.
+
+So same command.
+
+This will execute all the test methods inside the class by default.
+
+So when I run this now you can see three items are collected got executed.
+
+And again same options we can provide hyphen hyphen V same output you will get.
+
+So this is one more type of approach.
+
+So without using class we can directly define the test functions.
+
+And by using class also we can create the test methods.
+
+So here we call them as a test functions.
+
+Here we call them as a test methods.
+
+But throughout our playwright automation we follow the functional part because again their own documentation
+
+also they follow the same functional approach.
+
+They don't they won't follow the object oriented approach in the playwright automation.
+
+So you can simply ignore this approach for now.
+
+Okay, but people who are working with selenium along with the Python, mostly they prefer the class
+
+concept.
+
+But here we are not going to prefer this.
+
+We are going to prefer functional programming.
+
+All tests we will write in in the form of functional tests or test functions.
+
+Okay, so this is a first example.
+
+So far everything is clear.
+
+Everyone till here.
+
+Don't go beyond this topic and if you have anything related to this one, ask me now how to create a
+
+module.
+
+How to create a simple test functions I have shown you the very basic.
+
+Now slowly we will try to implement other functionalities or other features from the test.
+
+Okay, so run with the play button generates a commands.
+
+Yes they are.
+
+By default it is generated okay.
+
+So for example uh let me just enable this.
+
+See I'm running the this particular test function And see in the console window if I look at this console
+
+window also, this is a command which is given.
+
+See this.
+
+This is the one launching with pi test.
+
+Pi test will take care about all the commands internally.
+
+It will run actually that command we are not able to see here, but internally it is trying to execute.
+
+You can see this day 16 test demo test one it is taken that actually.
+
+So these things automatically taken by the Pi test command.
+
+If I run through UI you will get all the paths and everything.
+
+But exactly you don't get that command here.
+
+So if you want to run only two functions then we have to apply the skipping function.
+
+So there is another features we have seen.
+
+Right.
+
+So skipping ordering grouping.
+
+So in the grouping concept I will explain that part okay.
+
+So if you have a ten test or ten test functions I want execute only few test functions based upon my
+
+choice or randomly or sequentially.
+
+So that will be covered as part of grouping concept.
+
+Okay.
+
+We will discuss in future.
+
+Right.
+
+So now let me move on to the few more features.
+
+So we have seen the basic how to create a module, how to create a test functions and how to execute
+
+through UI through commands.
+
+Now I'm introducing a new feature called fixtures.
+
+This is very very important feature from Py.test fixtures.
+
+Okay.
+
+Let us try to understand what is fixture and how to use it.
+
+Fixture is simple, fixture is a function.
+
+Or we can say reusable function fixture is a reusable function.
+
+Simple definition.
+
+I'll create and explain something else.
+
+So what I can do is I'll copy the same file one more time, and I'll try to rename this as a test.
+
+Demos underscore fixtures dot p y.
+
+So let us have the same thing and I'll try to remove this also.
+
+Now.
+
+So what is the picture and how we can use pictures in, uh, by test.
+
+So picture is nothing but a reusable function.
+
+Remember this.
+
+Okay.
+
+So what is a picture?
+
+Picture is nothing but a simple reusable function.
+
+It is not a test function.
+
+Remember, it is just a normal reusable function.
+
+It is not a test function.
+
+So what is the difference between normal function and test function?
+
+So normal function name can be anything, but if it is a test function that name should start with the
+
+test underscore okay.
+
+You can easily recognize whether it is a normal function or test function.
+
+So picture is not a test function.
+
+It is a normal reusable function.
+
+When I say it is a normal function, can we give any name?
+
+Right?
+
+We can give any name to the picture.
+
+Normal names are allowed.
+
+We no need to put test underscore.
+
+But again if you put test underscore that will be test function.
+
+So here the fixture is a reusable function.
+
+Reusable a function.
+
+So what is the use of fixture?
+
+What is the use of creating the reusable function?
+
+We can reuse it multiple times.
+
+Let us say I want to execute these three test functions.
+
+But before executing these three test functions or before execute each and every test functions, I
+
+want to do certain task.
+
+For example, when I run my test one.
+
+Before that I want to do some setup like launching my browser or opening an application a URL in the
+
+browser.
+
+They are prerequisite, right?
+
+So before executing every test function, I want to do some setup kind of thing.
+
+Okay.
+
+So for that what I will do is I will write a reusable function here I will write a reusable function.
+
+So let's say def setup.
+
+This is my function normal function and inside this normally we will write a setup or environment related
+
+stuff like creating the browser instances or creating the launching the browser, opening the URL.
+
+Okay, those type of things we will include in the setup.
+
+So before running the test functions these are the prerequisites okay.
+
+So inside this I'm simply writing message called.
+
+This is setting up the browser.
+
+Or you can say setup browser.
+
+I'm writing a simple message just for our understanding purpose.
+
+Now my requirement is I want to execute this setup function for every test function, because before
+
+executing my test one, I want to run this setup or before executing my test to again, I want to run
+
+my setup before executing the test three again, I want to run the setup.
+
+Okay, so then how we can do that?
+
+So we can make this as a reusable.
+
+We can make this function as a fixture.
+
+We can make that function as a fixture.
+
+So then we can make it happen.
+
+So how we can make this function as a fixture.
+
+Simply we can add one annotation called at the rate pi test dot fixture okay.
+
+And here the bracket is optional at the rate pi test dot fixture.
+
+So whenever you specify this annotation this method or this function becomes a reusable function or
+
+this is a fixture function okay.
+
+But if you want to run this function okay we have added this function.
+
+Now observe this I'm running the whole test.
+
+See all three tests got executed.
+
+But this function is not executed anymore.
+
+So you can see this.
+
+Or else let me show through command prompt so that we can see the clear output.
+
+Go to the command prompt.
+
+I'm running this command test underscore demos underscore fixtures dot p y I hyphen.
+
+We also I'm keeping here.
+
+Now if I look at this output all three test functions are executed.
+
+We got the print output from the print statements.
+
+But the setup function is not executed.
+
+Even though we created this setup function fixture is not executed.
+
+But my requirement is what I want to execute this function or fixture before every test function.
+
+So to make it happen, we need to pass this function as a parameter.
+
+Then only it will execute.
+
+Otherwise not now I'm passing setup here.
+
+So whatever fixture method I created I'm giving this name to the test one.
+
+So now what will happen before executing the test one.
+
+First it will check fixture is there or not and the fixture will be executed.
+
+And then this test one will be executed.
+
+So now Our setup will be executed for test one, but not the rest of the two.
+
+And if you want execute the setup method for these two functions also, then you need to also pass setup
+
+method for every test function, whichever you need.
+
+Like this.
+
+So now the setup function which is a fixture basically execute before starting every test function.
+
+Now when I run this again go to terminal run the command.
+
+Same command.
+
+Now observe the output.
+
+See this setup browser.
+
+This is my test one.
+
+Again setup browser.
+
+This is my test two.
+
+Again.
+
+Setup browser.
+
+This is my test three.
+
+So what we have to understand based on this the fixture whatever we created it is a reusable function.
+
+And only by creating won't work.
+
+We need to specify that fixture name inside the function as a parameter, then only this function will
+
+be executed before executing every test function, otherwise won't be executed.
+
+Okay, so this is how we need to create a fixture.
+
+What is a fixture?
+
+The basic understanding I will show you many number of example.
+
+Don't worry, have some patience.
+
+I've just created a simple fixture is a reusable function and if I look at the name also it should not
+
+put test here.
+
+Okay?
+
+Because this is a fixture function which we can call before every test function.
+
+Not mandatory okay.
+
+Even though if you're not I'm not called here and here, then what will happen?
+
+The setup function will execute only once for test one.
+
+Test function and rest of the these two won't be executed.
+
+Now when I run this again, go to Command prompt and run this and see see setup browser is executed
+
+only once for test one, but for test two test it is not executed.
+
+Why?
+
+Because we have not passed any fixture parameter here.
+
+Now we need to pass it.
+
+Otherwise it won't be executed.
+
+So now when I run this, it will fixture function will run three times because we have a three test
+
+function.
+
+So this is setup browser.
+
+Then test one, test two and setup browser.
+
+Test two got executed again.
+
+Setup browser test three got executed.
+
+So this is how we can create a fixtures.
+
+We can simply create a fixtures and fixture is what it is a reusable function, reusable function which
+
+we can use it before executing any test function.
+
+Okay now so let me show you something.
+
+Fixture function can also have a scope Fixture function.
+
+Inside the fixture function, we can also specify the scope.
+
+What is a scope?
+
+So where you want to run this, you want to run this within the module.
+
+Or you want to run this within the class.
+
+Or you want to run this within a session.
+
+Or there are four scopes within a function module class and a session for different type of scopes are
+
+there.
+
+Okay, I'll tell you how we can do this.
+
+So what I'll do is I will create another example for demonstrating the scope.
+
+So instead of fixtures uh I will name it as underscore scope.
+
+This is another file I have created.
+
+Now let us explore here what is a scope now.
+
+So as of now this function is a function scope.
+
+By default it is a scope is function.
+
+There are three different type of scopes are there.
+
+I will put here.
+
+You can refer this later.
+
+So where we can provide this scope here is in the setup function here.
+
+So whichever fixture function you created where you can specify the scope let's say scope equal to function
+
+like this.
+
+So even though if you don't specify the scope equal to function by default the fixture scope is a function.
+
+By default the fixture scope is a function.
+
+What does it mean?
+
+If the scope is equal to function, then this particular fixture we can access or we can execute only
+
+for functions.
+
+Test functions within the function means only test functions within the module itself.
+
+Only these test functions can access this particular fixture.
+
+If you specify scope equal to function okay, and this is the.
+
+By default there is another scope we have that is module Module scope.
+
+So module means what this particular function we can access.
+
+Or we can call throughout the module.
+
+Throughout the module means what module again contains three functions.
+
+If I have n number of functions, or if I have a class also inside the class.
+
+Also we can access.
+
+So there are multiple levels here.
+
+So one is called first.
+
+One is what module is a high level entity.
+
+Inside the module we have a class inside the classes.
+
+Actually we have a methods.
+
+And if you don't use a class concept then we have module and directly we have functions.
+
+Either we follow first one or second.
+
+Suppose if you are following this particular approach, if the scope equal to function, for example
+
+scope equal to function, then the scope of the fixture method is.
+
+Here class and methods.
+
+Both will be accessed.
+
+Suppose if you follow this one, then I say scope equal to module.
+
+Scope equal to module means what the module contains n number of classes n number of functions.
+
+So if I say scope equal module it is little bit higher level.
+
+So within the class within the methods everywhere we can call this particular fixture we can invoke
+
+this fixture.
+
+Suppose if the scope equal to class only within the class we can invoke this fixture.
+
+We can invoke the fixture only within the class.
+
+So there are multiple scopes and session means what?
+
+Sometimes we will run multiple modules as a group.
+
+Suppose I have three modules, and if you want to run all three modules at one shot, it is possible.
+
+So we have to keep them in one single package.
+
+And if you run that package, all three modules will be executed at once and every run considers one
+
+session.
+
+If you start run our module first time, it will create a session.
+
+So in that particular session we can invoke the setup method.
+
+But again one more time if you want to run this again another session will be created.
+
+So this particular call will be limited to that particular session.
+
+Okay.
+
+So most of the times we go with the function or module.
+
+These are very frequently we will use in automation.
+
+We won't prefer class and sessions.
+
+First very limited access is function means only within the module we can access because functions are
+
+also part of the module.
+
+The second level is module.
+
+Third level is a class.
+
+Next level is session.
+
+So these two we rarely we use.
+
+But the first two are mostly we use very popular use function and module scope.
+
+So I'll show you practical demo.
+
+So when I say scope equal to function then what happens.
+
+This function.
+
+This function we can invoke for every function within the module itself.
+
+Suppose if you have a module like this and I have a two different classes in that case class equal to
+
+collection of function which are called method.
+
+Yes, exactly.
+
+So what is class?
+
+Class contains a functions only if you put these functions inside the class we call them as methods.
+
+From the beginning we are talking the same thing.
+
+If you write the functions without class normal function, we call them as functions.
+
+If you put them inside the class, we call them as methods.
+
+So if you want to invoke this method within the functions, use a function scope.
+
+And this is the default.
+
+By default we don't need to specify itself.
+
+And if you want to access them inside the module then you can put the module then class and then session.
+
+These are the different scopes are there.
+
+Okay.
+
+So let me put scope equal to module.
+
+For example scope equal to module.
+
+And we can simply run it.
+
+I can just go back to the terminal and there is no difference.
+
+So this time test underscore underscore fixtures underscore scope.
+
+So by default all three test methods will be executed.
+
+Okay.
+
+So mostly function and module.
+
+Both are similar because we are just going with the functional programming.
+
+We are not going to use any class and anything.
+
+So that's the reason function scope or module scopes will go similar.
+
+Because even if you put function also here or module the behavior is same.
+
+But when you go with the class and object oriented approach then both are different because module contains
+
+the classes in that case.
+
+Okay.
+
+So we will see all this once we start our automation testing.
+
+Till then don't ask me any real time examples okay.
+
+Because we are just learning the concepts for now.
+
+Once we start automation with playwright, then you will see exact usage where exactly we use all these
+
+concepts once into automation.
+
+There you will see the real time examples.
+
+Till then, just focus only on the concept twice.
+
+Okay, so this is a scope.
+
+This is not much important.
+
+Only function and module focus only on the two scopes function or module okay and class and session.
+
+Also sometimes we will use it and I will show you that also in upcoming sessions once we uh progress
+
+okay.
+
+Module and function is same.
+
+Yeah.
+
+For now both are same because we are following the functional programming and functional programming.
+
+We are not going to use any class concept.
+
+So till then function and module is same for now okay.
+
+This is a scope.
+
+We can specify function as a scope class as a scope class module and session okay.
+
+So so far we have seen how to create a test functions, how to create a fixture, how to call the fixture.
+
+And sometimes the fixture can also written output.
+
+So for example, if I go back to the previous one, these are the three test functions we created here.
+
+These are three test functions we created.
+
+And this is a fixture.
+
+And if you want to run this fixture before this test function, we are just specifying the fixture name
+
+so that it is executing.
+
+But sometimes the fixture can also return some value which we can use inside the test function.
+
+Example.
+
+Let us say in the setup function I have configured some browser.
+
+It can be Chrome browser or Firefox or any browser.
+
+So when I call the setup method, this will return the browser instance to the test one.
+
+And the rest of the steps are automation script will be used the particular browser whatever the fixture
+
+method is returned.
+
+Suppose if you want to run this test, all the steps in Chrome browser setup method within the Internet
+
+browser.
+
+Or if you want to run this on the Firefox browser, then setup method will return the Firefox.
+
+So what is the job of setup?
+
+Method is a creating the browser instances most of the times.
+
+So when I call the fixture function not only executing something, it is can also return the value and
+
+the return value we can also use inside the function.
+
+Let us see that example how fixture can returns the value.
+
+So I'll just copy this one once again.
+
+Test demos pictures and.
+
+Test demos fixtures.
+
+Returns a value.
+
+Underscore returns.
+
+Okay now let us look at this.
+
+So these are the three test functions one fixture method three test functions one fixture method or
+
+fixture function.
+
+Now when I run this normally.
+
+What is happening?
+
+This particular fixture function is not returning anything for us.
+
+I'm just running this fixtures underscore returns.
+
+I'm just running this.
+
+It is not returning anything actually because we just put only print statement.
+
+So before running the test functions for each test function, the setup function is executed three times
+
+here one second, third time.
+
+Three times executed.
+
+But now I want to return some value from the fixture function.
+
+So I want to return some value from the fixture function.
+
+To return the some value from the fixture function, simply use a return statement here.
+
+Return.
+
+Let us say I'm putting some example.
+
+Let's say Chrome.
+
+I'm returning.
+
+So now this fixture function is also returning the output.
+
+But how to capture this output inside the test one.
+
+So for now I'm not using the setup method here.
+
+Here for example I'm just getting this.
+
+I'm executing this feature function only for test one, not for test one.
+
+Test three.
+
+So forget about these two for now.
+
+Only test one will be executed after setup method or before test one is got executed.
+
+Setup method will be triggered.
+
+But how to get this output inside this test one.
+
+So to get this output in this test one just nothing.
+
+We need to just specify the name of the fixture.
+
+We already specified it.
+
+So we already specified this right.
+
+So whatever the output this fixture function is returning, that output also will be saved inside this
+
+variable.
+
+Even the setup method here.
+
+Here the setup is working as a variable.
+
+Also two functionalities.
+
+One is for what it is trying to find the fixture.
+
+There is a linkage between this one and this one.
+
+So when you specify this it is trying to find the fixture.
+
+Second one is if the fixture is returning some value that is also holding inside the setup.
+
+So if I try to print that setup here, you will get the value which is written by the fixture.
+
+Okay, now let us run this once again.
+
+See this the first test one setup browser is got executed and this is my test one.
+
+Test one is got executed.
+
+Chrome is returned because the set we have printed Chrome here.
+
+So if I look at the test one we have printed return the chrome.
+
+But in the test one we printed the setup.
+
+Here I can put something.
+
+Let's say browser is.
+
+Browser is setup.
+
+I'm just putting like this.
+
+Now if I run this now you can see test one is got executed.
+
+Set up a browser and if test one is got executed and return, one is Chrome.
+
+So whatever the feature function is returning, we are capturing here and we are using inside the test
+
+and rest of the two test functions are not using picture because we are not passed a set of parameter
+
+here and here.
+
+So what we need to understand based on this picture, not only doing some task or not only printing
+
+something, it is also able to return the value and we can get that return value inside the test function.
+
+And we can do further operations or further action based on the value which is written by the picture
+
+function.
+
+Okay.
+
+Similarly, if you want to use this setup here, you can use for other test functions.
+
+But here we put the print statement here.
+
+Also we can put it here because setup whatever is return the value we will get in every function now.
+
+So again, go back and execute.
+
+It will return the same thing.
+
+Now we can see for every test function Chrome browser has got returned by the fixture function.
+
+Okay, so this is a concept of how fixture returns a value.
+
+Okay.
+
+Now so far we have seen how to create a test functions, how to create a fixture.
+
+And we also seen how to how the fixture will return the value.
+
+And if the fixture is return the value, how we can hold it in the test functions.
+
+Okay.
+
+Now in automation general scenario, the setup method will execute first and then we will execute the
+
+test functions.
+
+After completion of test functions, I want to Destroy the setup.
+
+For example, here I'm launching my browser.
+
+I'm setting up the browser.
+
+I'm opening my application.
+
+After running my test, I want to close my browser.
+
+I want to close my application.
+
+That is a exit criteria, right?
+
+This is the entry part and once the test is got executed, we need to exit from it.
+
+And where we will specify that.
+
+So here this particular feature is responsible for only executing before executing the functions.
+
+But after completion of the functions.
+
+Also I want to do something.
+
+Yeah.
+
+Tear down right before executing each and every function I'm invoking the fixture.
+
+But after completion of the function test function.
+
+Also, I want to do something for exiting right where you can specify that.
+
+So we have something called yield keyword.
+
+We no need to write a additional fixture for that same fixture we are going to refer, but we use something
+
+called yield keyword.
+
+I'll tell you how we can do this.
+
+So let's go and create another file.
+
+Okay.
+
+So let me take this one and let me make another copy.
+
+So test demos pictures I call it as a yield.
+
+How we can use this particular yield.
+
+Okay.
+
+Now the same thing I'm taking.
+
+Just observe carefully this one.
+
+So three test functions same.
+
+And we have also one setup function the test functions and one setup function.
+
+And what is the responsibility of this.
+
+It will set up the browser.
+
+And because we are passing the setup function in every test function obviously this will execute before
+
+starting every test function.
+
+So this is going to invoke for every test function right.
+
+But after completion of every test functions.
+
+I want to do some other activity.
+
+Then what you can do in the same fixture after doing the prerequisite, use one keyword called yield.
+
+After that, you can put whatever you want to do in exit criteria.
+
+Let's say here I'm closing my browser.
+
+I say close browser.
+
+Then what will happen?
+
+How it is going to execute?
+
+See, when I run the first test or test, one setup method will execute inside the setup method only
+
+this particular statement will execute.
+
+It won't execute the part which is after the yield only before the yield.
+
+Whatever we have specified, only that part will be executed.
+
+After that test, one will be executed.
+
+After completion of test one again, it will go back and execute the yield part.
+
+You understood my point.
+
+So this is a feature we will use for setup and exit for both.
+
+So this is the execution flow.
+
+So first it will start from here.
+
+Before starting this statement will execute.
+
+Print statement will execute from the setup.
+
+After the test one will execute.
+
+After that it will go here and yield part will execute.
+
+This is a bidirectional.
+
+So first before starting the function only this part will execute.
+
+After completion of the function yield part will be executed.
+
+Same thing will be continued for the rest of the functions.
+
+Rest of the test functions.
+
+So before starting the test to the print statement will execute from the setup method.
+
+After completion of the test to yield part will be executed.
+
+Similarly, before starting the test three print statement will execute.
+
+After completion of the test, three yield part will be executed.
+
+That means entry and exit both.
+
+We can specify in single feature.
+
+We no need to create a multiple fixtures.
+
+That is a concept here.
+
+In testing we don't have this feature, but here we have such type of feature.
+
+So we can also create a multiple fixtures.
+
+Normally if you have multiple fixtures we will keep them in the separate file.
+
+I'll come to that example.
+
+Also hold on for a few seconds.
+
+So here I'm talking about only one single fixture.
+
+We will deal with the multiple fixtures also.
+
+Okay see you understood my point here.
+
+Yield I'm discussing about yield what this point will do.
+
+What this particular keyword will do before executing this function.
+
+Setup function will execute.
+
+But after completion of the test function, yield part will execute.
+
+Okay, now I put setup for every test function.
+
+Now we'll see the execution part.
+
+I'm running this test demo fixture.
+
+Underscore yield pi hyphen hyphen.
+
+We now observe the output carefully here.
+
+Yes, this is an output can just look at this.
+
+Three items are collected.
+
+Now you can see the first test how it is executed.
+
+Set up browser.
+
+This is my test one and close browser is got executed.
+
+Perfect.
+
+Now again set up to a second.
+
+Uh, this is set up browser one more time.
+
+Second test and close browser again.
+
+Set up a browser.
+
+Third test and close browser.
+
+You understand the point.
+
+So how it is got executed.
+
+See the first part before the yield.
+
+Whatever is there that will be executed before every test function and the yield part will be executed
+
+after completion of every test function.
+
+Okay, setup means it is a entry and this is an exit for every test function.
+
+So this is how yield works.
+
+Okay.
+
+So yield is a one of the parameter.
+
+We will use it for exiting stuff.
+
+Okay.
+
+So now let us see how to work with the multiple fixtures or common fixtures across multiple functions.
+
+So far everything is clear.
+
+Can you please confirm in the chat box I'll show you how to write multiple fixtures and common fixtures.
+
+Don't do any practice now.
+
+Just listen.
+
+Okay, now let us work with the multiple module.
+
+So far how we have worked.
+
+We have taken only one single module.
+
+Contains multiple test functions and fixture.
+
+Only one fixture.
+
+Multiple test functions which are there in single module.
+
+Now I will show you a different scenario.
+
+Now let us do this exercise.
+
+I will create one package.
+
+So whenever you want to maintain multiple modules, multiple tests, most of the times we put them in
+
+one single package.
+
+So in my test package is acting as a test suite.
+
+Test suite is nothing but what contains the test cases.
+
+And here test suite is nothing but a package.
+
+And module contains one test case.
+
+Again, in the test case we have a test functions.
+
+Still, we can split them into multiple validations.
+
+So let me show you one analogy here.
+
+This is a practice I will create one package.
+
+Let's call it as a my pack.
+
+So inside this my pack I will create multiple modules.
+
+Let's say the first module is test underscore logins dot p y.
+
+And this module contains a multiple test functions.
+
+Multiple test functions.
+
+Another module test underscore let's say sign ups dot p y which contains again multiple test functions.
+
+Now in these two modules I will create inside one my one package.
+
+And every module contains some test functions.
+
+And these two modules are all the test functions from these two modules required a common fixture required
+
+a common fixture.
+
+Suppose if I create any fixture inside the first module, I can.
+
+I can access that fixture.
+
+I can invoke that fixture only within that module.
+
+Suppose if I create any fixture inside the sign ups, I can access or invoke that fixture only within
+
+the signup module.
+
+But my requirement is I will create one fixture that I want to invoke from any of this modules, or
+
+from the both the modules and whichever test functions we have.
+
+Okay, now let us see how we can create a common features required for multiple test functions from
+
+multiple modules.
+
+This is important scenario.
+
+If you understood this, it will be more clear.
+
+Now what I will do is I will create a new package inside the day 16 directory.
+
+We already know how to create a package, right?
+
+Python package and I call it as a my package.
+
+Now inside this my pack I am going to create a two modules.
+
+Creating first module python file.
+
+I call it as a test underscore logins dot p y test underscore logins.
+
+Inside this test underscore logins I will create few test methods.
+
+First I will import py test.
+
+This is mandatory if I don't import py test, your test functions won't be executed, won't be worked.
+
+So you need to.
+
+You must import this import by test.
+
+Now I'm creating few test functions.
+
+Def test underscore.
+
+I call it as a login by email.
+
+Login by email.
+
+Inside this I'm simply writing one print statement.
+
+And this is login by email test.
+
+And whenever you say test function we can also add some assertions.
+
+Assertion is nothing but a validation point.
+
+If the assertion passed, my test function will pass.
+
+If the assertion is got failed, my test function will fail.
+
+So here I'm just showing you a simple assertion.
+
+Don't worry about this.
+
+In the coming session, we will understand in detail about assertions in Py.test.
+
+If you want to add any assertion to the test function, we'll use one keyword called assert.
+
+Here we will put some comparison expected value and actually same or not.
+
+So simply I'm saying true.
+
+Equal to true.
+
+Will it return true or false?
+
+True or false?
+
+Will this assertion will pass or fail?
+
+Will be passed.
+
+Right.
+
+Because.
+
+True.
+
+Equal to true.
+
+Passed.
+
+I'm just along with the print statement.
+
+I'm also just adding the assertion.
+
+Nothing new.
+
+Okay, this is one test function.
+
+Similarly, I will also write one more test function.
+
+Test login by Facebook.
+
+Login by Facebook.
+
+This is login by Facebook test.
+
+Now again one more assertion.
+
+Also I'm adding one more test function.
+
+These are all login related test functions.
+
+Let us say login by phone, login by phone.
+
+And this is login by phone test.
+
+And again one more assertion.
+
+So now three test functions I have created inside the test underscore login okay.
+
+Can we run them.
+
+You can just simply run perfectly so you can see only one item has got collected.
+
+Why one item has got collected.
+
+We have written three test functions write test underscore test underscore login by email.
+
+Login by Facebook.
+
+Login by phone.
+
+So if you run this it should run all three test functions.
+
+But somehow it is taking only one.
+
+So let us run through command prompt and see.
+
+So go to the command prompt terminal and to run this what you need to do.
+
+First we need to go to day 16.
+
+Inside the day 16 we have a package also right.
+
+We have a package also.
+
+What is the package name?
+
+My pack.
+
+Package name.
+
+Also need to specify if you run through, uh, through package.
+
+Okay.
+
+My pack my pack.
+
+Slash and test underscore logins.
+
+Logins.
+
+Dot p y.
+
+Hyphen hyphen.
+
+Win.
+
+Okay.
+
+Now it is picked up three.
+
+Okay.
+
+Somehow the UI is having some issue.
+
+Let me run from here.
+
+Okay.
+
+So.
+
+Okay so here it is not taking.
+
+So if you want to run inside the inside the package we specify right.
+
+So you can just run the package directly.
+
+You can just right click on the package and run this package.
+
+And whatever modules we have inside the package all the modules by default will execute.
+
+So now it is collected all three.
+
+There is no formatting issue, but somehow the UI is not picking up all three.
+
+That's fine.
+
+So we have a three test functions which we created in one single module.
+
+Similarly, I will also create one more module Python file.
+
+I'll call it as a test underscore sign ups and inside the sign ups.
+
+Also I'll try to create three more test functions.
+
+Import py test and def.
+
+Okay same thing.
+
+So def go to sign ups and def test underscore sign up by email.
+
+And this is a function.
+
+And inside this I say print.
+
+This is sign up by email test.
+
+Also I'm adding one assertion here Asset.
+
+True.
+
+Equal to true.
+
+Later we will learn all these things.
+
+Okay.
+
+We are still in the beginning sessions.
+
+Don't worry about it.
+
+So this is a single function test function we created.
+
+Similarly I'm also going to create few more test functions inside the same module.
+
+So test and let's say sign up by Facebook.
+
+And this is Facebook.
+
+And this is sign up by let's call it as a phone.
+
+So this contains only sign up tests.
+
+Okay.
+
+Now I have a two modules.
+
+Test logins contains a three test functions.
+
+And test sign ups are also having three test functions.
+
+So let us run them and see.
+
+Yeah.
+
+Now three are picking up from the sign up okay perfectly fine.
+
+So now my requirement is.
+
+Suppose if I define a fixture let's say go to logins.
+
+I'm creating one fixture here.
+
+Let's say setup setup okay.
+
+And inside this I'm writing let's say setup environment for example let's say environment.
+
+So this is a setup method.
+
+How you can make this as a fixture at the rate pi test dot fixture.
+
+Right.
+
+So now this function is a fixture function.
+
+Now this particular fixture function I'll try to invoke from every test function.
+
+Let us specify the name here here and also here okay.
+
+Now this particular fixture function we can invoke only through this test functions within the same
+
+module.
+
+Can we access this fixture inside another module?
+
+Can we access it?
+
+No.
+
+So whatever fixture method we created or fixture function we created inside the module, this will be
+
+accessed only within the module.
+
+Okay.
+
+And if we want to reuse this for another module also I want to reuse this.
+
+No we cannot import this fixtures and all.
+
+Okay.
+
+We cannot import the fixtures and all.
+
+See if you want to reuse this fixture in another test function or another module then we have to make
+
+it common.
+
+So this fixture is a common fixture across multiple modules.
+
+Now here also in the signup module also I will specify setup and here setup and here setup.
+
+Okay now if I run this only signup it is giving an error because it is not able to find fixture setup
+
+not found.
+
+But if you run the test underscore logins because we specified the fixture inside the same model, it
+
+is able to run it.
+
+You can see setup environment is running successfully.
+
+So now I want to make this fixture available for all the modules in my package.
+
+I want to make this fixture available for all the modules, all the test functions inside my package.
+
+So in that case you have to create a separate file called conf dot p y conf test.
+
+This is a fixed name so you should not change it.
+
+Conf test dot p y.
+
+And what is the use of conf test dot p y?
+
+This test dot p y contains only fixtures okay.
+
+Conf dot test dot p y contains only fixtures and those fixtures are reusable or accessible Assemble
+
+across all the modules, across all the modules.
+
+So now what I will do is I will try to remove this fixture from here, and I keep it inside the configurator.
+
+Dot p y conf test dot p y.
+
+So here we need to import py test.
+
+So now as soon as you put this inside the conflict config test.py.
+
+This particular fixture can be accessed in test underscore logins.
+
+Also test underscore signups everywhere we can access.
+
+So what we have done we have made this fixture common or reusable across all the modules inside my package.
+
+That is a usage of conf test.py.
+
+Very important file very in almost in most of the places we will use this conf test.
+
+So what is conf test dot p y which contains only fixtures which are reusable, which are commonly required
+
+for all the modules?
+
+All the modules.
+
+models.
+
+Now just observe.
+
+So my picture is created inside the conf test.
+
+And here we have only logins and we have only signups.
+
+Let's try to execute only logins now and see whether the fixture will be executed or not.
+
+So name must be same.
+
+Conf test.
+
+You should not change or rename the file.
+
+Okay.
+
+The file name is fixed.
+
+Sees a lowercase character conf zero.
+
+End of test.
+
+If you provide the name like this, then only the test will identify this file.
+
+Otherwise no.
+
+So now let me run this test logins and see whether this fixture method will be invoked or not.
+
+So when I run this now you can see setup environment fixture is successfully invoked by the test functions.
+
+Now let us run sign up test sign up test also should able to access the fixture.
+
+Now we can see setting up environment okay.
+
+Similarly you can also add yield here.
+
+After setting up environment all the test functions will be executed.
+
+And then after that I can add yield and you can say teardown.
+
+I can simply say teardown.
+
+And here we are setting up the environment.
+
+So now we can go back and execute the logins.
+
+Now we can look at this setup environment test is got executed and teardown.
+
+Currently it is not picking properly.
+
+Let's go to the sign ups.
+
+And when you run this.
+
+And from sign up also it is picking only one item.
+
+So let us run all together.
+
+So if you want to run all the tests which are there inside the My pack, so we can also run directly
+
+my pack like this, you can right click on my pack and run this.
+
+So it will run all the stuff.
+
+Now you can see six items are collected from two modules.
+
+It is not an error actually, it is not picking up.
+
+Sometimes there's not an error.
+
+If there's an error are everywhere.
+
+We should get only one item, but it is running in the command prompt in other way, right?
+
+So there is no problem with the there is no error.
+
+First of all, this is an IDE is not able to pick.
+
+Sometimes if you rerun multiple times it is able to pick.
+
+Now if you look at this, all six items from the two modules have been executed and every test function
+
+it is invoked.
+
+Setup function which is fixture function also yield part also executed for every test function.
+
+Yield part also executed.
+
+Now if you want to run through command prompt, go to the command prompt.
+
+Once again, clear same command my pack.
+
+And if you want to run all the modules right.
+
+So in that case you no need to specify the specific module.
+
+If you specify the module only, that module will be executed.
+
+If you don't specify any module, just specify the only package name.
+
+Then whatever modules are created inside the pack, all the modules will be executed.
+
+Now I'm just specifying only package name.
+
+I'm not specifying any module name or any test function names, so by default it will be executed all
+
+the module six items collected from two modules.
+
+So what we need to understand based on this conf test dot p y is one of the configuration file which
+
+contains only fixtures, the common fixtures which are required for all the test functions from all
+
+the modules.
+
+So that is a concept of fixtures.
+
+So what we have understood today.
+
+So we have learned about the fixtures concept how we can create a normal test functions, how to create
+
+a fixture inside the same module and how fixture will return the value fixture scope.
+
+And then we have seen how to create a multiple modules and how we can make the common fixtures using
+
+conf test dot p y.
+
+Okay, so this is how.
+
+So config file is nothing.
+
+But here I'm just giving.
+
+I'm just calling it a configuration file.
+
+Don't think these are not 100% configuration file.
+
+Okay.
+
+Why?
+
+I'm saying configuration file.
+
+Because I'm maintaining all the fixtures in one place.
+
+So when we will call normal is a configuration file.
+
+The project related environment setups.
+
+Some property variable reusable stuff.
+
+Everything will maintain in some file which is a one single file.
+
+Normally we call it as a configuration file.
+
+Configuration file can be this one.
+
+Configuration file can be.
+
+Properties file.
+
+Configuration file can be some other thing.
+
+Any other files right.
+
+So don't think like that.
+
+So configuration file as per the pi test this should be configured as dot pi.
+
+If you rename the file pi test cannot recognize this fixture it will throw an error okay.
+
+Only if you specify this name Pi test can identify Pi test will work based on the names only, right?
+
+So that's the reason I'm saying we should strictly follow the naming conventions.
+
+Pi test will strictly follow the naming conventions.
+
+If the naming convention is not correct, it cannot recognize them, cannot be executed.
+
+So confirm test is a name fixer name.
+
+You should not change that.
+
+And inside the file we should not put anything else except fixtures.
+
+Only the fixtures which are common for all the modules and all the test functions.
+
+Only them.
+
+We need to specify them.
+
+Okay, so that is all about the fixtures concept.
+
+Tomorrow session we will see some of the other features how to skip, how to maintain the order grouping
+
+and other things, and parallel testing.
+
+Even playwright is also having this inbuilt feature.
+
+We will see that few more important features I will explain tomorrow and that is enough for Pytest to
+
+start with the playwright concepts.
+
+Okay, so that's it for today's class and practice all these examples.
+
+I will share all of them and try to understand the concept.
+
+And tomorrow we will continue the rest of the concepts.

@@ -1,0 +1,2335 @@
+Start.
+
+Okay, so in the previous classes we have started learning playwright.
+
+So we have seen how to handle a different type of elements on the web page.
+
+And especially in the previous class we have seen how to handle mouse actions or mouse events.
+
+In today's class, we will see how we can handle keyboard actions or keyboard events.
+
+And after that we will see how we can handle file upload and file download scenarios on the web pages.
+
+So first let us start with the how to handle keyboard actions.
+
+And they're very simple.
+
+We have straightforward methods are available in playwright.
+
+So we can use those methods.
+
+And we can uh easily handle such type of scenarios.
+
+So let us see how we can handle keyboard actions first of all.
+
+So to handle keyboard actions.
+
+So we have, uh, one scenario here.
+
+Let me show you.
+
+So normally what what are the common things we do using shortcuts.
+
+Let's say control A for selection selecting the text or selecting something or control C control V tab.
+
+Press enter key or press escape key or press spacebar.
+
+Right.
+
+So these are the common keys.
+
+Most of the times we use it to click on them right.
+
+So to perform certain actions through shortcuts.
+
+So same thing we will try to simulate on this website.
+
+And if you scroll down this page you can see a different one form here and different input boxes.
+
+So what I'm going to do is normally if you want to pass any text in input box we can use a fill method.
+
+Right.
+
+So I will pass some text here in the first input box after that.
+
+So without using fill method I just want to copy the same text in the second box and third box only
+
+through keyboard actions okay.
+
+So how we can achieve this only through keyboard actions.
+
+Normally without writing a script.
+
+How we can do manually.
+
+So first we will type something here.
+
+And after that we have to select the text.
+
+So how to select the text.
+
+What is the shortcut key for selecting the text.
+
+First we need to focus our cursor on that particular box.
+
+Right.
+
+And then we can pass the text.
+
+So still our cursor is focusing on the same input box.
+
+Now we want to select the text.
+
+We say control A.
+
+So control A is a shortcut key.
+
+So through keyboard I'm giving this command control A now which is selected the text.
+
+Now I want to copy the text into buffer.
+
+So what is the next shortcut key.
+
+We can use control C.
+
+So again I press control C.
+
+And after that I should focus on the second input box.
+
+So to navigate to second input box only through keyboard action I can press tab key.
+
+So when I press tab once it is highlighting submit button.
+
+Now one more time I press tab key.
+
+Then it is highlighting the second input box.
+
+Now here I want to paste the same text which is copied from the previous box.
+
+So here what is the shortcut key.
+
+We can press control V.
+
+Control V is a shortcut key.
+
+Now again I want to focus on third input box.
+
+So how we can navigate again press tab key again focusing on the second submit button.
+
+And then again one more time press tab key.
+
+Then come to the third box.
+
+And here again one more time control V.
+
+So after copying the text input box two and three, we can verify the text inside the two input boxes.
+
+The same text we have copied in the second box and third copy.
+
+So all this are the complete actions I have done only through keyboard shortcuts.
+
+I haven't used any action or any commands.
+
+Right.
+
+So what are the major shortcuts we have used here from the beginning?
+
+Control A, then control C, control V and Tab.
+
+So these are the four different shortcuts we have used to perform this action.
+
+Now the same thing we will try to simulate in playwright commands through playwright commands.
+
+Okay so there is only one method available.
+
+So with that we can handle any type of keys which are available on your keyboard.
+
+So let me show you the practical demonstration.
+
+So go to our PyCharm and create new folder or new directory for today's class I say day 30 and inside
+
+this I'm creating new Python file.
+
+I'll name it as a test underscore.
+
+The file names always start with the test keyword.
+
+So test underscore I call it as a keyboard actions.
+
+Or we can say keyboard events.
+
+Okay.
+
+So now once it's created then let us import uh required things from playwright.
+
+So from playwright sync API importing expect and page.
+
+And let us write the test function.
+
+So def test underscore I can give some name to the function test function def keyboard actions and passing
+
+page feature as a parameter.
+
+All right.
+
+Now the first thing is we need to navigate to the page.
+
+So page dot go to and I'm just giving this page and this will go to the page right.
+
+Now the first action.
+
+So step by step we have to do.
+
+So first we need to fill the text in the first input box.
+
+So for that we need to use a fill method.
+
+Or we can also use another method called insert text.
+
+So there is another method called insert text.
+
+So let us see how we can do this.
+
+Uh first before that we need to focus on this element right.
+
+Whenever you open the page by default this is a condition.
+
+This is a state by default state.
+
+So now we need to focus on the first input box.
+
+So for that we need to get this input box element.
+
+And then we can use one method called focus.
+
+Let us do that first.
+
+So inspect this element And there is a name available so I can use this name, or you can use ID also.
+
+So when I want to use ID you can use hash hash input one.
+
+So element is matching.
+
+Let's grab that element first.
+
+So how can I get that element.
+
+Page dot locator and pass this id.
+
+So this will actually return the first input box I call it as input one I call it as input one.
+
+This is basically locator.
+
+Okay.
+
+Now we need to focus on this element.
+
+Everything I will do only through keyboard shortcuts.
+
+Even I'm not going to use fill method first.
+
+In the first input box instead of fill method you can also use alternative method called insert text.
+
+So three key through keyboard if you want to pass any text without using fill method.
+
+So alternative is insert text method is there.
+
+So let me show you first.
+
+So step number one we need to focus on the input box.
+
+So I'll write here.
+
+Step number one Focus on input one.
+
+So how we can focus, we can simply take this input element dot focus.
+
+So this method will focus on the first element.
+
+Focus is nothing but what the cursor is waiting here for getting the value.
+
+So now we are focused.
+
+So once it is focused now we need to pass some text inside the input box one through keyboard.
+
+So not using fill fill method will also able to fill the text, but alternatively through keyboard.
+
+I want to do this.
+
+So the second step is provide the text in input one.
+
+So to provide the text we have a method called page dot keyboard page dot keyboard dot insert underscore
+
+text.
+
+So all keyboard related commands we can access from the page dot keyboard itself.
+
+So if I look at this page dot keyboard dot here, you can see all the methods.
+
+Insert text press type.
+
+So these are all the different commands or methods are available to perform the keyboard actions.
+
+I will show you all the commands you can give single key.
+
+Or we can give combination of the keys.
+
+Sometimes we have to press Ctrl shift a three keys as a control a two combinations of two keys.
+
+And suppose if you want to press only enter.
+
+That is a single key.
+
+So different combinations of keys we can press using this command page dot keyboard dot.
+
+For now I'm using one method called insert text.
+
+So here I'm passing some text.
+
+So this particular text will be inserted inside this input one.
+
+So we have done one step.
+
+So then what is the next step.
+
+So once we have inserted the value then what's the next step.
+
+We need to press control A then control C.
+
+Control A is for selecting the value or text control C is nothing but copying into buffer.
+
+Simply two commands.
+
+So step number three I will press control A step number four.
+
+I will press control uh.
+
+After control A, control C let us do these two steps.
+
+And then we will see Tab how we can perform the tab.
+
+So to press control A we already provided the text in input one.
+
+So we need to select the text to select the text.
+
+Same command again page dot keyboard dot.
+
+Here we have a method called uh apart from insert test we have uh another method called uh press command
+
+okay.
+
+So page dot keyboard dot press.
+
+So this method we can use for all the keys.
+
+But we need to specify which key we want to press here okay.
+
+So here uh if I look at this method it will show you the different combinations.
+
+So what are the keys which is got supported.
+
+So we can look at this the documentation.
+
+So whatever keys which are available in your keyboard you can provide all the keys here.
+
+So let me show you some of the keys.
+
+Page dot keyboard dot press.
+
+So what is the key control.
+
+Plus a two keys are there.
+
+So in the double quotes type control plus a control plus all capital letters control A combinations.
+
+And if I have one single key just you need to specify that key name here.
+
+Single key.
+
+That's it.
+
+So control a.
+
+So this command page dot keyboard dot press this command will able to press control A.
+
+And after that control C again same command.
+
+This time we have to say control C control A control C with this we have done this job.
+
+So we have done control A, then control C.
+
+Now what is the next step.
+
+We need to go to the second box.
+
+So by pressing tab two times when I press one time, it is focusing on the submit.
+
+When I say second time when I press second time focusing on the second input box.
+
+So two times we need to press tab key two times.
+
+So to press the tab key two times.
+
+So let's say fifth one.
+
+Press tab key two times to navigate or.
+
+Press tab key two times to navigate or focus on input two.
+
+So to do this again simple page dot keyboard dot press.
+
+This time we have only single key.
+
+So we can directly specify the tab like this.
+
+But it will press tab only one time.
+
+So two times if you want to press.
+
+And then another time we need to write two times.
+
+Two times you need to write a command with single command.
+
+We cannot do two times okay.
+
+So only two times we need to press one time.
+
+When I press it will go to submit button.
+
+And then one one more time.
+
+If you press tab key then it will go to second input box.
+
+So with this we have achieved here.
+
+So we have selected this copied this.
+
+And then we have go to second input box.
+
+Here we need to do paste.
+
+So to paste the text command is control v control v.
+
+So sixth step control plus v.
+
+Control v.
+
+So how we can do control v.
+
+Again same command for single or combination or multiple keys.
+
+We have to use same method paste or keyboard or press control.
+
+Control plus v.
+
+So this will paste the text in the second input box Okay, so paste the text inside the second input
+
+box.
+
+Paste the text inside the second input box.
+
+Or we can say input two okay now the same text.
+
+Again I want to copy in the third input box.
+
+Again we need to press tab two more times.
+
+Again here we have already copied one one time and second time.
+
+So two times we need to press tab one more time.
+
+So again copy the same steps one more time.
+
+This is seventh step.
+
+Now once we have done it will go to input three.
+
+Input three.
+
+So inside input three we need to paste it one more time.
+
+So again to paste this same command whatever we have done in sixth step same thing eighth step control.
+
+Paste the text inside the third input box.
+
+So this is input.
+
+Third press tab key two times to focus on input three okay.
+
+This will do.
+
+Input.
+
+It will focus on input three.
+
+Then copy the text in the input.
+
+So till here we have done only copied text from the first input box to second input box and third input
+
+box.
+
+Like this.
+
+Now we need to validate.
+
+So whatever text we provided in the first input box, same text should be there in the second input
+
+box and third input box.
+
+Okay.
+
+So now how we can validate the text inside the input box.
+
+So text inside the input box.
+
+So is this displaying the Dom here somewhere.
+
+No.
+
+After entering the value which is not displayed in the Dom right.
+
+So to verify this type of values value we cannot verify directly because we cannot put a expect on the
+
+values.
+
+But we can put expect on the elements or locator.
+
+Right.
+
+So what we can do is we can capture these two elements input two and input three.
+
+Let us capture them first.
+
+So input two I'm capturing.
+
+And this is the input to element.
+
+Get this.
+
+So after passing an entire text so page dot locator this is our input two.
+
+Similarly get the input three.
+
+Also this is input three page dot locator.
+
+This is our input three.
+
+Input three okay.
+
+Now we want to validate the text which we pasted on both the input boxes.
+
+Simply you can say expect here we cannot validate the text.
+
+Actually we can validate the element is having some text.
+
+So this is the element dot.
+
+We have to have value method okay.
+
+To have value.
+
+What is the value we're expecting.
+
+Welcome.
+
+Same thing we can repeat for input three also.
+
+Okay.
+
+This is how we can do so.
+
+The major main intention here is how to, uh, press keys from the keyboard using this commands.
+
+That's the main intention.
+
+So we have a single key you can put directly like this.
+
+If you want to press enter key for example here you can write enter or return similarly two combinations.
+
+Or if you want to press three combination let's say Ctrl shift E control or shift plus something like
+
+that.
+
+Three combinations.
+
+So you can also put them by using plus operator.
+
+So this is single command page dot keyboard.
+
+Dot press will work for all kinds of keys available in your keyboard.
+
+Okay.
+
+So after that we will wait here for some time and see the output 5000 milliseconds.
+
+So let us run the test and see.
+
+So to run the test I'm just specifying header here.
+
+Header mode Apply.
+
+Okay, then run it.
+
+You can simply write a looping statement if you want to press the same key multiple times.
+
+Now we can look at this.
+
+So same text is got copied into two input boxes okay.
+
+Sometimes if you see these type of scenarios most of the times we don't see this okay.
+
+Single key.
+
+We don't press multiple times.
+
+If we have such type of scenarios, you can simply write one single function.
+
+And you can call that function.
+
+So you can put these two statements inside the one single external function.
+
+And you can call that function that will do the job.
+
+So that's the that's the way we can simplify that instead of writing multiple statements okay.
+
+So this is just a simple example.
+
+It's not that much important.
+
+And if you want to do any shortcuts, if you want to use any shortcuts from your keyboard, you can
+
+use this method page dot keyboard.
+
+Press and specify the single or multiple keys combination by using plus operator and that will do the
+
+job okay.
+
+And here instead of insert text, you can also use fill method like we have a method right.
+
+So locator input one dot fill you have to use.
+
+But if you want to pass this text through keyboard then you can use page dot keyboard, dot insert text
+
+and specify the value.
+
+Okay that's it.
+
+So this is simple example for keyboard actions or keyboard events.
+
+Most of the times we do only shortcut keys from your keyboard.
+
+Okay.
+
+Now so in the previous class we have already covered mouse actions.
+
+That is very important.
+
+And keyboard actions is very rarely we use we can we can ignore them most of the times okay.
+
+Right.
+
+So now let us move on to the another important topic.
+
+Can we use range function to press tab.
+
+Yeah the logic is up to you.
+
+So in whichever way you want to write the logic up to the many ways to do that, okay.
+
+If you want to press one single key multiple times, you can use simple one loop statement or range
+
+function.
+
+Again you have to specify the range like 1 to 2 like that.
+
+Okay.
+
+So or you can use while loop the while loop without using condition.
+
+Also you can put like once you press two times then exit from the while loop.
+
+So like that you can frame the logic so we can up to you in different ways.
+
+We can do that.
+
+So can we use focus function instead of tab to move?
+
+Yes, you can do that.
+
+Yes, you can directly focus on input two, input three directly.
+
+But here my intention is I just want to show you how we can do the single click, how we can use single
+
+key here.
+
+Okay.
+
+That's the reason I'm just using this one okay.
+
+Or else you can directly like in the first method we say input one dot focus we have user.
+
+Similarly you can just keep this one and directly you can use input two dot focus and input three dot
+
+focus.
+
+In that case you can simply skip this command tab okay here my intention is I just want to show you
+
+how we can press single key.
+
+Because tomorrow if you want to press enter or spacebar or escape key.
+
+In that case, also, you can use the same method just by specifying the key name.
+
+Okay.
+
+All right.
+
+So now let us move on to the another important topic file upload and download file upload and download
+
+how we can automate them.
+
+So first we will see how we can upload the files.
+
+It is very easiest thing.
+
+But for file download we need to again working with the events like we have worked with the dialog boxes
+
+in the previous classes, right?
+
+We have to register event and then we have to trigger that event.
+
+Similarly for file downloading.
+
+Also we need to create some kind of a user defined function for event that we have to execute through
+
+page dot on method.
+
+So that's the different story.
+
+So before that I'll show you how we can do file upload.
+
+And sometimes we may upload only single file.
+
+Or sometimes you may upload multiple files or group of files.
+
+Then how we can handle them especially in Especially playwright.
+
+So it is very easy in playwright because we have straightforward methods are available, direct methods
+
+are available, provided by playwright.
+
+By using those methods, we can simply do that.
+
+So even though you have files in your operating system, like even C drive, D drive, wherever you
+
+have the files in your local system, you can simply upload them on your browser.
+
+So let us see how we can upload single file and multiple files.
+
+I will show you both the things again.
+
+Go to the same page.
+
+I will also give some assignments on today's topic.
+
+Please listen carefully.
+
+Right.
+
+So now you can scroll down the page here I have a section called Upload Files.
+
+Here there are two things.
+
+Upload single file.
+
+Upload multiple files.
+
+So before doing this we need to first choose a file.
+
+When I click on this it will open this window actually.
+
+But we cannot handle this window in selenium we have a robot framework and some other options are there.
+
+We can use as a third party tool.
+
+There are multiple things are there to handle this window.
+
+But in playwright we cannot directly handle these windows because playwright is only meant for web and
+
+APIs.
+
+So we can just skip this windows.
+
+Actually we have direct method.
+
+So simply what you can do is if I inspect this element choose file element it is basically an input
+
+element okay.
+
+So whenever you have an input element we can simply use fill method.
+
+We can simply use a fill method okay.
+
+So by using that method we can pass the file.
+
+Or we can provide the path of the file.
+
+But here it is not possible.
+
+Like this we have a separate method called set input files.
+
+So by using fill method we can pass the text because it is a button.
+
+Actually it is not input even though the tag name is input.
+
+This is embedded with the button actually.
+
+So these both are embedded inside the single form.
+
+So even though the tag name is input, it is not an input box to provide the text.
+
+It is also a button.
+
+Okay, so to handle this we have a method called set input file or set input files method available.
+
+So set input files.
+
+There's only one method.
+
+Through that method we can upload single file or multiple files.
+
+Okay.
+
+So let us see how we can upload this.
+
+Uh and first let me show you single file.
+
+And then I will show you how we can upload multiple files.
+
+New Python file and test underscore I call it as a upload files okay.
+
+So as usual first we need to import required packages and then write a function test underscore upload
+
+underscore single file.
+
+I'm creating two different test files so that I'm going to show you single or multiple files.
+
+Dev test upload single file and page picture from the page class.
+
+Now first we need to go to Two.
+
+Okay so page dot go to same URL.
+
+And now so uploading single file I'm going to uploading single file right.
+
+So to upload the single file this is the element first.
+
+So normally what happens when you click on this.
+
+So then we will browse particular file.
+
+And then we say open.
+
+Then file will be attached here.
+
+And after that we need to press this button okay.
+
+So let me show you.
+
+So I'm just choosing the file and I'm just selecting some sample file.
+
+Let's say test one dot txt.
+
+You can upload whichever format you want.
+
+I say open now the file is got attached here.
+
+Still it is not uploaded, it's just attached.
+
+After that we need to click on upload single file button.
+
+So once you click on it then you will see the output here single file selected.
+
+So what is the name of the file size of the file and what type of file we have uploaded.
+
+So text is representing text file.
+
+Sometimes you can see PDF.
+
+If you are uploading PDF file then it will show PDF.
+
+So this is a text we have to validate actually.
+
+Okay.
+
+First thing is what we need to click on this button.
+
+Then we need to choose the file open.
+
+Once the file is got attached then we have to click on the upload file.
+
+This is the button we have to click okay.
+
+So again this window we cannot handle anyway.
+
+So for that we have a method called set input files.
+
+Okay.
+
+So we need to first get this element.
+
+So when I inspect this choose file element.
+
+So this is an input element single file input.
+
+There is ID available.
+
+So with this id let us try to inspect this element.
+
+So selector hub is provided.
+
+Yeah.
+
+So this is the element actually choose file button element I'm using it.
+
+So page dot locator.
+
+And this is element.
+
+And inside this we need to set the file.
+
+So whatever file we want to update we have to set it.
+
+So dot set input files.
+
+This is the method for single file or multiple files.
+
+We have to use same method.
+
+Set input file set underscore input underscore files.
+
+And inside this we need to just specify the path where exactly your file is exist.
+
+So most of the times the project related files we will maintain inside the project structure itself.
+
+So what I will do is I will create a new directory.
+
+I will call it as uploads.
+
+And inside this I will maintain the files which are I'm going to use inside our automations.
+
+Okay.
+
+So I will copy a few files here.
+
+Test one and test two inside this uploads.
+
+So currently I have these two files.
+
+Just dummy files okay I just use the use this file for uploading purpose.
+
+So test one.
+
+Test two.
+
+So I have two files.
+
+Now I want to upload one single file test one dot txt so where it is available inside the uploads.
+
+Now we need to provide the path of this.
+
+So because this uploads is already part of the project.
+
+So you can directly specify path here I can say uploads slash name of the file is what test one dot
+
+txt.
+
+So now this will take this file from this particular folder or directory okay.
+
+Now so this particular box we have set this particular file.
+
+So once you set this file then what we should do is we need to click on this upload single file button.
+
+So when you inspect this element.
+
+So actually this is a CSS is giving big CSS one element is matching.
+
+And we can also do this in another way instead of writing this CSS because this is providing two attributes
+
+ID single file form type equal to button.
+
+So I'm going to show you another way.
+
+Simplify this so I can say button.
+
+Button is a tag name.
+
+And here we can use one function called has a text.
+
+I think in the previous classes also have shown you this button has a text.
+
+So whatever the text which is having that I can provide here has a text.
+
+And what is the name of the button.
+
+Upload single file.
+
+You can specify that name and then close it.
+
+One element is matching.
+
+So this is another way we can do.
+
+Sometimes you may see duplicate elements.
+
+So in that case you can specify this button is a tag colon has text is a function whenever you want
+
+to use CSS function use colon before that function.
+
+And then has a text upload single file so you can use it.
+
+You can also use the CSS which is given by selector hub.
+
+Alternatively, you can use it.
+
+So after setting the file into the element.
+
+And then I want to press the button.
+
+So page dot locator.
+
+Specify this locator and then what we should do.
+
+Dot click.
+
+So once we have done this action then the file will be uploaded.
+
+So after file will be uploaded what will happen.
+
+So when I say test one I'm uploading.
+
+So then I have clicked on this upload file.
+
+Then we need to verify this message.
+
+And in this message I want to verify my file name.
+
+Exactly.
+
+So whichever file I have uploaded.
+
+Suppose if you already aware of the size of the file, you can also validate this size.
+
+Also we can validate type of the file.
+
+Also you can validate.
+
+But this is the entire thing is one element one single element.
+
+So if we capture this text element you can validate which whatever you want you can verify the name
+
+of the file or you can verify the size.
+
+You can verify the type of the file, everything you can verify.
+
+But before that we need to get this element.
+
+So inspect this element and you can look at this.
+
+There is ID available for this.
+
+So using this id I'm grabbing that element.
+
+That element is having that particular text.
+
+This entire text.
+
+So once we get this element I will put some expectation here.
+
+So this is actually validation part.
+
+So how to get this page dot locator.
+
+Specify the locator.
+
+This is actually message element I call it as a message.
+
+It is not a text actually it is just a message.
+
+It's an element locator part.
+
+Then can I put expert on the element.
+
+Yes.
+
+We cannot put expert on the text actually value.
+
+But we can put expert on the element locator part.
+
+So I can use it here or else.
+
+Otherwise you can directly put this inside this expected otherwise okay.
+
+So expect page dot locator.
+
+So on this locator what exactly we are expecting.
+
+We are expecting some file name I want to verify.
+
+Let's say the file name should be test one dot.
+
+TXT should be there.
+
+So you can put like this dot to contain text to contain text.
+
+Here you can pass whatever you want to validate.
+
+So if you want to validate the file name you can pass file name or size or type of the file anything.
+
+So I'm just validating the file name test one dot txt.
+
+So this is a simple validation.
+
+And after that you can verify.
+
+You can put some print statement just for confirmation.
+
+Print file upload successfully like this.
+
+So if you have a single file this is the procedure.
+
+So you can just grab that element set.
+
+Input files is a actual method which we have to use.
+
+And inside fill method won't work here okay.
+
+Set input files and specify the path wherever your file is exist.
+
+And after that we have to click on the button to upload the file.
+
+And after that we have done the validation.
+
+Simple.
+
+So let's execute and see.
+
+And after that I will also put some wait time page dot wait for timeout so that we will able to see
+
+whether it is uploaded or not.
+
+Okay now let us run this and before running I'm setting this option hyphen.
+
+Hyphen headed apply okay then run it.
+
+So can just look at here.
+
+Yeah.
+
+Now you can see this is successfully attached to that file.
+
+Also it is successfully clicked on the uploaded file.
+
+Now my test is passed.
+
+Now file upload is successful.
+
+This is a way we can upload single file perfectly fine.
+
+So using set input file we have upload a single file.
+
+But how we can upload multiple files or group of or you have two files or 4 or 5 files.
+
+Then how we can upload Procedure is same.
+
+Even method is also same, but the specifying the number of files is different.
+
+Okay, specifying the number of files is different.
+
+So what I'll do is I will just create another function, another test function to demonstrate uploading
+
+multiple files.
+
+Let's say test upload multiple files.
+
+Multiple files.
+
+So for now I just try to skip the first one.
+
+So how to skip it.
+
+At the rate pi test slash dot mark dot skip.
+
+So whenever you want to use this decorator we have to import pi test.
+
+Because all these decorators comes from pi test itself okay.
+
+So this particular test method or test function will be skipped.
+
+Now I want to run only this.
+
+So we'll try to modify this.
+
+So how we can upload multiple files.
+
+This time I'm uploading multiple files.
+
+Multiple files.
+
+Okay, so now let us go to the bottom one.
+
+So here this is the one we need to locate.
+
+Choose files.
+
+And this is the ID multiple file input I'm taking this element.
+
+Try to change it here.
+
+And I will also remove this and rest of the thing.
+
+Also I'll try to remove for now okay.
+
+So we have located this element and set input files.
+
+Now this time we have to pass multiple files.
+
+So if you have a single file you can directly put that path inside the quotes double quotes here.
+
+But if you have multiple files, first we need to specify those paths inside the list inside the list.
+
+And then we can pass that list as a parameter inside this function.
+
+So what we can do let us first create the list, let's say files, whatever files you want to upload,
+
+create a files so we can represent the list in Python using square bracket.
+
+Right.
+
+So here we can specify the file one.
+
+So I want upload test one dot txt first.
+
+So I will put this path.
+
+This is my first file comma.
+
+The second file from the same folder test two dot txt I want upload.
+
+Okay.
+
+Now what I have done I put whatever files I want to upload.
+
+I just put all the files one after another.
+
+By separating comma, I put paths of all the files in a list collection.
+
+One single list I am taking.
+
+Now you need to pass this list inside the set input files.
+
+Okay, so this is the procedure.
+
+We can put all the paths of the files into one list, and you can pass this list as a parameter inside
+
+the.
+
+that set input files.
+
+So that will automatically upload multiple files in another way.
+
+If you don't want to specify this separately, you can directly pass this here.
+
+Instead of files you can put like this.
+
+This is also correct notation.
+
+You can directly put them here, or else you can pass these files inside the set input files.
+
+That's the only change.
+
+Rest of them are exactly same.
+
+So if you want to upload single file you can directly specify.
+
+Or if you want to upload multiple files you can specify them here by separating comma.
+
+But they should be in the list form list format list collection.
+
+Then only this input files will be allowed.
+
+So after that what we should do after attaching multiple files.
+
+Let's say if we want to do manually choose files.
+
+Now I'm selecting two files.
+
+Test one and test two say open.
+
+Now we can see two files are there.
+
+So once you click on upload multiple files, now you can see test one dot, txt test dot and I want
+
+to verify both the files.
+
+So how many files have uploaded?
+
+I want to verify all the file names.
+
+So then we need to click on this.
+
+Upload multiple files.
+
+So inspect this element.
+
+And this is the element it is giving some CSS.
+
+One element is matching.
+
+Can we write this in a different way.
+
+Yes.
+
+So I can use you can use the CSS directly or else I can use has text method.
+
+So how we can write button colon has hyphen text.
+
+Here you can specify the name the text which is displayed on this.
+
+So upload multiple files.
+
+This will able to match that element.
+
+Get it.
+
+And after attaching the files then you need to press that button space dot locator and dot click.
+
+So this once you click on this then only it will upload the files.
+
+Okay.
+
+So after that again validation will start.
+
+So we need to check the files are uploaded or not.
+
+So we need to verify here.
+
+Test one dot txt test two dot txt.
+
+Now here thing is if you look at this whole thing is one single element.
+
+Actually if I inspect this whole thing under the P you can see here this is the first text multiple
+
+file selected.
+
+This is the one file we have uploaded.
+
+Second file.
+
+And if you are uploading more more than two files it will keep adding number of BR tags.
+
+So under BR is a break line break.
+
+This is a one file.
+
+This is a second file.
+
+So these two we need to verify now.
+
+So to verify these two what we can do we need to get the the locator of the entire thing.
+
+Because BR these two are part of one single element altogether.
+
+This is one single element actually.
+
+So get this element the whole element.
+
+Mint which contains all the files actually.
+
+So page dot locator.
+
+This is the actual element.
+
+And inside this element we want to verify test one dot txt text to dot txt.
+
+So this is actually message element also message locator.
+
+Now I want to verify this.
+
+Expect this message locator.
+
+Yeah.
+
+Now tell me what is the method.
+
+Previously we have used same method to validation to contain text.
+
+Same method we have to use here also dot to contain text.
+
+So we want to verify whatever files we have uploaded.
+
+The file name should be present.
+
+Test one dot, txt should be present and another file which we have uploaded is test two dot.
+
+TXT should be present.
+
+Okay, so these are the two validation for two files.
+
+You can upload multiple files.
+
+So how many number of files you have uploaded You need to put validations for all the files and after
+
+that you can simply write one confirmation message.
+
+Print.
+
+Multiple files are uploaded successfully.
+
+Okay, so this is how we can do that.
+
+Let me run this test now.
+
+So we already skipping the first one.
+
+So the second test is going to execute because we already maintain the test one.
+
+Test two inside the uploads folder.
+
+So the same folder path we have specified inside the list also at the time of uploading single file.
+
+But at the time of verification you need to specify the path, because here we are verifying this from
+
+the page.
+
+So the path is not needed.
+
+So just we are verifying the text is present inside this element.
+
+Okay.
+
+Now let's run it again.
+
+So uploading multiple files.
+
+Just look at this.
+
+Yeah.
+
+Two files have successfully uploaded.
+
+Click on the button.
+
+Upload multiple files.
+
+This done.
+
+So we already skipped one test.
+
+So one is got passed.
+
+So multiple files are uploaded successfully.
+
+Okay so this is a straightforward one single method which we have to upload the file set input files.
+
+Either you can upload single file or we can upload multiple files.
+
+So very straightforward very easy because we have a direct function available.
+
+But file download is challenging thing okay.
+
+Because we need to register an event then we have to trigger event.
+
+So that is a different story.
+
+So now we will see how we can automate file download.
+
+And also at the time after downloading we need to verify the download is successful or not.
+
+So the file after downloading we have to verify the file right.
+
+Suppose you have downloaded in some download section or C drive or D drive.
+
+You need to verify that file exists or not.
+
+So we'll see how we can automate that scenario.
+
+File download.
+
+So for that I'm going to show you another page.
+
+File download.
+
+Let me show you this.
+
+Okay.
+
+So this is the URL.
+
+It is change access same application same page.
+
+But this is URL is different.
+
+Yeah.
+
+Now here I have multiple things are there.
+
+So first we will see how we can download uh a simple file.
+
+And here you can see download a text or PDF file.
+
+So we can download text or PDF file whichever you want.
+
+Currently this is supported PDF or text.
+
+You can also download image files or whichever type of file you want.
+
+But before downloading you need to pass some text here.
+
+Let's say I'm passing some text called welcome and after that I need to click on this Generate and download
+
+text file.
+
+So once we click on this then you will get a one link.
+
+So once you click on this link then it will start downloading the file.
+
+So now I'm clicking on this download text file.
+
+And after that you can see here info dot txt is got downloaded.
+
+So if I go back and see this is the file.
+
+So it is by default it is downloaded inside my downloads.
+
+But you can specify exactly where you want to download this.
+
+You can customize this path, but the default in the Chrome browser, whichever default path you have
+
+set.
+
+So by default the files will be downloaded in that particular path.
+
+And you can also configure this through our automation script.
+
+I will show you that okay.
+
+So this is the way we need to do this is a scenario.
+
+So let's see how we can download.
+
+Same thing we can also do for PDF also.
+
+So we have just provided the text.
+
+Then generate and download PDF file.
+
+Now we got a link here then download PDF file.
+
+Then it will download another PDF file here.
+
+And this is also by default downloaded inside the downloads folder.
+
+You can also configure this path.
+
+Okay.
+
+Now we'll see how we can automate this.
+
+How to download files and whatever files have downloaded.
+
+I will also keep them inside my own project.
+
+Okay.
+
+So that's the main thing because whenever you create a framework, all project related files will keep
+
+inside the framework itself.
+
+So one full project framework will maintain one folder structure.
+
+We will maintain.
+
+So we don't put the files uh, wherever you want actually.
+
+So we'll keep all of them in one single place.
+
+So here itself in the same project structure I will create another folder called downloads.
+
+And inside this I will give downloaded files.
+
+So we will do that through automation itself okay.
+
+Now let us start creating a new Python file.
+
+Just underscore and say.
+
+Download file.
+
+Okay download file.
+
+So here as usual we need to import Datasync API import sync playwright.
+
+We have already seen in last Python sessions related to files, right?
+
+If you already downloaded one files we can verify whether that file is exist or not.
+
+Also we have seen how to read text file right the text file right the content in the text file.
+
+So you can use those operations here also.
+
+So if you don't give download path will it create any default path or default path is this one.
+
+So whichever path you specified in the browser level, let's say if I go to Browser and settings here
+
+you can configure where you want to download.
+
+And you can see here the downloads.
+
+So this is the default path I have set.
+
+So by default it will go here.
+
+But this we can also configure through our automation okay.
+
+Through our automation we can configure this.
+
+We'll see that.
+
+But most of the times we don't use the default path.
+
+Okay.
+
+This is our local path.
+
+So we use automation path automation project path.
+
+So we will create a new folder here.
+
+And we can put all the downloaded files inside the folder just like we created uploads right.
+
+Similarly we create another folder called downloads.
+
+Inside this we will keep all the downloaded files.
+
+If you don't create this not a problem.
+
+It will by default download the location where you specified inside the browser level okay.
+
+Right.
+
+So now we'll see how we can do that.
+
+At the time of uploading, the path is mandatory, but at the time of downloading, path is not mandatory
+
+because the browser is having a default settings.
+
+So in that it will automatically download.
+
+Right.
+
+So now let us write a test function test underscore download file.
+
+So text file or PDF file whichever type of file the file.
+
+The procedure is same, so I don't need to explain each and every file.
+
+So I can just show you one single file.
+
+You can try in the rest of the type of files.
+
+I will give some assignments.
+
+You can try them.
+
+So test download file page.
+
+Same procedure for all kinds of files even it is image file or excel file or PDF file any type of file.
+
+Right.
+
+So first we need to navigate to the page.
+
+I say page dot go to and this is the location.
+
+Okay.
+
+But before downloading we need to we cannot directly click on this element.
+
+So until unless we pass some text here the link won't be generated here.
+
+So once the link is generated we need to click on the link.
+
+Then it will start downloading.
+
+So we need to first fill some text here.
+
+So inspect this element and get the CSS for it.
+
+And fill some text here page dot locator, dot fill, passing some simple text.
+
+And after that you should click on the Generate and download text file button.
+
+So this is the button we have to click.
+
+So inspect this element.
+
+It will give you another CSS.
+
+And once you click on it then it will give the another link actually page dot locator.
+
+Here we need to perform the click.
+
+So this will give the link.
+
+Actually this will generate a link to download file.
+
+So once you click now it is generated right.
+
+So now we need to again look at this link download text file.
+
+We need to perform click action on this.
+
+Now this is again CSS.
+
+Get this element page, dot locator and dot click.
+
+So this will actually download the file.
+
+Okay so here are the major challenges.
+
+Downloading file is a an event just like a dialog.
+
+So in the previous classes.
+
+So to handle the dialog so dialog box or alert box will automatically open.
+
+To close this we have to create one user defined customized function that we have to pass inside the
+
+page dot on.
+
+So do you guys remember.
+
+So before clicking on this we need to register an event because this will download the file actually.
+
+So that is an actual event.
+
+But before that we need to register an event.
+
+So how to register an event.
+
+Register.
+
+An event.
+
+So here what is an event we have to register.
+
+Download event.
+
+So for that we need to create one customized function.
+
+So def I'm creating one customized function.
+
+You can put whatever name you want handle download.
+
+I'm creating simple handler function.
+
+And what is an event?
+
+It will.
+
+What is event?
+
+It will trigger the previous classes.
+
+We have seen the dialogue right?
+
+So what is an event will be trigger for dialogue.
+
+Anyone remember that?
+
+So what is an event will trigger what dialogue?
+
+What is the name of the event I think 28 class right.
+
+For dialogue.
+
+So what is the event name dialogue based on?
+
+We have passed a dialogue in approach one.
+
+We have passed dialogue as an event.
+
+Similarly, the time of downloading the file, the event name is download itself.
+
+The event name is download.
+
+So here we have to pass event is download okay.
+
+Now inside the function we can just specify actually.
+
+So where you want to download the function that is a configurable.
+
+So here we can configure.
+
+So if you want to specify where you want to download you can say download.
+
+Take the help of this event download Dot.
+
+We have a method uh download dot save underscore as.
+
+So here it is not giving because we have to import something here.
+
+Download is a name of the event inside this.
+
+Download dot save underscore as.
+
+And here we have to specify exactly where you want to save the file.
+
+This is optional statement okay.
+
+So where you want to save this file.
+
+In the same project I want to create a new folder just like uploads I want to create a new folder called
+
+downloads like this.
+
+And inside the downloads I want to keep the file.
+
+So what's the file name you want to give is.
+
+That is up to you.
+
+Whichever name you want to give here the file name will be given.
+
+So I will give some name called test file dot txt okay so this is the one.
+
+So if I don't give this what will happen.
+
+The file will be downloaded in the default location.
+
+So download dot save as and download.
+
+So this is the folder name which will be created inside the project later.
+
+And the file name whatever file which we have downloaded the file name is test file dot txt.
+
+So this is the actual handler function.
+
+Now once we register this function we need to pass this inside in which method page.com.
+
+So throughout the playwright you need to remember this.
+
+Whenever you want to register an event user defined function you need to create and that you need to
+
+pass inside the page.
+
+So now we need to create page dot on and inside this what is the event name.
+
+What is an event name?
+
+Download.
+
+Download.
+
+Event name.
+
+Comma.
+
+What is the different function user defined function we created?
+
+This is the handler download so that you need to pass as a parameter.
+
+So this is the procedure.
+
+You can create your event that we have to pass it here.
+
+Then you need to click on this link.
+
+So whenever you click on this link this will be automatically handle the download procedure.
+
+This is one approach creating the user defined function that we have to pass it here.
+
+Suppose I don't want to create a separate function like this.
+
+Instead of that, I want to pass this entire function inside this page dot on itself.
+
+Then simply what you can do you can also Directly use lambda function.
+
+Do you guys remember in the previous class?
+
+I've told you so instead of creating this user defined function and passing this function inside this
+
+page on, you can create a lambda function.
+
+This is approach one.
+
+This is an approach one.
+
+Okay.
+
+Now what I will do is I will simplify this.
+
+Before clicking on this in approach two I'll use lambda function.
+
+This is a most popular approach okay.
+
+So lambda using lambda right.
+
+So in the lambda function we no need to create the user defined function.
+
+Instead of that what you can do.
+
+This one I will put inside the page dot n.
+
+So how we can create a lambda function using lambda keyword lambda.
+
+And this function will take parameter.
+
+What is the parameter?
+
+The event name download colon.
+
+And now we need to write a body.
+
+So what exactly the body we need to write.
+
+This is the body actually so that you can specify here within single line.
+
+It is over.
+
+Now you no need to write this customize function.
+
+So either you can go with this approach or you can go with the single line approach using lambda function.
+
+So this will come in multiple places.
+
+Guys.
+
+In the previous classes we have seen for dialogs how to handle the dialog event using Lambda.
+
+But this time we are going to see how we can handle download event using Lambda function.
+
+Procedure is same.
+
+What is the change?
+
+Here is only the type of event there we have used dialog event.
+
+Here we have used download event.
+
+That is the only difference.
+
+And the same thing we will repeat for another uh scenarios when you're working with the multiple tabs.
+
+So that will come in the upcoming sessions okay.
+
+Remember this.
+
+So lambda function will be very useful.
+
+So lambda pass one parameter.
+
+So here what is the parameter download event is one parameter same parameter.
+
+Here.
+
+Also we need to pass and what is the body we specified in the customizer function.
+
+Same body we have to specify inside the lambda function.
+
+So after registering an event and triggering event, then only you have to click on the button so that
+
+it will automatically take care of the download the file and where it will download the file.
+
+This is the location downloads slash file dot txt and if you don't specify this body still it will download
+
+the file, but it will download in the different path.
+
+Either it is browser setting path or some other your apps.
+
+The default path will be set right in your operating system.
+
+It will go there.
+
+Okay, now this is the procedure.
+
+So now let us test this whether it is downloading file or not.
+
+And after that I will add validation.
+
+So here we can check the file is exist or not.
+
+Right.
+
+And the file handling concept.
+
+I told you so.
+
+We'll see that.
+
+So after doing this, we'll wait for some time here.
+
+Page dot wait for timeout say 5000 milliseconds.
+
+So I will also add that validation later.
+
+So let us try to execute this.
+
+Either you can go with the first approach or second approach.
+
+So preferable one is second approach okay.
+
+So let us run this.
+
+What we have done is we have just provided some text.
+
+Click on this button.
+
+Then it is generated one link.
+
+Then once you click on this link the file will be downloaded.
+
+And once the file is downloaded we have given this name or this is our own user defined name test file
+
+dot txt that will be saved inside the downloads.
+
+As of now we don't have that folder here, right?
+
+But it will create its own folder.
+
+Even if you already have folder, that's still fine, but if you do not have the folder it will create
+
+a new folder, Right?
+
+Let's go and execute this.
+
+Test.
+
+Download file.
+
+Modify.
+
+Run configuration.
+
+Hyphen hyphen hyphen.
+
+Hyphen.
+
+Headed mode.
+
+Apply.
+
+Say okay.
+
+Now run it.
+
+Okay.
+
+Now you can just look at here.
+
+So now it is enter the text.
+
+Click on the file is downloaded passed.
+
+So now we need to see whether this downloaded on the exact location or not.
+
+So yes now we can see the downloads folder has got created inside this test file dot txt has got created
+
+okay so this is our and this is our user defined name which we have given to the file.
+
+But by default the file name is different actually.
+
+So if I look at this when I download when I click on this see here.
+
+The file name is different info info one.
+
+So file names are different actually.
+
+But if we are giving our own name here so that a reason it is giving the file name and saving into our
+
+downloads file.
+
+So now we can verify this is exist here or not.
+
+So we can verify.
+
+So here after waiting 3 seconds or 2 seconds then you start doing verification.
+
+Yeah.
+
+So now we can verify the file exist or not.
+
+The file handling concept.
+
+We have seen that.
+
+So we need to import one module called OS module because we need a path right.
+
+So then how we can use it by using if condition.
+
+We cannot put an expectation on this external files because expect we can put only on the locators.
+
+But here we are just checking the file exist or not.
+
+So we can put if OS dot path dot exist path dot Not exist.
+
+And here we can specify the path along with the file.
+
+So on.
+
+Inside the downloads file name is a test file that you can specify.
+
+Downloads slash file name is what test file dot txt right if it is a true or is that path that exists
+
+means it will return true or false?
+
+If it is a true, what does it mean?
+
+File is exist.
+
+Simply you can write print file exists else?
+
+Will not exist.
+
+This is just our validation okay.
+
+We cannot put expert on this because this is an external file not a locators file.
+
+Not exist.
+
+So this is how we can simply do file download two approaches either.
+
+First you need to write a customized function.
+
+Then you can pass this function name inside the page dot on along with the event name.
+
+Or if you want to use a Lambda function, you can write one single line based on event name, lambda
+
+parameter, and body.
+
+And after that we need to click on the button.
+
+So this will download the file.
+
+Actually this will download the file.
+
+So.
+
+But before downloading the file we have to make ready to handle the event by registering it.
+
+Okay.
+
+Let's run it one more time.
+
+So inside the downloads we already have a test file.
+
+Let me try to delete it so that it will be replaced.
+
+Right click run again one more time.
+
+Okay now it is got generate.
+
+You can see this.
+
+This is giving some different name random name.
+
+But we have given our own name here.
+
+So accordingly the file is got downloaded here.
+
+This is our test file.
+
+And if you look at the output, the file is exist.
+
+Okay.
+
+So this is a simple scenario where we can download the file.
+
+So for download file only we need to register event for uploading file.
+
+We don't need any event directly.
+
+You can use click method.
+
+It will directly.
+
+Sorry.
+
+You can use this method.
+
+Set input files.
+
+And you can specify single file or multiple files and it will automatically upload.
+
+Okay.
+
+So these are the topics for today's class.
+
+And based on this I will give some assignments.
+
+You guys can try this.
+
+So the first assignment are related to file upload.
+
+Go to this page.
+
+And here you can see upload files.
+
+Here you can upload single file or multiple files.
+
+That is up to you same function.
+
+So you can choose files.
+
+And I'm selecting a file here.
+
+Single file I'm uploading.
+
+You can also upload PDF files.
+
+Open now you can see test one is got attached files is selected test one.
+
+So here you no need to click upload again.
+
+So as soon as you choose the file here is automatically shown.
+
+That means is already uploaded.
+
+This application is a little different okay.
+
+So it is not providing any separate button for uploading.
+
+As soon as you attach the file here that's it is uploaded.
+
+So you just verify this name.
+
+You can see this.
+
+Choose files for that.
+
+Anyway you will use method called Set Input Files method and select whichever.
+
+Select the file, whichever file you want upload and after uploading just capture this name of the file
+
+and then verify it.
+
+This is single file upload for multiple upload multiple files.
+
+Also you can upload.
+
+You can choose the files and instead of single file you can upload multiple files.
+
+Let's say here I'm taking test two.
+
+Test one.
+
+Test two.
+
+Three files I'm taking, say open.
+
+Now you can see three files are uploaded.
+
+You can see names of three files you can validate.
+
+Again you need to verify this names of the files.
+
+So for single file upload multiple file upload the same application.
+
+But you need to write a two different test functions.
+
+One is for single file and second is for multiple files.
+
+But here there is a challenge.
+
+You try to solve it because here there are three files right.
+
+So if you try to inspect them because you want to capture this entire thing to verify the names, right.
+
+So these are the individual files not a single element.
+
+There are multiple elements okay.
+
+So you need to capture properly.
+
+You need to check this is of zero first second third you have to use something called nth child method
+
+from CSS.
+
+So how many files you have uploaded those many names will display here.
+
+So this is a little bit challenging for validation especially but uploading single file multiple files
+
+are exactly same.
+
+So you guys can try this as an assignment.
+
+That is one assignment for uploading files.
+
+For downloading files.
+
+Uh, again go to the same page.
+
+And here look at this.
+
+Just provide the same text here and click on the instead of text file.
+
+Just try this one.
+
+Generate and download PDF file.
+
+Now you can see here link download PDF file.
+
+Click on this.
+
+It is downloaded one PDF file.
+
+So this you can validate this PDF file.
+
+You can validate procedure is exactly same.
+
+So in whichever way we have written same thing, instead of downloading text file you can simply say
+
+PDF file.
+
+And that's the only difference.
+
+And there is another way PDF file with browser.
+
+Sometimes when you click on this it will open the PDF in the browser actually.
+
+And this is currently not supported in playwright.
+
+Okay.
+
+But in selenium we have to set some browser options and can download this.
+
+But here as of now this kind of downloads are not supported.
+
+When you click on this download PDF file, you can view the PDF only on the browser.
+
+Like this.
+
+Again, if you want to download manually you need to click on this.
+
+Then it will download and you have to save this file somewhere.
+
+Okay.
+
+This is again comes under the browser window.
+
+So not a real browser.
+
+So this is not currently supported as of now.
+
+You can leave this.
+
+But this you can automate generate and download PDF file.
+
+And again you need to register an event use page dot on method and pass that event okay.
+
+So these are the few assignments you guys can try on file upload and download okay so that's it for
+
+today's class.
+
+And tomorrow we will continue with the other topics.

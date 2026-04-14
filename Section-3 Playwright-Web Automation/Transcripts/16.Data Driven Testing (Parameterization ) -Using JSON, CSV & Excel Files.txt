@@ -1,0 +1,3289 @@
+Right.
+
+So today's class we'll see how we can automate data driven test cases.
+
+So before that let us try to understand what is data driven testing.
+
+So very simple.
+
+Data driven testing is nothing but testing driven by the data.
+
+So sometimes we have to execute the same test multiple times with a different sets of data, which is
+
+called as data driven test.
+
+So why we need to execute the test multiple times with multiple sets of data.
+
+Because we want to test the we want to execute the test with the positive as well as negative inputs.
+
+Right.
+
+We will have a positive testing and negative testing right.
+
+So when you pass a valid data our test should pass.
+
+When I pass invalid data our test should fail.
+
+So that is our expectation from our test case.
+
+So how we can achieve data driven testing especially in playwright.
+
+So in selenium we have a testing.
+
+Right.
+
+So in the testing we have something called data provider annotation.
+
+So when any test method we specify data provider, so that test method will repeat multiple times depends
+
+upon the number of data sets.
+
+And also we can read the data from Excel.
+
+But here in the playwright especially playwright alone is not provided any mechanism for parameterization.
+
+But we can use a feature from Pytest.
+
+So pytest is provided one good number of features to parameterize the data to the test methods.
+
+Okay.
+
+So let us see how we can create a data driven test and how we can repeat the same test with multiple
+
+sets of data.
+
+So I will show you 4 to 5 different test cases.
+
+And also we will see a different data sources.
+
+So basically we will start with hard coded data.
+
+So in the same test case we will hard code some data.
+
+And but that is not recommended.
+
+But if you have a few number of inputs we can simply hardcode the data in the test case.
+
+But if you have a huge number of inputs or data, then we will maintain the data in external files like
+
+it can be JSON file or it can be CSV or it can be Excel.
+
+So there are multiple sources we can maintain them.
+
+So first we will start with simple test.
+
+And by hard coding the data.
+
+Because we need to understand how we can repeat the same test multiple times.
+
+Okay.
+
+So for that we have a special uh marker is available which is called parameterize which is comes from
+
+playwright not which is comes from pie test actually.
+
+But playwright is not having any parameterized mechanism.
+
+So we have to take the help of Pie test.
+
+Right.
+
+So let's go back to PyCharm.
+
+And now I'm going to automate a simple test here for data driven I'll show you multiple tests.
+
+Don't worry you will able to understand this.
+
+Now let me just go to a page here web page.
+
+So here my data driven test is in the search box I will provide the product name.
+
+So for example I pass some text here and after that I will click on search button.
+
+And then here sometimes you may have only one product or you may have multiple products.
+
+I just want to verify any product is displayed here with this particular text.
+
+Whatever I provided here just to provide only laptop.
+
+So with this particular keyword, is there any product displayed in the search as a search result.
+
+So that I want to verify that is actual test.
+
+So in this test I will pass multiple product names here.
+
+So each and every product I want to check this particular product is present in the result uh search
+
+results okay.
+
+So I will pass 4 to 5 different products.
+
+I will try to hard code them in a test itself.
+
+Later I will show you how we can specify the different sources files, external files.
+
+So let us try to automate this test.
+
+So go and create new directory for today's class.
+
+Day 33.
+
+And inside this I'm creating a new Python file.
+
+I'll call it as a test underscore data driven dd underscore.
+
+Uh, I call it as a item or items.
+
+Okay, now I just created a simple, uh, file, and, uh, we need to import few things.
+
+Py test is mandatorily required because we are going to use py test feature.
+
+And apart from the import expert and playwright and browser context is optional here because we are
+
+not going to do anything with the context.
+
+We just want to repeat the test multiple times, and if you still want to use browser context, you
+
+can still use it.
+
+Nothing wrong in that.
+
+Okay, so before writing the test.
+
+So I will have some data need to maintain in some data structure or some collection.
+
+So Python there are multiple type of collections.
+
+We have a list collection set dictionary right.
+
+There are many things and these are different collections.
+
+So most of the times we prefer to keep the data in one of the collections.
+
+So it depends on the type of the data.
+
+Sometimes we need a list, sometimes we need a dictionary, sometimes we need a set.
+
+If you don't have any duplicates.
+
+So it depends on the test data.
+
+We will choose a proper collection.
+
+So here I will maintain the data in a list collection.
+
+Especially I will create one collection variable I call it as a search underscore items.
+
+And in this list I will provide a different product names.
+
+In this list I will provide different product names, let's say laptop, gift card, smartphone and
+
+monitor.
+
+So I will run one single test case multiple times with the different sets of products.
+
+Okay, I will search each and every product and then I will find out at least one product is displayed
+
+in the search result.
+
+So this is my simple test data I've taken.
+
+Now let us start creating the test.
+
+So here we are not going to use any looping statements to repeat the same test multiple times.
+
+Okay, we will also automatically take care of it as part of data driven testing.
+
+So that is the beauty of creating the data driven test without creating any looping statement.
+
+We can simply run the same test multiple times.
+
+It is exactly same as data provided in testing.
+
+When you're working with selenium, you are aware of IT.
+
+Data provider.
+
+In testing, exactly the same similar kind of concept is implemented in Pytest.
+
+Okay, so first of all, let us start writing the test method and then we will see how we can repeat
+
+multiple times.
+
+So I'm writing a test method def call it as a test underscore search underscore item or items whatever.
+
+So this is my test.
+
+And what are the things we required when you're writing the test we need a page feature.
+
+And this we will get the from the page class.
+
+And that also we need to get it from here.
+
+And so I'm not creating browser context.
+
+If you need you can also create a browser context directly.
+
+So I'd say page dot go to and go back to the URL.
+
+So you need to go to the main URL.
+
+This is the actual base URL which we need to provide.
+
+Okay.
+
+So once you launch your application then we will just go back to this input box.
+
+And we need to provide some text here.
+
+And then we need to click on the search button.
+
+So inspect this element and take the CSS.
+
+This is the CSS I'm going to use.
+
+And this is for input box or search box page dot locator CSS.
+
+And to fill the text we can use fill method.
+
+And here actually here we need to pass the one of the product item okay.
+
+So later I will show you how we can pass this data one by one into this fill method.
+
+So here we need to pass.
+
+So later we will see how we can pass.
+
+So here we need to pass item name.
+
+Here we need to pass item name.
+
+So we will see this how we can pass this item name okay.
+
+Because as of now there is no connection between this collection and test function.
+
+Both are totally different.
+
+So we need to access this inside the test function.
+
+And also we need to read each and every item that we need to fill here.
+
+And after that we need to click on this search button inspect this element.
+
+And this is the CSS for the search button and page dot locator.
+
+And here just click okay.
+
+So now we will also add a session here.
+
+So suppose I'm taking some input element here and how we can do the verification.
+
+I'm just searching for the laptop.
+
+And if I look at here there is one product displayed and sometimes you may have multiple products,
+
+but we will create one single locator which is able to capture single or multiple products, whatever
+
+it is.
+
+So if I inspect this element and look at this, this is anchor tag.
+
+Actually this is the name of the product.
+
+But where exactly it is present inside the H2, inside the H2 and anchor tag.
+
+So this anchor tag, we don't have any proper proper attributes other than h href.
+
+So we will take the help of parent.
+
+So first we will go to parent and inside this anchor tag because this combination is matching with one
+
+element or multiple elements.
+
+Sometimes it match with one element or multiple elements or multiple items.
+
+So I'm taking this.
+
+First I go to H2 which is in header tag currently one element.
+
+I'm also taking the name of the product say anchor tag.
+
+So this is pointing to the element.
+
+Now I'm putting one assertion here.
+
+Assertion.
+
+So what is an assertion page dot locator.
+
+First we need to capture the locator on top of the locator we can add assertion okay.
+
+So one important thing sometimes this particular CSS match with single or multiple elements.
+
+Sometimes when you search something you may have multiple products also.
+
+Right.
+
+But we need to capture at least one product and we can verify.
+
+So what is our intention of the test.
+
+So whatever the keyword I provided here with this keyword, there should be some product displayed on
+
+the search results.
+
+It can be one product or multiple product.
+
+Doesn't matter.
+
+At least one should be there.
+
+So if it is a one product there is no problem.
+
+But sometimes if I have multiple products, we can grab at least one product.
+
+So how to grab one product here?
+
+Suppose currently it is pointing one product, but sometimes it is pointing multiple products.
+
+Then I want to get the first product at least.
+
+So how we can get the first product if it is matching with multiple elements dot end.
+
+So we have that called end to end of zero.
+
+Index will start from zero.
+
+So this will actually return an one single product item.
+
+Even though if you have one item or multiple items doesn't matter, the first item will be return so
+
+that we can confirm at least one product is displayed in the search result with that keyword, so I'm
+
+naming it as a first result.
+
+Okay, now we want to verify.
+
+So this first result means what this is the product should contains a laptop is a keyword which because
+
+that we are going to pass it here for now I'll pass a laptop here and later I will parametrize multiple
+
+inputs.
+
+For now I'm just hardcoding one input.
+
+So once I take this element then we can put assertion using.
+
+Expect the locator first result dot.
+
+So how we can verify the text in the locator to contain text to contain.
+
+I'm using because I'm just providing only laptop.
+
+But in the results you can see something else 14.19in some other text is also displayed.
+
+So what I'm going to do here contain text here.
+
+Uh, whatever the text I'm providing here, the same text I should pass here, same text I should pass
+
+here.
+
+And one more thing here I'm passing everything is lowercase character, but here it is uppercase character.
+
+L is an uppercase character.
+
+So to ignore this case sensitivity, we can pass one more parameter inside the to contain text.
+
+So to ignore the case sensitivity you can simply say.
+
+Suppose.
+
+If you don't provide that, it will fail.
+
+Definitely, because here the text contains L is an uppercase.
+
+But here we are passing the lowercase.
+
+So definitely fail.
+
+So to ignore the case sensitivity we can pass another parameter say comma ignore case equal to true.
+
+So we need to additionally pass one parameter in the assertion.
+
+Okay.
+
+So this is a simple test.
+
+So so far I have just defined the data.
+
+But I have not used this data in our test function.
+
+I've just hard coded this data.
+
+This is simple test actually right now the second step how we can pass this data to the test.
+
+That's the one thing.
+
+Second thing is how we can repeat the same test multiple times.
+
+The first time I want to execute the test with the laptop.
+
+Second time gift card, third time smartphone, fourth time monitor.
+
+So how many times I want execute the test method?
+
+Totally four times I want execute.
+
+So now we need to parameterize this data to our test function or test method.
+
+So to do that the pi test we have a special marker is available.
+
+Or we can call it as a decorator which is at the rate pi.
+
+This feature comes from pi test, pits, not from the playwright.
+
+Remember.
+
+Pi tester.
+
+Dot.
+
+Mark.
+
+Dot.
+
+Mark.
+
+Dot.
+
+Parameterize.
+
+Parameterize.
+
+See the spelling carefully.
+
+It is not t r okay t r I z e.
+
+Parameterize pi test dot mark dot parameterize.
+
+So this is the decorator we have to use to repeat this test function multiple times.
+
+But how many times we want to execute here we need to specify something.
+
+So we already define the data in the search items which is basically a collection.
+
+And we can pass it here.
+
+And from the search items we need to get each and every item one after another.
+
+And to get this value we will create one more variable here in the double quotation I call it as item
+
+item.
+
+So how exactly this will work here.
+
+This is a collection.
+
+So suppose if you don't have a collection you can directly specify this here.
+
+Not a problem okay then what will happen the first time?
+
+Whenever.
+
+Whenever you run the test.
+
+First time, first round of execution, the first item will be stored in item.
+
+And that again we have to pass into the test functions.
+
+Currently, test functions taking only page fixture is not taking any item.
+
+So the same item we need to pass into the test function.
+
+So here the same item we need to pass.
+
+So first round of execution laptop will be saved into item.
+
+And that is the parameter we are passing into test function.
+
+The same item we have to fill inside the test box and the same item we have to verify in the expectation.
+
+Now second round of execution, the same test function will be executed with the second parameter.
+
+Gift card will be stored in item.
+
+Now same thing will be passed as parameter.
+
+Now it will search for the item.
+
+Click on the search box and verify this third round of execution.
+
+It will take another parameter.
+
+Next round it will take another parameter.
+
+So how many parameters we are passing here.
+
+So those many times the test function will be executed.
+
+So instead of writing huge data here inside the function we will keep it in one collection variable.
+
+And that variable you can refer.
+
+This is the simplest way.
+
+Okay.
+
+So this is how we can simply automate a data driven test.
+
+Let us see the execution part.
+
+So step number one what I have done we just maintain the data in a some collection.
+
+And after writing the test function we use a separate decorator called Pytest mark parameterize.
+
+And here we specify this collection and that from that each and every item will be stored in this variable.
+
+And that is also we need to parameterize to the function.
+
+We should not forget this along with the page fixture we need this item also.
+
+And this item we are passing into the text box and then we are verifying into the expectation.
+
+Now how many times this test function will be executed.
+
+Now four times it will execute.
+
+So first time, second time third time and fourth time okay.
+
+But some of the products are already available in the website.
+
+But some product one of the product is not available.
+
+So definitely one time the test will fail.
+
+So we'll see that later.
+
+So now I have done my test.
+
+Let me run this test.
+
+So four times it will repeat.
+
+We have not written any looping statement to repeat the test.
+
+So this particular decorator or annotation will take care of it.
+
+This is built in feature from Pytest.
+
+Okay now so let us run the test to run the test.
+
+Whichever way you want you can run it.
+
+You can just right click here.
+
+Modify run configuration I'm just trying to run edit mode.
+
+Say apply.
+
+Say okay right click and run.
+
+So just notice here the first time it is launched laptop it is taken output.
+
+It is closed.
+
+Now second time again it is run and gift card closed.
+
+Now third time again is open.
+
+The application smartphone closed.
+
+Now next time last one monitor.
+
+So for monitor there are no products here.
+
+So definitely it should fail for the monitor.
+
+There are no products list in the search results.
+
+So it is failed definitely.
+
+So four times it is executed with the different items.
+
+So first time laptop gift card smartphone monitor.
+
+So one is got failed three get passed.
+
+So why it is got failed because the product is not there in the search results.
+
+So it is got failed.
+
+That expectation is got failed.
+
+Okay.
+
+So this is how we can automate data driven test.
+
+So one single test we will able to repeat multiple times by using this particular decorator at the rate
+
+pytest dot mark dot parameter.
+
+This is built in from Pytest.
+
+So that's the reason we need to add this marker in the testing file for skipping and grouping.
+
+We have added some markers.
+
+They are user defined markers.
+
+They're those markers we need to attach to the pytest.
+
+But here these are built in.
+
+Similarly pytest are marked or skip is also there for skipping the test.
+
+Similarly, parameterize is one of the marker available in pi test, not from the playwright.
+
+Okay so now.
+
+So this is simple test.
+
+We have provided a few items here.
+
+And accordingly my test is executed multiple times.
+
+Now sometimes we need to pass the combination of data like username and password.
+
+So in that case how we can automate the test.
+
+Here we pass data in the list form.
+
+So one after another simple one single set of data.
+
+But sometimes if you look at the login screen you need to pass username and password Two combinations
+
+of data we need to pass.
+
+Now let's see how we can automate that same procedure.
+
+Same decorator, no change.
+
+But the way of specifying the data will be different.
+
+Other than this, everything is same procedure.
+
+Okay, the way of maintaining the data in the collection is little bit different.
+
+And even this test is also I'm going to show you.
+
+Hard coded data.
+
+Then I will show you.
+
+External files.
+
+So let's go to login test.
+
+So again go to the same application.
+
+And in that application I already created a few logins.
+
+So only one login is valid and rest of them are invalid logins okay one login is valid email address
+
+password and rest of them are invalid.
+
+I've created 3 to 4.
+
+So I'm going to run the same test login test multiple times with the different sets of data.
+
+So let us try to automate login test.
+
+Now same application and go to.
+
+This is the main page from the main page.
+
+First we need to click on the login.
+
+And here we need to provide email address.
+
+For now I'm just passing a valid email address.
+
+And also I'm passing a valid password.
+
+If you do not have username and password, you can also create by clicking on register.
+
+You can create multiple username and password.
+
+So that is up to you.
+
+So don't use existing one.
+
+Whichever I'm providing you can create your own username and password.
+
+So this is a valid login.
+
+Just observe the behavior.
+
+Observe the test case.
+
+So when I pass valid data clicking on the login.
+
+So what is happening.
+
+It is successfully logging.
+
+So how we can verify that we can verify this logout is present or not.
+
+This logout is present or not visible or not.
+
+That is one assertion we can do right.
+
+Suppose uh, when I pass invalid data for example.
+
+So I'm passing some data like this.
+
+Invalid data I'm passing and clicking on the login.
+
+So then what happens.
+
+It is giving some error.
+
+So if I pass a validator login should be successful and logout link should be visible.
+
+If I pass invalid data then login should not be successful and this will show some error message here.
+
+This will show some error message.
+
+Okay.
+
+That error message should be visible.
+
+And also it should be on the same login page.
+
+The page URL should be this one.
+
+This is also we can verify.
+
+Okay so this is the test case.
+
+If the login is valid or when I pass validator successfully logged in and logout link should be visible.
+
+If I pass invalid data, error message should be displayed.
+
+Still it is present in the login page.
+
+These are the validation we have to do.
+
+And whenever you want to do automation testing, especially data driven testing, try to cover both
+
+valid data and also invalid data.
+
+That is important validator and also invalid data.
+
+So here we need to understand few important things, so I'll give you a few things.
+
+So listen carefully.
+
+Accordingly we will try to automate.
+
+So let us say I pass a valid data.
+
+My data is valid.
+
+Login is successful.
+
+Then what does it mean?
+
+My test is passed or failed.
+
+You have to respond so my data is valid.
+
+Login is successful.
+
+Then my test is passed or failed.
+
+My test is passed.
+
+So when I pass valid data my login is unsuccessful.
+
+Then my test is passed or failed.
+
+When I pass valid data, login is not unsuccessful.
+
+That means what my test is failed.
+
+Even though we pass a valid data, sometimes our test will fail.
+
+Negative case.
+
+This is one combination.
+
+Suppose when I pass, let's say invalid data, when I pass invalid data login is successful, then my
+
+test will pass or fail.
+
+My test is fail because when I pass invalidate I should not be successful, but unfortunately successful.
+
+That means my test is failed.
+
+When I pass invalid data, my login is unsuccessful.
+
+Then what does it mean?
+
+My test is passed?
+
+Okay, so you need to always remember this kind of a combinations when you automate data driven test
+
+case.
+
+So valid and invalid data we need to specify in the data set okay.
+
+So sometimes when you pass invalid data login is successful but still because it is invalid it should
+
+not be successful.
+
+That's our expectation.
+
+So we should fail the test okay.
+
+Similarly when I pass valid data, if it is unsuccessful that is negative test case.
+
+So it should be failed.
+
+So by remembering these four different combinations we will try to implement the test case.
+
+Okay.
+
+Let's go back to the pie chart.
+
+Okay.
+
+So now I'm going to create a simple test login test.
+
+And then we will see how we can maintain the data and how we can pass the data.
+
+First we will start creating that function.
+
+Go back new Python file test.
+
+Underscore data driven test.
+
+Underscore login.
+
+Okay.
+
+Login.
+
+So how will maintain the test data.
+
+I'll show you later.
+
+First of all let us try to implement the test case.
+
+So for that we need to import py test and other things.
+
+So let me import this data.
+
+We will maintain in the hard coded data I will maintain some data structure.
+
+I'll show you that.
+
+First of all let us try to implement test function.
+
+So def test underscore login data driven.
+
+So I'm just giving some name.
+
+But for now I'm just taking only a page picture.
+
+feature actual data I will take later.
+
+So first of all we need to launch page page dot go to and you need to go to the first main page.
+
+This is the main page.
+
+Okay.
+
+Right.
+
+So now let us uh once you go to the page I am also directly go to the login page.
+
+Again I'm not clicking on the login every time.
+
+So I directly go to the login page URL.
+
+This is our login page.
+
+It will navigate directly to the login.
+
+Now we will try to fill the form.
+
+So what is the form here.
+
+Email address password.
+
+And then we need to click on the login.
+
+So these are the three elements.
+
+And again when you pass email we need to pass email address password and then login.
+
+So two input elements we required here right email password.
+
+So let us inspect this email element.
+
+And this is ID available.
+
+So let's go back and look at this.
+
+page dot locator dot fill.
+
+So here actually we need to fill the data.
+
+So email ID we need to fill.
+
+So later I will show you this.
+
+Okay.
+
+For now make it empty.
+
+So here we need to pass email ID later I will pass it.
+
+As of now we are not maintaining any data.
+
+And similarly let's go back and get the password.
+
+And ID is available for the password.
+
+Also let me take this page dot locator dot fill.
+
+And here we need to pass the password.
+
+Later I will pass it password.
+
+And then we need to click on the login.
+
+And this is a CSS.
+
+It is given.
+
+And we need to perform the click action on this element.
+
+Click page dot locator dot Click okay.
+
+This is a form actually.
+
+So we just fill the form here.
+
+Fill the login form now.
+
+So now the validation come into picture.
+
+So very important validation.
+
+As I said before all combinations we need to cover.
+
+So what is the combination data is valid.
+
+And then we need to do some kind of validation.
+
+If the data is invalid then we need to do another combination.
+
+So if the data is valid login is successful means my test is passed and similarly data is valid, login
+
+is unsuccessful.
+
+Then my test is failed.
+
+This is what these are one combination.
+
+Now if the data is invalid but my login is successful, that means failed data invalid login successful
+
+is failed again, data is invalid and login is unsuccessful.
+
+Then my test is passed.
+
+So these are the four different combinations we need to cover inside the test.
+
+So the first combination.
+
+Okay.
+
+So whenever you are automating these type of tests.
+
+So you will take username and password as part of data.
+
+That is fine.
+
+But you need to also specify the data is valid or not.
+
+Okay just a moment.
+
+Okay.
+
+So whenever you are passing email address password.
+
+Before that before automating the test you will prepare the test data.
+
+Right.
+
+So at the time of preparing the test data itself, you should be aware of which one is valid data.
+
+Which one is invalid data because the whole test is depending on the part of invalid or invalid data,
+
+so that you need to aware.
+
+So before starting the data driven test.
+
+And we will also maintain that in the as part of the test data, along with email ID, password and
+
+whether the email password is valid or not.
+
+Okay, so before continuing this, because I have already logged in right before that, I will maintain
+
+some data here.
+
+So because this time we have a email address and password, two combinations.
+
+And also we will maintain another set of data which is valid or not so totally three inputs.
+
+One is email address, one is password.
+
+And whether that email password is valid or not.
+
+Three types of inputs.
+
+So how we can specify that.
+
+So we will take one list collection again one more time.
+
+See this login test data.
+
+This is actually a list basically okay.
+
+But in the list we have a combinations of data email password valid or invalid email password valid
+
+or invalid.
+
+So there are actually three items.
+
+So all three are unique right.
+
+So these three are totally different sets of data.
+
+So we can use a set collection Action inside the list, we can define the set also.
+
+So this is another type of data we will specify.
+
+So I'm taking first set how we can represent the set in Python using open brackets.
+
+So here I will put one email address.
+
+See this.
+
+This is my first set of data.
+
+So this is my email address password.
+
+And this data is valid okay comma.
+
+Another set of data say comma can continue in the same line.
+
+Or you can put in the next line.
+
+So in the next line again another set of data I'm taking another set of data I'm taking here.
+
+So this time I will pass some invalid username and password.
+
+So this is another combination of data.
+
+This is the email address password.
+
+This data is invalid.
+
+So when I pass invalid login should not be successful.
+
+That's my expectation two inputs.
+
+Now third input I will also pass another input.
+
+This is also invalid data.
+
+Invalid.
+
+Uh, this is again one more invalid email address.
+
+Invalid password.
+
+This is invalid data.
+
+And sometimes you can also check with blank email address and blank password.
+
+That is also you can specify.
+
+So you can put n number of data sets here.
+
+Okay.
+
+Now the overall everything is a list actually.
+
+But inside the list contains a set collection.
+
+This is one set.
+
+This is another set.
+
+This is another set.
+
+This is another set of data.
+
+You can put n number of inputs.
+
+As of now I'm taking username and password along with valid or invalid.
+
+Sometimes you may have multiple inputs.
+
+You can pass n number of inputs okay.
+
+This type of structure we have to follow if you have a combinations of data.
+
+Now we need to use this data in our test okay.
+
+So how we can use it.
+
+We have to add one decorator at the rate by test dot mark dot parameterize.
+
+And here this is important.
+
+In the previous example how we specified.
+
+First we specified this list collection comma from this list.
+
+From this list each and every.
+
+This is one item.
+
+Actually this is another item.
+
+So if I go back and see the previous example this is individual items.
+
+And this is the list collection.
+
+So one by one it will be stored in item.
+
+But this time here this is the one item.
+
+This is the second.
+
+This is the third.
+
+This is the fourth okay.
+
+So this login data from the login data we have to capture one by one.
+
+So if I put some variable for example let's say data then what happens from the login test data.
+
+The first record whatever is there the whole thing will be stored in one single variable instead of
+
+that, because we need these three values in three different variables.
+
+So then only I can pass here email address password separately.
+
+If I combine everything into one single part or one single piece, we cannot pass it.
+
+So if I use a single variable, the whole thing will be stored in one single variable.
+
+The whole one record will be stored in one single variable.
+
+We cannot split them later.
+
+So instead of creating one single variable, we will create multiple variables.
+
+How many inputs we are passing here three inputs for one combination.
+
+So the first input is what email.
+
+So email comma second input is what password.
+
+Second input is password.
+
+And third input is what valid or invalid for that.
+
+Also I will give one variable name let's say validity like this.
+
+So three variables I have defined for three different inputs.
+
+I defined three different variables.
+
+Exactly the same way.
+
+The same three variables.
+
+Again, we need to pass inside the test function.
+
+Same procedure.
+
+So in the previous example whatever we have done, same thing we repeated.
+
+But in the previous example we have only one single variable because we have only one single set of
+
+data.
+
+But this time we have multiple sets of data in one combination.
+
+We need three different variables, and we need to also pass three different parameters inside the test
+
+function.
+
+Now this particular email I will pass inside the fill.
+
+Same here this password I will pass it here.
+
+And once you click on the login we need to start validation.
+
+Validation.
+
+So when you do validation we will take the help of this validity value.
+
+It can be valid or invalid.
+
+So what is our requirement.
+
+If it is a valid login is successful then my test is passed.
+
+Or if it is login is unsuccessful then my test is fail.
+
+So all four combinations we need to cover in our test.
+
+So the first combination is what I'm taking this validity true or or valid or not.
+
+So I'm writing one if condition.
+
+If the validity are equal to validity equal to for example valid.
+
+So assume that I'm passing the valid data.
+
+So then what we should do now if it is a valid what we are expecting, the log out link should be present,
+
+right?
+
+If the log is successful, the log out link should be present.
+
+So for example I'm passing my valid data.
+
+So then my first input is valid.
+
+So I'm passing the first one test 123 login.
+
+So this logout should be visible.
+
+This is my verification.
+
+So inspect this log out and you can take any of this input.
+
+One element is matching.
+
+This is the element actually.
+
+So or else you can use false.
+
+If you want to write other CSS, you can simply write another way.
+
+This is giving class.
+
+But this is not unique.
+
+Maybe some elements also having same class.
+
+If you want to write another one, you can use href in the CSS.
+
+Let me write it anchor tag and h href equal to slash logout.
+
+Right.
+
+This is our CSS for the logout.
+
+So by using this I'm able to grab it.
+
+So if the validity equal to valid then what we should do.
+
+Page dot locator.
+
+Get this logout link.
+
+This is our logout link.
+
+And what we need to verify.
+
+It should be visible.
+
+So expectation expect.
+
+Okay.
+
+Expect logout link dot to be visible, to be visible.
+
+But sometimes after clicking on the login link, it may take few seconds of time.
+
+So you can specify inside this to be visible instead of specifying page dot wait timeout.
+
+Inside this assertion also we can provide the time.
+
+So this is again another option.
+
+So we can provide timeout equal to let's say 5000 max you can provide.
+
+So this is optional.
+
+Or sometimes if you want to use it.
+
+Or you can use page dot page or page dot wait timeout.
+
+Also you can use wait for timeout.
+
+Also you can use but this is inbuilt in the assertion.
+
+So if the validity value is equal to valid what does it mean.
+
+If the data is valid then logout should be visible.
+
+This is validation.
+
+So what we have done, if it is a data valid successful then my test is how we can confirm our test
+
+is successful.
+
+Login is successful or not.
+
+If the logout link is visible then login is successful, right?
+
+So that's the first one is verified.
+
+So the data is valid.
+
+Login is successful.
+
+My test is passed.
+
+So this combination is done.
+
+Suppose if the validity is invalid then what we should do.
+
+Else.
+
+Else if the validity value equal to invalid.
+
+So the condition we no need to put because validity equal to valid we already face.
+
+If it is not matching then it will come to else block.
+
+So in else block what we need to verify.
+
+We need to verify the error message.
+
+So for example let's say I'm passing some uh go to login again.
+
+So I'm passing some invalid email address and click on the login.
+
+So this is the error message I want to verify.
+
+So to verify this error message you can just inspect this error.
+
+The whole error message is this one.
+
+There is a class attribute actually.
+
+So inside this div class attribute that error message will be displayed.
+
+So you can take this class.
+
+And if you put here it is matching with the whole error.
+
+So zero element because this is the class we should put a dot before that.
+
+Now let us take this element and verify page dot locator.
+
+And this is the locator.
+
+This is actually what error message.
+
+So error underscore message.
+
+And we will verify it is also visible.
+
+So another expectation expect that error message dot to be visible.
+
+And if you want to put timeout you can also put timeout equal to 5000 milliseconds okay two validations
+
+are done.
+
+So if the data is valid login is successful then my test is passed.
+
+If the data is invalid, error message should be displayed.
+
+And also I can put one more assertion.
+
+The page should be remains the same on the login page itself if the login is unsuccessful, then it
+
+remains the same page.
+
+So the URL we can validate.
+
+So whatever URL we pass at the beginning, same URL should be there if the login is unsuccessful.
+
+So here I'm adding another session expect page.
+
+So this time I'm putting expectation on the page URL.
+
+So I'm taking page picture page dot so we can verify the URL to have URL you can pass it.
+
+So this is another session.
+
+This is for what this is for uh checking error message.
+
+And what is this.
+
+This is for checking same login page.
+
+Okay.
+
+So this is how we need to do it.
+
+So this is covered all four combinations actually.
+
+So how because the data is valid logout is link present expectation will pass.
+
+And if the data is invalid for example then else block will execute.
+
+Error message should be there.
+
+So first combination is okay.
+
+And what about this one?
+
+If the data is valid login is unsuccessful.
+
+It should be failed.
+
+Then what will happen?
+
+Suppose if the data is valid.
+
+If the login is failed on the UI for example, then this.
+
+You could not find the logout link.
+
+Definitely this assertion will fail.
+
+So that is also covered.
+
+And in the second scenario if I pass invalid login for example and login is successful also failed.
+
+So if I pass invalid login means what else block will execute?
+
+If the login is successful when I pass invalid data login is successful, my test should fail.
+
+Means what?
+
+The error message should not be there if the login is successful.
+
+So here this assertion will definitely fail.
+
+So these all four combinations we have covered in single if else condition.
+
+So this is how we need to automate.
+
+So how we have parameterized this data.
+
+We maintain the data in the list collection.
+
+And to pass this data in our function, we provide a data decorator by parameterize and three variables
+
+have taken for three different type of inputs.
+
+And this is the list collection name and same three variables.
+
+We need to pass inside the test function.
+
+And these three variables have used here.
+
+Email, password and data is valid or not okay so this is how we can automate the data driven test.
+
+Now let us run the test and see how many times it will pass.
+
+How many times it will fail.
+
+So what is your guess?
+
+My first input is valid and rest of all inputs are invalid actually.
+
+So what is your guess?
+
+Will my test cases will fail or will my test cases passed?
+
+How come?
+
+So let me show you.
+
+So let me run this first of all.
+
+So test DD login I'm running in the header mode again hyphen hyphen header there and say apply.
+
+Okay, then run it.
+
+At this point, I'm successfully logged in.
+
+My test is passed.
+
+Second time is failure.
+
+Third time is also login unsuccessful.
+
+Is going very fast and fourth time is also logging unsuccessful.
+
+So totally four inputs are passed.
+
+Actually one, two, three, four, four times are executed.
+
+And if I look at here, all are passed.
+
+Actually, even if I pass invalid data passed, my test is got passed.
+
+Even if you pass validate also my test is passed.
+
+How come?
+
+So why it is get passed.
+
+All of them are passed.
+
+You can see collected four items.
+
+Four items got passed because we passed invalid data also.
+
+Right.
+
+But why?
+
+All four are got passed.
+
+Any confusion here?
+
+Why four Ferrar got passed, even though if you pass some invalid data for got passed.
+
+Why?
+
+Because when I pass, invalid data, logging is unsuccessful.
+
+That means my test is passed.
+
+Even here, when I pass invalid data, my logging is unsuccessful.
+
+So this is also passed.
+
+Even in the fourth combination.
+
+Also, when I pass no data, my logging is unsuccessful.
+
+That's the reason these three got also passed right.
+
+But when they will fail, if I pass invalid data, if login is successful then they will fail.
+
+Otherwise they will pass.
+
+So even positive and negative test cases also as per our expectation they have passed.
+
+Okay, so this is how we can automate test.
+
+We can execute the same test function multiple times with different sets of data.
+
+Okay.
+
+This is how we can use parameterize.
+
+This is the one decorator is available in Pytest.
+
+test.
+
+Now, the previous example and this example we have seen just we have hard coded the data in the same
+
+test and we just passed as a parameters.
+
+But if your data is very huge, if you have ten inputs or 150 inputs, then it is not recommended to
+
+keep inside the same test.
+
+Don't hard code that's not recommended.
+
+Instead, we can go with the external files either.
+
+Most of the times we prefer either JSON file, CSV or sometimes Excel file, but Excel file is also
+
+very weighted file.
+
+So most of the time we go for JSON or CSV.
+
+But I will also show you Excel file.
+
+Three combinations okay.
+
+So the next same test I will show you.
+
+But this time we will take data from CSV file.
+
+I will show you and Excel file and JSON file.
+
+So same type of data we will specify in external files.
+
+But the test case won't change.
+
+Test case is exactly the same but the way of specifying the data in external file.
+
+Because when you put the data in external file, we have to read the data.
+
+So some additional code we need to write.
+
+This is not straightforward because here the data is available.
+
+So we directly specify them.
+
+In the parameterized decorator we are passing as parameters.
+
+But if this data is present in some external file then we need to add some additional code.
+
+But rest of the piece of code, rest of the function and everything is exactly same.
+
+No change.
+
+Okay, let us see now so how we can automate same test by using external files.
+
+So I'm going to show you three different files using JSON.
+
+Because JSON is very famous which we are going to use in even AP testing when you're working with AP
+
+testing.
+
+Even in AP testing also we will have data driven test.
+
+So JSON is more preferred because it's very lightweight.
+
+And when you do web automation, either CSV or Excel file will be preferred.
+
+But when you do API testing, JSON file will be preferred.
+
+Remember, these are the only three combinations most of the times we will use now.
+
+So I prepared all some test data here.
+
+So just create one new folder called test data.
+
+Inside this we will maintain all test data files.
+
+So I have three files.
+
+First of all let me show you JSON data dot JSON JavaScript object notation.
+
+This is also one of the format.
+
+Look at this.
+
+The same login data I provided in the JSON format.
+
+Actually, this is the JSON array which contains the JSON object.
+
+So this is one set of data.
+
+This is another set of data third and fourth set of data.
+
+So this is the JSON format.
+
+And now from this JSON we want to read email password and validity.
+
+And then accordingly we will automate the same test case again.
+
+But data source is different.
+
+So let us see how we can automate data driven test case using JSON file.
+
+So I already maintain the JSON data.
+
+CSV data is also there.
+
+I will show you later.
+
+So what I'll do I will create a new test.
+
+So test underscore dd underscore.
+
+Uh again login same login.
+
+But this time I'm going to use JSON file test dd login JSON and the same test I'm copying.
+
+There is no change at all.
+
+So to create a pie chart no need to create in PyCharm.
+
+Actually you can create a JSON file externally.
+
+Also you can just open the notepad, copy the data, save the file as a dot, JSON as an extension.
+
+Simple.
+
+You can just open some notepad.
+
+So once you open the notepad.
+
+So this is the previous one.
+
+So open the notepad.
+
+And here you can put some JSON data.
+
+Only file extension should be different.
+
+So whatever data you have you keep it in the some notepad like this.
+
+And save the file as a JSON like a save as you should use save as not the save same.
+
+When I say save, it will be saved as a txt file, but we should save it as a JSON file.
+
+So give some name here.
+
+Here you should take all files just.
+
+So here you should take all files okay.
+
+Not text document.
+
+Here you can give one extension dot JSON.
+
+And then only this file will be saved as a JSON.
+
+And once you save desktop somewhere, just copy the file and go to this test data folder.
+
+Ctrl v copy, paste or drag and drop it.
+
+And if you want to create your file directly in PyCharm, you can directly right click on the Test Data
+
+file.
+
+Go to the new.
+
+Take a normal file here.
+
+Okay normal file and here give some name dot JSON.
+
+Dot JSON is an extension.
+
+Now the JSON file is got created and copy the data like this okay.
+
+You can also create directly inside the PyCharm, so no problem.
+
+Okay.
+
+So now I'm just going to delete this.
+
+All right.
+
+So if I look at this I have a data dot JSON.
+
+And I have a file which is got created.
+
+Now whatever the test we have already automated previously.
+
+I'm just copying the same test here.
+
+But this time we want to take the data from the JSON.
+
+So we should remove this part.
+
+Just a moment guys.
+
+All right so I've just copied the same test.
+
+But this time we want to take all these inputs from the JSON file okay.
+
+So in Python especially when you're working with the when you're working with the JSON files.
+
+So we have a built in module available in Python.
+
+We have a built in module.
+
+So we no need to install any third party things.
+
+But when you're working with Java selenium so we need to are working.
+
+We need to install some third party things to work with the JSON.
+
+JSON or CSV or Excel.
+
+But in Python we have a built in packages or built in packages.
+
+We need to import them first.
+
+So how to import I can say here import JSON, import JSON.
+
+That's it.
+
+So JSON we have to import.
+
+And after that we need to write a simple two statements just to two statement read the JSON file.
+
+Very simple I'm going to write here read JSON file.
+
+So earlier we have seen how to read data from text file.
+
+Right.
+
+Same procedure.
+
+So to read the data from text file or JSON file or any other file, first of all we need to open the
+
+file.
+
+How to open the file using open command.
+
+Open and specify the path of the file where is the path under test data.
+
+My file name is data dot JSON.
+
+Specify test data slash data dot JSON.
+
+Okay, now in which mode we want to open, we have a three modes actually reading, writing, appending.
+
+But here we are not going to write anything.
+
+We are not going to append anything, we just want to read.
+
+So we need to pass our first text file also.
+
+Same thing.
+
+So this will actually open the JSON file.
+
+We will keep that in some variable called yes.
+
+So after opening the file we have to load the data from the file.
+
+So to load the data from the file you can use like this, you can create some variable name file.
+
+And from this file we need to load the data to load the data from the same JSON package.
+
+We have one method called load.
+
+Load.
+
+And inside this we need to pass this file.
+
+So from whichever file you want to load the data opening the file is different okay.
+
+Loading the data is different.
+
+But first we need to open the file.
+
+And then we can load the data.
+
+So we open the file.
+
+And here we are loading the data.
+
+And after loading the data we need to store the data in a variable.
+
+And we call this a login data.
+
+Login underscore data.
+
+That's it.
+
+These are the only two steps we need to do for JSON file.
+
+So first step we need to open the we need to import the JSON module.
+
+This is required when you're working with the JSON files.
+
+Second step we need to open the file in the reading mode.
+
+Then third step we need to load the file using JSON package into a variable called login data.
+
+So once you get this, this login data is having the entire JSON data.
+
+So the entire data will be there inside the login data.
+
+But again, we need to split it actually because in the JSON we have data like email password valid.
+
+This is one record email password while this is another one this is another.
+
+Multiple recordsets are there.
+
+So but login data contains the whole JSON, the entire JSON data okay.
+
+So how we can split that to split this here we need to do how we can do get this login data okay.
+
+Get the login data.
+
+We cannot directly specify the variables right.
+
+Because this is a JSON file.
+
+There should be some format.
+
+So the log as I said the login data contains all the data sets, not a single data.
+
+So we need to read each and every single data set, one after another one by one.
+
+So here we need to use one for loop for reading the data from the JSON, not repeating the test function,
+
+remember?
+
+So how we can use the for loop inside here.
+
+Very simple.
+
+For I'm using one variable called data in log in data.
+
+So how exactly this will work.
+
+I'm telling you from the login data.
+
+So login data contains what all three records.
+
+And from the login data it will get the first record means what email password valid or invalid.
+
+All three inputs will be stored in this data variable.
+
+All three inputs will be stored in data variable.
+
+After that, these three inputs we need to get into three different variables.
+
+These three inputs we need to get into three different variables.
+
+But we cannot directly specify the variables here.
+
+So to specify the variables we need to keep it like this.
+
+And other than this we need to also add something called a set collection.
+
+Actually, we can write this step separately, but I'm just including here itself.
+
+Okay.
+
+Set collection.
+
+Okay.
+
+Inside the set we already have this data.
+
+Right.
+
+So what is this data contains one record set.
+
+One record set means what email password valid or invalid.
+
+So from this data here in the set collection.
+
+From the data extract email.
+
+Comma from the same data.
+
+Extract password from the same data.
+
+Extract valid or invalid.
+
+We can give a variable name called validity like this because in the JSON.
+
+Also I've given the validity.
+
+So whatever names are here they should exactly match here email password validity.
+
+But these variable names are user defined.
+
+We can give any names here.
+
+But here they should be exactly same as a JSON file.
+
+Okay, so now why here the data is giving an error.
+
+Uh, email password validity.
+
+After closing this comma, we put bracket data email again.
+
+Data password comma data validity okay.
+
+So after that we need to after this validity we need to close this open bracket actually.
+
+So this is all one parameter.
+
+And after that we need to write a for loop.
+
+So for data in login data.
+
+So here it is not needed.
+
+Here it is one bracket and then closing bracket.
+
+I'll simple I try to simplify this.
+
+Just hold on.
+
+So this is the whole thing.
+
+I'm just write multiple lines so that it will be more clear on this.
+
+Yeah this is actual syntax.
+
+Index.
+
+So for the login data, login data contains an entire JSON data.
+
+But we are getting only one data set which is having email password and valid or not.
+
+And this data again we are getting into three different parts.
+
+From this data.
+
+We are getting three different parts data of email data, password data validity and three.
+
+These three details we are passing as a we are storing into another three different variables.
+
+And these three different variables.
+
+We need to pass inside the test function.
+
+So these three different variables we need to pass inside the test function.
+
+So instead of doing this uh we can do one thing.
+
+Actually let us try to separate them.
+
+So this is not allowed.
+
+So data dot email data password data dot provided for data in log in data.
+
+So we cannot split this function like this.
+
+So let us have here.
+
+Okay so let me repeat once again this login data is actually what which contains the entire the full
+
+data JSON data.
+
+Now we have three records.
+
+So one by one it will store in data.
+
+And again here we have three records email password and valid.
+
+And those three values we have extracting here and storing into these three variables.
+
+So now we can pass email address inside the test function.
+
+That's itself.
+
+So main thing is this one we need to import the JSON module.
+
+Load the file, open the file, load the data and write the for loop inside the marker parameters,
+
+not inside the function.
+
+So the data passing should happen before the test function itself.
+
+So we should not write anything inside the function okay.
+
+Because based on the data the test function will repeat multiple times.
+
+So this is how we need to do for JSON data.
+
+Depends on the parameters.
+
+Number of parameters keeps changing.
+
+If you have multiple 5 or 6 parameters you need to put multiple parameters here and here.
+
+Also, you need to write multiple things and remember whatever the field names are there in the JSON,
+
+it should exactly match email password validity.
+
+Those keywords exactly should be exactly match with the JSON fields.
+
+But here the parameter what we specified is user defined.
+
+These are user defined.
+
+Okay.
+
+Let's let's run the test and see whether it is taking data from the JSON file or not.
+
+Same test.
+
+So obviously all tests should be passed.
+
+That is our expectation.
+
+Let me run this test dd login JSON modify configuration hyphen hyphen headed.
+
+Apply okay and run it.
+
+So we will try to understand more about Jason once you start our API testing.
+
+So there we will use Jason very well.
+
+Okay.
+
+Now this time we'll focus on web testing.
+
+Now multiple times my test is repeating and taking the data from Jason.
+
+Okay.
+
+Now all four combinations have been executed and all things are passed.
+
+Okay.
+
+This is a simple way we can do, uh, data driven test using JSON file.
+
+So this is the only thing additional step and rest of the test is exactly same.
+
+And CSV and Excel is more simpler than this one.
+
+Uh, let us see how we can convert this into CSV.
+
+Very simple.
+
+So same test and I'm making another copy and I'll make it as a CSV.
+
+CSV means what CSV file.
+
+The data is separated in the form of commas.
+
+Actually let me show you that.
+
+So I already have a CSV file data dot data dot csv.
+
+When I open this it will be like this.
+
+Actually you you're able to see the lines, but actually in the CSV file you don't see any lines.
+
+Instead of lines the data will be comma separated.
+
+Data will be comma separated.
+
+So for example let me open the file.
+
+I'm opening the file in the explorer.
+
+And I'll try to open from directly here.
+
+This is CSV right.
+
+So let me just right click I'm opening with the notepad for example editing notepad.
+
+See this.
+
+The data will be like this.
+
+So the data is separated by commas.
+
+So this is the header part.
+
+This is one record second record, third record and fourth record.
+
+So if I open CSV file in the notepad or any editors it will be like this.
+
+And if I you can also open CSV in the form of Excel, then it will show you rows and columns.
+
+And if I look at this in PyCharm it is simply showing rows and columns.
+
+Okay.
+
+This is column one, column two, column three.
+
+Again same email addresses passwords and valid or invalid okay.
+
+Let's see how we can read this data and do the data driven test using CSV.
+
+So same test I just copy paste it and we need to do changes here.
+
+So this time we should not import JSON.
+
+Instead we need to just import CSV package import CSV.
+
+This is also built in package available in Python CSV.
+
+But if you want to work with the Java there are third party imports.
+
+The third party libraries we need to import as dependencies.
+
+But in Python it is already having built in libraries.
+
+Now we need to first import CSV and after that, because this is CSV, the data is separated with commas.
+
+So we need to open the data and we need to open the file and read the data in a different way.
+
+Let me show you this.
+
+Read CSV file to read the CSV file.
+
+As usual, we need to open the file first using open command and the file path is test data slash data
+
+dot csv.
+
+Okay, but here we need to pass two parameters.
+
+We no need to specify the reading mode or writing mode anything.
+
+But there are two things we need to specify.
+
+One is one parameter is a new line.
+
+So actually in the CSV format the new line is representing a space actually.
+
+So we need to say single quotes and the CSV file follow the encoding format.
+
+There are some encoding formats that most of the time text files CSV files follow some encoding format.
+
+It will be like UTF eight, UTF 16, and so on.
+
+So here we need to also specify the encoding format.
+
+Encoding should be UTF eight single quotation.
+
+Specify UTF eight.
+
+So these are the additional two parameters we need to specify.
+
+But we don't need to specify any read or write anything.
+
+So this will return the file CSV file.
+
+Okay.
+
+Now we need to read the data from the file to read the data from the file.
+
+Actually uh, we have a method in the CSV module.
+
+So UTF should be in the lowercase.
+
+Okay so this is a code.
+
+Actually UTF should be lowercase.
+
+Okay.
+
+So for the csv file we want to read the data.
+
+Actually uh we have a different format.
+
+We have a different methods in the CSV module.
+
+But in case of JSON we have directly used JSON dot load.
+
+But here we don't have such methods here csv dot dick.
+
+Uh, we have a method called d d is a capital okay csv dot dick reader.
+
+Reader.
+
+This is a method actually.
+
+So what this method will do inside this method we need to pass a CSV file.
+
+So what exactly this method will do?
+
+This method will map each and every row to a dictionary.
+
+So for example here this is one row second row third row fourth row fifth row.
+
+Right.
+
+Each row will be considered as one dictionary like each row will be read from the CSV file and map with
+
+the dictionary.
+
+So that is the job it will do.
+
+And we need to store in a variable called as a reader.
+
+Sorry reader.
+
+So dictionary sorry each column.
+
+Sorry not each row okay.
+
+So this is one column.
+
+This is another column.
+
+This is another column right.
+
+So it will match not a column.
+
+Guys just a moment I'll let you know.
+
+Let me complete the step and then I'll explain.
+
+So basically we are reading the CSV file using Dictionary reader.
+
+Put it in the reader.
+
+Now we have not started actual reading.
+
+We need to write one for loop to read the data.
+
+So here I can write one for loop.
+
+Row in reader.
+
+Row in a reader.
+
+So what exactly what will happen inside this for loop?
+
+We already have.
+
+We need to create one variable before reading the csv file.
+
+We need to create one list variable actually login underscore data.
+
+Because as soon as you read the data from this reader, we will append the data in the list.
+
+So login data as of now empty login underscore data is equal to empty.
+
+Empty means how we can specify this is the one.
+
+This is an empty list actually.
+
+Empty list.
+
+So now as soon as you read row by row, one by one we will store in the login data.
+
+Okay.
+
+So inside this function I will say login underscore data dot append.
+
+So in the list we have a one method called append.
+
+So what is an append method will do.
+
+It will keep appending the data one after another.
+
+So now from this row we need to extract email.
+
+This is actually key.
+
+So how we can extract the data from the dictionary.
+
+If you have a key and value pair how we can extract the value.
+
+How we can extract the value using key only right.
+
+So here actually it is a key.
+
+Email is a key.
+
+Similarly another one.
+
+So row off password I'll tell you how to read this data.
+
+Okay.
+
+So password comma.
+
+The next one is row off.
+
+Validity.
+
+Validity.
+
+need.
+
+One more open bracket.
+
+Login data dot.
+
+Append.
+
+So here one more bracket is needed.
+
+Okay, so let me explain what exactly we are doing it here.
+
+So in the data dot csv how exactly the data is representing in the rows and columns or comma separated
+
+values.
+
+Let us see.
+
+So the header name is email and password.
+
+This is the header right.
+
+Password and validity.
+
+These are the headers.
+
+And now I have a actually data is present first row second row and third row.
+
+This is actual position right as of now in the CSV file.
+
+Okay.
+
+So now when I open the CSV file and what happened here, the whole CSV file data will be stored in CSV
+
+file actually.
+
+Now here what is exactly happening?
+
+CSV dot dictionary reader CSV file.
+
+So what the reader contains actually.
+
+So the reader contains the columns.
+
+The first one, second one and the third one.
+
+Okay, now in the for loop from the reader we are getting the row means what?
+
+We're getting the row.
+
+So the reader is nothing.
+
+But this one row means what the reader?
+
+How many readers are there here in the reader?
+
+How many columns are there?
+
+One, two, three columns are there.
+
+The first column will be stored in the row.
+
+So here onwards this column is representing as a row actually.
+
+So in this context here the columns becomes a rows basically okay.
+
+So here in the dictionary reader in the reader the column is there.
+
+So once you try to read the data from reader to row Email the first email.
+
+Second email.
+
+This is the first one, second one and the third one.
+
+So these three details will be stored in the row actually.
+
+Right.
+
+So from this particular row again we are passing the email.
+
+So the first row second row sorry this is the first row.
+
+Email is a key.
+
+Password is a key.
+
+Valid is another key.
+
+So when I pass email is a key it will extract the email.
+
+And I pass password is the key.
+
+It will extract this one when I pass.
+
+Uh validity is a key.
+
+Then it will return this one okay.
+
+Now the email password validity.
+
+So these three things will be getting by using this append method.
+
+And these three things will be added to the login data.
+
+That's the first round of execution.
+
+The second round of execution.
+
+What will happen again.
+
+It will get the second.
+
+Sorry guys here.
+
+Actually it is not reading the columns, it is reading the rows only.
+
+It is reading the rows only.
+
+But we are extracting the rose by using key because when I say key email, we will get the email address.
+
+When I say password then you will get this one.
+
+When I pass validity, then you will get the second order of execution.
+
+It will get the second row.
+
+So in the second row we are getting again passing the second row we are passing email is the key.
+
+So in the second row email is a key.
+
+So it will get the second email address.
+
+In the second row password is the key.
+
+Second row it will get the password.
+
+The third row validity is a key.
+
+It will return the validity key.
+
+Similarly the third time third record will be getting.
+
+So this is how it is that it will return.
+
+So here this reader contains only rows guys not the columns.
+
+This is the one.
+
+First row second row third one first one second one third row.
+
+So these details we will able to capture by using a email key.
+
+And these details we will able to capture by using password key.
+
+The third details we will able to get by using validity key.
+
+So in every round of iteration we will get email password validity separately and then appending to
+
+the login data, which is actually list collection.
+
+Yes.
+
+So when I pass email id is a key.
+
+This will return the email and I pass password as a key.
+
+It will return the password and a pass validity as a key.
+
+Return the validity.
+
+So once the first row is over then it will jump to the next row.
+
+Again, I'm passing the email as a key, returning the second email address.
+
+When I pass, password is a key, then return the second password.
+
+When I pass validity as a key, return the second validity in the next round of iteration.
+
+Again.
+
+Third email.
+
+Third password.
+
+Third validity.
+
+So by the completion of this for loop, the entire data in the CSV will be stored in the login data
+
+in the form of list collection.
+
+This is simple little bit logic based.
+
+So you need to understand this.
+
+The whole thing is depends on this one.
+
+So dictionary reader this is the main actual method.
+
+Okay.
+
+So once you get the data in this.
+
+From here everything is same.
+
+So we already have a login data.
+
+Uh, how will the data looks like?
+
+Previous example.
+
+In the previous example, we mentioned the JSON data, right?
+
+Uh, not JSON data.
+
+Uh, login data in the first example.
+
+See this how it looks like username, email address, password and valid email address.
+
+Password and valid again email address password value.
+
+Right.
+
+So this is the exact format it will maintain.
+
+So we are getting the data from CSV and converting the data in this format after repeating the file.
+
+So once we get the data in this format as usual, rest of the things are exactly the same.
+
+So go to CSV again.
+
+So now we will pass this login data.
+
+Uh here.
+
+So along with this.
+
+Yeah each row is a set of data.
+
+Exactly.
+
+You're right.
+
+Okay.
+
+Now go to this test data.
+
+So what do you what are the changes we need to we already done the parameterized changes here.
+
+And whatever data we're reading email password validity we everything is specified.
+
+And do we need to pass any additional parameters here.
+
+No need same parameters.
+
+We need to pass it here.
+
+So there is no change in the test.
+
+Only thing is this part guys okay this one and this part.
+
+This is a CSV file.
+
+Let's run the test now.
+
+So we already have CSV data.
+
+Let's go and run the test.
+
+Hyphen hyphen edit mode apply say okay.
+
+So this time it is reading the data from CSV.
+
+Now there is an error collected zero items.
+
+An error okay, sorry we haven't changed the method name.
+
+Actually we just copy pasted right.
+
+So test data login csv dot p y and here test login data driven and let's call it CSV.
+
+I've imported the CSV.
+
+Yes.
+
+Okay.
+
+So let us run the test once again.
+
+Hyphen.
+
+Hyphen.
+
+Header.
+
+Okay.
+
+Uh, launching Py.test with arguments.
+
+It is not picking up the test.
+
+Double indicates must be integers or slices or str.
+
+So data dot email data dot password data dot validity.
+
+So something is missing here.
+
+Okay.
+
+Sorry guys Just a second.
+
+Uh.
+
+In the parameterized.
+
+So we now need to pass this because we just copied this from the previous example.
+
+Okay.
+
+So we are already done this row everything we should put inside the login data.
+
+Right.
+
+This is for Jason actually.
+
+So we are using CSV.
+
+We already have the data in the login data.
+
+So login data here we don't need to use any for loop actually because we already done it here.
+
+So this we need to remove this part is not at all needed.
+
+Just like a previous example we directly pass login data.
+
+That's it okay.
+
+So why it is not needed because we already done here.
+
+So everything is there in the login data in the first approach in the without CSV.
+
+Jason how we have done so here we pass login test data right?
+
+Same thing.
+
+We need to do it here also.
+
+All right, let's run the test.
+
+So now it is started.
+
+So first is valid.
+
+Second is invalid.
+
+Third one is also invalid.
+
+And fourth one is also invalid.
+
+Totally.
+
+Four tests have got passed.
+
+So this is all about CSV file.
+
+This is very specific to CSV.
+
+Okay so now come to Excel.
+
+Excel is a little more technical than CSV, but I'll try to simplify this.
+
+Very easy to understand for Excel file.
+
+Okay so let's go and create another file.
+
+Same test.
+
+This time I'm trying to use Excel login Excel.
+
+Okay so for Excel we don't have a built in 18 package like a JSON and CSV.
+
+We do not have a built in Excel.
+
+Package in Python, so we need to install open Pi Excel.
+
+So we don't have a CSV.
+
+So remove this part entire part for now.
+
+And even this is also a remove for now.
+
+Okay.
+
+We'll try to update this according.
+
+To the Excel.
+
+So to work with Excel we need to first import one special package called Open Excel.
+
+I will write it here some notes.
+
+So the package name is open Pi Excel.
+
+Open Pi Excel.
+
+So this is provided certain methods through which we can work with Excel files.
+
+And we can grab the rows and columns and everything.
+
+Okay so let's how to install this very simple use.
+
+You need to execute one command pip install open Pi Excel.
+
+So this is a command you need to run through command prompt.
+
+You can directly run through this terminal.
+
+Or you can separately open Windows terminal or Mac Terminal.
+
+And there we can execute simple pip.
+
+Install open Pi Excel.
+
+So I have already installed.
+
+So it will just give you requirement already satisfied.
+
+But in your case it will install Openpyxl.
+
+Once it is successful you will able to use this open Pi Excel.
+
+This is the prerequisite to work with Excel.
+
+This is the prerequisite pip install open Excel.
+
+This is the third party package which we have installed.
+
+Okay, so now once we have installed then what is the next step.
+
+So once we have installed Pi test, once we have installed open Pi Excel we need to import that also.
+
+So we cannot directly import open Excel from the Open Pi Excel package.
+
+We need to import something called load workbook package.
+
+I'll tell you so from open.
+
+Okay I'll import later.
+
+So let us start writing the code to read the data from Excel.
+
+So I already have Excel file here.
+
+Data dot Excel.
+
+If I double click and it is directly asking for this pattern here.
+
+And if you do not find any format here it cannot open directly.
+
+So directly go to this explorer where exactly this test data file is there.
+
+So you can open the data dot xlsx same data I have.
+
+So again four inputs.
+
+The fourth one is blanks actually which is also invalid.
+
+So three columns data sets.
+
+This is my Excel actual file and the same Excel I copied here.
+
+Here we cannot directly create an Excel file.
+
+If you have any extensions installed then it is recognized, otherwise it won't recognize.
+
+Okay, now the step number one how to read the data from the Excel file.
+
+Reading data from Excel.
+
+It is very simple then CSV.
+
+Okay, so we can easily understand this reading data from Excel.
+
+So as usual first we need to maintain a list okay.
+
+List collection contains everything.
+
+So login underscore data I'm creating an empty list.
+
+This is an empty list because later once you read the data from Excel we will store it into the login
+
+data okay.
+
+So now we already have an Excel file.
+
+We need to load that.
+
+So how to load Excel file.
+
+We cannot open Excel using open method.
+
+So those methods won't work for Excel case.
+
+This is a little bit different.
+
+So we need to directly load this Excel data file.
+
+So to load it again what is an Excel file contains Excel workbook.
+
+And what is an Excel workbook.
+
+Contains Excel sheets.
+
+Again sheet contains rows and columns.
+
+So this is the hierarchy.
+
+So Excel file file contains a workbook.
+
+Workbook contains a sheet.
+
+Sheets contains rows and columns or rows and cells.
+
+This is a hierarchy.
+
+See the same structure we need to follow.
+
+So from the Excel file we need to load the workbook first.
+
+So to load the workbook we have a method called from the Excel.
+
+Uh we have a open Pi Excel right.
+
+Open Pi.
+
+Excel dot.
+
+We have one method here called load workbook open Pi Excel dot load workbook.
+
+So inside this we need to pass Openpyxl.
+
+We already imported okay.
+
+So from Open Pi Excel Load workbook.
+
+And here we need to specify the path where is our Excel file.
+
+So test data slash data dot xls x.
+
+And this will actually give us a workbook.
+
+And that I'm going to store in a variable called workbook.
+
+So we have extracted workbook from Excel.
+
+And from the workbook we need to extract the sheets.
+
+You may have one sheet or you may have multiple sheets you don't know.
+
+So we have a methods here.
+
+So from the workbook we need to extract the sheet.
+
+So suppose you have only one sheet which is active.
+
+Then you can directly use active method here.
+
+This will get the active workbook.
+
+Or if you have a sheet for example then you can specify the sheet name in the bracket.
+
+So for example sheet name is sheet one.
+
+So I can say sheet one.
+
+The name also you can specify or if you have an active sheet only one sheet you can simply say workbook
+
+dot active.
+
+And this will actually return the current worksheet which is available in your Excel.
+
+So I'm also writing the comment.
+
+Or if you want to specify the name of the sheet, you can say worksheet in the brackets.
+
+Specify the name sheet name you need to specify.
+
+This is another syntax you can use one of the syntax.
+
+Currently I have only one sheet, so I'm using active.
+
+Now we grab the sheet.
+
+So now from the sheets.
+
+From the sheet we need to read each and every row from that particular row.
+
+We need to extract the email password and validity.
+
+Okay.
+
+So I will also keep open the file so that you will able to see the data.
+
+So now I want to read each and every row.
+
+And from each row again I want to read the columns data one by one.
+
+So to do that we need to use again for loop.
+
+So I'm writing one for loop.
+
+Uh then I'll explain I'll try to simplify this.
+
+Uh, first of all let me write the for loop here.
+
+Reading data from Excel sheet using for loop.
+
+So this is my loop actually.
+
+So let me explain what exactly it is.
+
+This is logging data okay.
+
+So we already captured the seat.
+
+So in the sheet there is a method called iter underscore rows.
+
+So what this method will do it will read the entire row from the Excel one by one.
+
+First time the first row.
+
+Second row third row fourth row fifth row.
+
+Like this.
+
+How much data you have?
+
+Those many number of times it will repeat.
+
+And here we can pass some options.
+
+These are optional but it is better to pass.
+
+What are those options.
+
+If I go back and see the Excel the first row is basically what it is a header.
+
+We are not going to pass this to the test.
+
+Actually write actual data is started from the second row.
+
+Actual data is started from the second row.
+
+So we should ignore the first row.
+
+Actually, we should start from the second row so that you can specify using min underscore row min
+
+underscore no from where we need to start.
+
+Second parameters values only true.
+
+What does that mean.
+
+If you don't specify this then what happens?
+
+This iter rows method will return the data.
+
+This row data in the form of an object in the form of object cell object, but not the data or not the
+
+value.
+
+But we need actual value from the cells.
+
+But we don't need the cells as an object.
+
+So we need exactly the values from the cells.
+
+So we need to specify that.
+
+Otherwise it will return object type.
+
+So values only true.
+
+We need to make this parameter true.
+
+This is compulsory.
+
+First parameter depends upon the.
+
+If you have an heading then you can start from.
+
+If you don't have any header, you can directly specify one.
+
+Or if you don't specify this, no problem.
+
+But the second parameter is mandatory values only true.
+
+So what this will do it will read first row will be stored in the row variable.
+
+Now what is this row variable contains.
+
+Now the row variable contains a first row email id first row password first row all valid.
+
+So these three values again I'm storing into three different variables.
+
+Email password validity.
+
+Okay.
+
+Now again these three values we have to store in the login data collection.
+
+This is actually list.
+
+So how we can store before storing this email password validity into this collection login data.
+
+We are converting them into string format.
+
+Why?
+
+Because at the time of reading the data from Excel, it will read the data in the Excel data format.
+
+Because Excel also they follow the data types.
+
+So for example, uh, I put some cursor in some particular cell here.
+
+Right click go to format cell.
+
+If I look at this these are all Excel data types number currency accounting date time and everything
+
+right.
+
+So when you read the data from Excel exactly whichever format this data we have here, the same format
+
+will be read.
+
+But we need to pass this data in the string format at the time of passing the data to the application.
+
+We need to pass in the string format so this additional step is required.
+
+So even though we got the data in three different variables, we need to convert each and every variable
+
+in the string format and then append to the login data.
+
+We don't directly append to the login data.
+
+After conversion, we are appending the login data and again in the email we also used our operator
+
+and empty brackets.
+
+Why?
+
+Because suppose sometimes the cell is empty like this.
+
+If the cell is empty, it is considered as a none actually, so none is an invalid type.
+
+We cannot pass it to the input boxes.
+
+So if the if this particular field is empty by default, it is considered as a none.
+
+So we should not leave that.
+
+So instead of that what we can do we can put single open brackets double quote brackets.
+
+This means this is actually space?
+
+There is no value.
+
+There is a difference between none type.
+
+No value type.
+
+So the email, if you have an email, convert that into string.
+
+If you do not have an email in the cells, make it as a space.
+
+Similarly, if you have a password, convert the string.
+
+If it is not, have a password then make it as a space.
+
+Similarly validity.
+
+So after doing all these things, we can store in the login data.
+
+So ultimately or finally we have all the data in login data collection after completion of this looping
+
+statement.
+
+Only this much code we need to write to work with the Excel file.
+
+Okay, after reading entire data in the login data, finally, we have to close the workbook.
+
+You need to.
+
+After exiting from the for loop workbook, put dot close.
+
+This is compulsory.
+
+Okay this part is for reading data from Excel.
+
+So once you read the data from Excel, rest of the code is exactly same.
+
+So go back to the test case.
+
+And here again we already have login data.
+
+So we specified this uh in the parameterize we need to specify that login data.
+
+And from the login data three values we are getting.
+
+So we need to put them in the double quotes.
+
+First one email second one password third one validity.
+
+That's it.
+
+This is again same procedure.
+
+So once you have data in the loading, login data list collection and rest of the things are same.
+
+So even if you're working with the JSON a little bit different, but CSV, Excel and hard coded data.
+
+In the first example we have seen.
+
+So all three things are exactly similar.
+
+The only thing is the data we should maintain in the list collection.
+
+So that's the only difference okay this is the logic guys now.
+
+So this will repeat multiple times depends on the number of inputs.
+
+Once you have data in the login data Then it will start executing this test function.
+
+Okay, now.
+
+So let us run the test and see whether it is using data dot xls or not.
+
+So this is Excel and modify run configuration.
+
+Hyphen hyphen edit apply.
+
+Okay then run it.
+
+So this is the last example.
+
+Guess we will close it.
+
+So now you can see the read data is reading from the Excel and passing it to the application one after
+
+another.
+
+Okay done.
+
+So four tests are executed using Excel data and it is passed.
+
+So remember guys you don't need to work with all kinds of libraries.
+
+But 90% of the times for web applications we use Excel to maintain the test data because Excel is more
+
+comfortable and convenient Convenience to specify the data, and for API testing we will use JSON format.
+
+Okay, these these two are the standard throughout the industry.
+
+So whenever you are using any external files, Excel is for web testing.
+
+JSON is for API testing with their standard.
+
+So you can ignore the rest of the format.
+
+We never use most of the times.
+
+Okay, so this is all about data driven testing using different formats of files.
+
+This is just for your understanding.
+
+I'm just showing all the format but reality we never use all the formats.
+
+Just remember Excel for web application JSON is for API testing.
+
+So I will again repeat JSON format.
+
+Once you start API testing okay.
+
+So that is all about examples.
+
+I will share all these example along with the data files.
+
+You can just try to do it okay.
+
+So that's it for today's class.
+
+We will stop here.
+
+We will continue tomorrow session.

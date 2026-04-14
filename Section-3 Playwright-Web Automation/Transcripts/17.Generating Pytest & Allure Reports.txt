@@ -1,0 +1,2319 @@
+So in the previous class, we have seen how we can do data driven testing using different sources like
+
+Excel, CSV and JSON.
+
+So today we will see how we can generate a different type of reports.
+
+So reporting is one of the important thing in our project.
+
+So at the end of the day.
+
+So once you run our automation test cases we should able to uh populate all the results in the one single
+
+report.
+
+So again uh, playwright is not providing a default reports because the playwright with the TypeScript
+
+or playwright with JavaScript is having their own reports.
+
+They provided their built in reports.
+
+But when I use with Python combination, so we don't have a specific reporting mechanism provided by
+
+Python.
+
+Why?
+
+Because most of the times we use pytest along with the Python, right.
+
+So Pytest is already providing the reporting mechanism.
+
+So apart from that we can also create a new report.
+
+So a new report is supported for all kinds of technologies.
+
+So nowadays they are also very popular.
+
+So that is the reason playwright is not provided their own built in mechanism to generate the reporting
+
+purpose.
+
+Okay.
+
+Because we have to use Py.test framework anyway.
+
+But Py.test is already providing the reporting mechanism.
+
+So that is the reason playwright is not giving any additional mechanism to generate the reporting part.
+
+Okay.
+
+So today we will see how we can generate report HTML report using Py.test.
+
+They are basically default reports.
+
+Py.test is provided.
+
+That is one thing.
+
+The second thing is reports.
+
+Value reports is very popular in the market.
+
+So most of any all time or type of technologies like Java, Python, even if you use selenium, also
+
+value reports are very popular in the current day market.
+
+Uh, we are also going to see how we can generate reports for our project and extend report is not supported
+
+in Python for now.
+
+So we will see HTML reports by test HTML reports.
+
+And actually the test reports are very basic content we can see because if you want to see graphs and
+
+everything in the tabular format, all the details in detailed way are HTML report is having minimum
+
+limitations.
+
+Uh, we don't rely on only by test report, but we will go with the report.
+
+So a new report is more advanced.
+
+So we can populate a lot of things in the we can see the results in the graphical format and very attractive
+
+reports we can generate using earlier.
+
+So currently these are the two kinds of reports supported in uh playwright with Python combination.
+
+Okay.
+
+So first let us start with pi test reports.
+
+It's very simple but we need to for pi test as well as earlier for both.
+
+We need to install uh a special plugins available.
+
+So we need to install them.
+
+So pi test we have already installed.
+
+But on top of pi test we have to install another plugin called Pi test hyphen HTML.
+
+That is one plugin which we have.
+
+So I will also write a notes so that you will able to understand.
+
+So very simple.
+
+A very easy concept.
+
+I'll show you how we can do this.
+
+Just typing.
+
+What is the day to day 34.
+
+Right.
+
+Yeah.
+
+34.
+
+Yeah.
+
+So first we will see how to generate pi test HTML reports pi test HTML reports.
+
+So because we have already installed pi test and additionally what we need to install, we need to install
+
+Pi pi test HTML plugin.
+
+So there are multiple steps are there.
+
+Let me show you what are those steps to generate Pi test HTML report.
+
+We follow five steps.
+
+First step we need to install a plugin that is pi test HTML plugin we have to install and then we need
+
+to configure pi test dot ini file.
+
+So where we will have all the configurations right.
+
+And we need to also uh enhance our course.
+
+We need to create a conf test dot p y, because this is the additional step we required y because by
+
+default pi test report or pi test HTML report doesn't have any screenshot on failures.
+
+It will just generate HTML plain report.
+
+Okay, so to attach the screenshot on failures, or if you want to look at the screenshot on the report
+
+itself in build, then we have to additionally write some piece of code in the test dot p y y.
+
+Because this code is common.
+
+And what is conf dot p y contains?
+
+So earlier we have already discussed this as part of Pi test sessions.
+
+So what is a conf test dot p y contains?
+
+Anyone is having any idea what is dot p y file what it contains actually what we can write inside the
+
+conflict dot p y.
+
+So we learn about fixtures concept in the pi test right in the previous classes fixtures.
+
+What is the fixture, the reusable function and before and after every test method we can execute it.
+
+So if you want to keep the fixture in specific test file, and that fixture is specific to the test
+
+file.
+
+But if you want to keep the fixture in test.py, that is a common which is global actually, right?
+
+So we will create a special a separate fixture function or fixture method inside the content dot p y,
+
+and which will take care of attaching the screenshot on report.
+
+Actually, there is no built in support for attaching screenshot to the Py test report, but we need
+
+to additionally write some piece of additional code.
+
+So this is the additional step if you want to add screenshot to the report.
+
+Otherwise you can ignore it.
+
+And the next thing we can create a normal test case.
+
+And we can run them and it will automatically generate the step.
+
+So here the complicated thing is only step number three.
+
+If you want to attach screenshot to the report then you need to customize it.
+
+You need to write your own fixture.
+
+Otherwise everything is very simple.
+
+Okay let me first show you without this context and how it is generating the report.
+
+So step number one we need to install plugin.
+
+So let me show you how we can install a pi test HTML plugin.
+
+So there is an official website also for this.
+
+And if you just go to this Google and this is the official web page HTML, this is the additional plugin
+
+uh developed on top of Pi test.
+
+Okay.
+
+So we just execute this command in the terminal.
+
+So we will get the pi test HTML plugin.
+
+So through that we will able to generate step number one.
+
+Very simple copy this command.
+
+Go to the terminal.
+
+You can run the command directly from here.
+
+Or you can just open windows command prompt or terminal window.
+
+And there also you can just paste this command pip install pi test HTML.
+
+So once I have executed this command and I already installed.
+
+So it is saying requirement already satisfied.
+
+But in your case first time if you run this command the HTML will be installed within few seconds.
+
+Okay so this is the first step.
+
+So step number one we have to install a plugin.
+
+So to install the plugin.
+
+This is the command even if you are working on Mac and also same command we have to execute.
+
+So this is step number one.
+
+Now the step number two configure pytest dot inf file.
+
+So normally what is pytest dot I NFL contains a configurations.
+
+So if I go back and see we already created Pytest earlier right.
+
+If I open the file previously we have seen how how we can specify the different options under add options.
+
+So hyphen hyphen edit means what our test will execute in edit mode and browser we can specify.
+
+And if you want to capture the video.
+
+And the video is also we can specify.
+
+And if you want to capture the screenshot on failure you can specify that.
+
+So here I say written on failure only on failure written on failure.
+
+Why?
+
+Because I want to capture video screenshot raising only on the failures.
+
+Not every time.
+
+So I just put those options.
+
+So apart from this options we need to also add one more additional option here to generate Pi test HTML
+
+report.
+
+So what is that option.
+
+Just path of the file.
+
+So where do you want to have the report.
+
+So that's the path you need to specify.
+
+So step number one is what just we have installed pi test HTML.
+
+Step number two was we need to add one additional option in the pi test dot HTML.
+
+So what is an option.
+
+Hyphen hyphen HTML.
+
+Hyphen hyphen HTML equal to just directly give a report name I say my report dot HTML.
+
+So here we cannot specify any, uh timestamp to the report.
+
+So there is no possibility in Pi testing.
+
+But if you run the command through command prompt also I will show you there there is a possibility
+
+we can give the report name with the timestamp.
+
+Okay.
+
+So HTML uh, my report dot HTML.
+
+So this is the name of the HTML.
+
+And apart from this we need to pass two more options for this Space, hyphen hyphen self contained hyphen
+
+HTML and another parameter hyphen hyphen capture equal to T iPhone six the iPhone six.
+
+So this is the whole thing.
+
+So iPhone iPhone HTML equal to.
+
+We need to specify this okay.
+
+What exactly it is.
+
+So my report dot HTML is the name of the report.
+
+So which will directly save inside the project.
+
+And the second parameter is basically what when I create a report HTML report uh which contains a lot
+
+of information.
+
+Right.
+
+So sometimes the report means what HTML, HTML tags in which contains inside the JavaScript some kind
+
+of CSS and everything.
+
+So all those things will be embedded inside the HTML itself.
+
+So I don't provide this.
+
+It will create multiple files actually.
+
+So to embedded all other external files into same HTML report We can provide this option.
+
+Self contain HTML and hyphen.
+
+Hyphen.
+
+Capture thesis.
+
+Suppose sometimes my tests are failed, so in the console we will able to see all the errors right.
+
+So if you want to see those errors directly inside the report we can pass this.
+
+If I don't pass this the report will capture the logs.
+
+But actually the console errors won't be displayed in the report.
+
+So if you want to capture them also inside the report we can pass this capture equal to thesis.
+
+So this is the option we need to provide.
+
+Okay.
+
+So this is a pi test dot ina.
+
+I will share the notes later.
+
+For now we can have this okay.
+
+So this is pi destiny file.
+
+So add option.
+
+And these are all we already added earlier.
+
+So again I'm newly adding here headed more browser video screenshot.
+
+But to just generating the report these are not needed okay.
+
+So even without this also directly we can generate the report from the test.
+
+So everything will be captured.
+
+Okay, so this is a pedestrian file we need to configure.
+
+This is the actual thing we need to configure in PyTorch.
+
+So these are optional.
+
+I can remove for now.
+
+Okay.
+
+Right.
+
+So this is the entry we need to have in the PyTorch or TensorFlow.
+
+So second step is done.
+
+Now third step we will skip this step for now.
+
+Uh after four and five I will show you.
+
+So just by doing these two steps we can generate the Pi test report.
+
+So nothing else.
+
+So we will create some test also.
+
+So conf test I will do later.
+
+And uh.
+
+Now let me create few test cases.
+
+So for today's class I'm creating new directory.
+
+And directory name is day 34.
+
+And inside this I'm going to create some test.
+
+So test underscore sample simple.
+
+Uh some sample test case I'm going to create.
+
+And inside this I'm just adding few tests which I have already created.
+
+Simple test later, I will also show you how these tests will be populated in the report.
+
+So my first test is just testing the URL.
+
+This is my page and verifying the URL.
+
+Second test is what verify launching the page and verifying the title.
+
+Third test is a Google test.
+
+Open the Google page and verify the title.
+
+Third step is open the Bing page and verifying the title.
+
+So here I'm giving the title incorrect so that I won't intentionally fail this test.
+
+Okay, so what I can do is first of all, let us comment all these options in between.
+
+So let us run only test okay.
+
+Whether all the tests are properly running or not.
+
+So to run this what I can do go to modify and run configuration I say hyphen hyphen edit apply okay.
+
+now run it.
+
+So all three are, I think, four tests I have created.
+
+So all four tests are running very faster.
+
+So the last test will definitely fail.
+
+Okay.
+
+Yeah.
+
+Now four items are collected.
+
+So one failed, three got passed.
+
+Okay.
+
+This is got failed.
+
+Okay, fine.
+
+So I will intentionally have failure here so that I want to project one failure test case in the report
+
+okay.
+
+So my test is working fine.
+
+So now go back to the Pi test.
+
+So let us enable this.
+
+So these things are optional.
+
+So later I will enable it.
+
+But for now I just enable only this part.
+
+So you can also have this.
+
+No problem.
+
+You don't need to remove.
+
+You can keep it.
+
+No issues only on the failure.
+
+It will capture the screenshot and tracing.
+
+Otherwise no.
+
+But this is the entry which we need to generate the HTML report.
+
+So what are the steps you have done so far?
+
+Step number one completed.
+
+We have installed Pytest HTML.
+
+We configure pytest dot ini by adding this entry.
+
+Now we created the sample test.
+
+Now we have to run.
+
+It will automatically generate the report.
+
+So go back now I enable this every option.
+
+Then close this.
+
+Now I'm running it test sample and run it.
+
+So I have written four tests.
+
+It is going very faster.
+
+And this is the last test.
+
+Done.
+
+So for this I have executed one failed three passed.
+
+Now let us see the report.
+
+So where exactly this is the one.
+
+So in the petition we have given the name called my report dot HTML.
+
+So this is the report which has got generated my report dot HTML.
+
+Let's open and see how to open this.
+
+Just right click open with and browser.
+
+Here you can see multiple browser.
+
+You can open any browser.
+
+And I'm using Chrome browser here.
+
+Yeah.
+
+Now you can look at this.
+
+So this is a very basic HTML report by test report.
+
+So report name and time.
+
+And when we have generated and environment information like can look at this which Python version platform.
+
+What are the packages we have.
+
+What are the additional plugins we have already installed on Pytest.
+
+So all the things will be displayed here.
+
+And summary for tests, how much time it is taken and fail to pass the script expected.
+
+Everything will be filtered here by just checking the boxes.
+
+So this test has got failed actually, and rest of the test cases are passed.
+
+You can look at this.
+
+So this this one is passed.
+
+This one and this one.
+
+Rest of three got passed.
+
+And if you don't want to see detailed information you can hide all the details.
+
+Now you can look at this.
+
+So this one is failed.
+
+Rest of the three got passed.
+
+And if you look at here and one more thing for the failure test, it is captured all the information
+
+from the console, but it is not added any screenshot here.
+
+This is very basic pi test HTML report okay.
+
+So if you want to add screenshot to this report.
+
+So we need to add some additional code.
+
+We need to customize it.
+
+Okay.
+
+So now let me show you this step number one two and three are two.
+
+And we will do this step later.
+
+And I can make this as a third step okay.
+
+Step two.
+
+Step three.
+
+And.
+
+Step four.
+
+Also we have done okay.
+
+This is a sequence.
+
+So now additional step I am going to add for attaching the screenshot.
+
+Fifth step at a screenshot to test failure.
+
+So this is the additional one by default screenshot won't be added to the report, so this is a additional
+
+step.
+
+If you want to see the screenshot on the report, then you can do this fifth step or else optional.
+
+So the first four steps are enough.
+
+You can install this plugin, add this entry in PyTorch or directly run the test.
+
+It will automatically generate the report okay, but additionally, if you want to see the screenshot,
+
+you need to create conference.py file.
+
+And inside this we need to write a customized fixture.
+
+It is more technical.
+
+Uh, you can't understand because they provided in their own documentation what is the code we need
+
+to add to attach the report to the screen, or to attach the screenshot to the report?
+
+So I will share that code.
+
+You can just copy paste that code inside the contract.py.
+
+That will work.
+
+So I'll show you how we can attach.
+
+Now I'm doing the fifth step.
+
+Go back to PC.
+
+And uh, so I've already shown you report.
+
+So for the failure we don't see any screenshot here right now.
+
+Go back.
+
+Same test.
+
+Everything is same.
+
+Now we need to create a conf test.py file.
+
+So let's go and create which is configuration file which will be treated as a configuration file in
+
+Python.
+
+So go and create it.
+
+The name is should the name should be confident on okay.
+
+Should not give any other name.
+
+Conf test.
+
+That's it.
+
+Conf test okay.py.
+
+So inside this conf test.py I will give this piece of code.
+
+You guys just have this with you and whenever you want to attach screenshot to the HTML report you can
+
+use it.
+
+Okay this is optional.
+
+Up to you.
+
+So I just copy this piece of code.
+
+So this is more technical at this point.
+
+You can't you can't understand this.
+
+Even I took this code from their official documentation py test documentation.
+
+So basically this is a fixture method okay.
+
+Differ by test run test mark make report.
+
+So this is the name of the function.
+
+And this is actually a function basically okay.
+
+And if I look at this pi test dot hook impl this is the a type of a fixture.
+
+And when this fixture function will be executed after execution of all the steps or all the tests,
+
+the report will be generated.
+
+Right?
+
+So after execution is completed and before generating the report, there will be time gap, right?
+
+So as soon as my tests are got executed, then the report will be generated because we need to consolidate
+
+all the results into report.
+
+So after completion of execution of all our tests and before generating the report.
+
+So between the time this particular fixture will be executed.
+
+So what this fixture will do once our test cases are got executed, sometimes some some tests will be
+
+passed.
+
+Some test will fail.
+
+some test will be skipped.
+
+Right.
+
+So this will pick that information like what are the test fail?
+
+What are fail or what are passed?
+
+What are skip.
+
+So it will pick that information and accordingly this particular fixture function will check actually.
+
+So if there is any failure, if there is any failure here, this one, if there is any failure and especially
+
+only for that particular test, it will capture the screenshot and attach to the report.
+
+This will automatically do this particular step actually especially for HTML report.
+
+So this particular step.
+
+So this is for attaching the screenshot to the report okay.
+
+This particular step this method will be here we are checking the condition.
+
+If the test is got failed we just attach the screenshot okay.
+
+So this is a piece of code.
+
+This particular fixture will execute when it will execute after completion of all your test cases execution.
+
+And before generating the report.
+
+This will be executed.
+
+Okay.
+
+And one more important thing.
+
+This particular code will automatically capture the screenshot on failure.
+
+So if I go back to my testimony, you don't need to keep this entry.
+
+Okay.
+
+You no need to keep this entry.
+
+Actually, when you put this entry, what will happen?
+
+The video screenshot trace file, all these things will be captured inside the test result folder.
+
+You can look at this.
+
+This is the Pytest feature actually okay.
+
+So these three entries are provided by sorry playwright.
+
+So playwright maintain test result folder.
+
+Inside this you can see failures screenshot trace file and videos.
+
+So these things we cannot populate in the report.
+
+Okay.
+
+We cannot propagate in this.
+
+These three things in report.
+
+So context dot p y.
+
+This particular piece of code will automatically capture the screenshot on failure and attach to the
+
+HTML report.
+
+That will taking care.
+
+So this we don't need.
+
+Even though if you have keep this nothing.
+
+No problem.
+
+This will not impact our code.
+
+But it will create a two screenshots.
+
+This entry will take the one screenshot that will keep inside the test folder, and our code contest
+
+dot pi code is.
+
+Also take another screenshot that will be also maintained in our project that will create a new folder
+
+called screenshot.
+
+Inside the screenshot folder new screenshot you will able to see that so unnecessarily.
+
+We don't need two screenshots so you can just comment this one.
+
+You don't need this.
+
+Okay now.
+
+So once we added the contract pi config dot pi.
+
+So this will taking care of.
+
+Capture the screenshot on failure and attach the screenshot to the report automatically.
+
+So let me show you now.
+
+So we have done the fifth step also.
+
+So once we have done it and test results folder will be created by playwright.
+
+So which contains a failure screenshot trace file video and everything.
+
+Right.
+
+This is nowhere related to HTML report, so I'm just deleting it.
+
+Even my report HTML is also I'm deleting it, which is previous report.
+
+Now by Destiny the path everything is same.
+
+And now I'm running my test case along with the conf test.
+
+So conf test fixture will automatically triggered because this is a configuration file okay which contains
+
+only fixtures, so fixture will automatically trigger.
+
+We don't need to call the fixtures.
+
+Okay.
+
+Now let me run the test.
+
+And this time we will see the report are just run sample test.
+
+So my first test second test third test first three will pass and fourth will fail.
+
+So this is my fourth test.
+
+And it should capture the screenshot also right.
+
+Yeah.
+
+So my fourth test got executed one failed three passed.
+
+Now go and check the report so you can look at this.
+
+There is new folder is got created screenshot.
+
+So this is created by our Conf dot test dot p y picture.
+
+If I look at this, this is our screenshot.
+
+Okay, now the same screenshot we should able to see in the report.
+
+Also, that is our intention to create a conf test dot p y.
+
+So let us open my report dot HTML and browser Chrome.
+
+Yeah.
+
+Now we can look at this for failure test.
+
+This is the screenshot for past test.
+
+We don't have any screenshot here, only on failures.
+
+We have taken the screenshot okay.
+
+So this is how we can create pie test HTML report for playwright.
+
+Even selenium is also the same procedure.
+
+So this test HTML support even selenium.
+
+Also psyllium doesn't provide any reporting mechanism by default.
+
+So when I use selenium with Python combination also we follow the same procedure, same procedure.
+
+There is no difference even selenium.
+
+We have to install the same plugin, configure pie.py testing and then create a simple test case.
+
+It can be playwright, test case or selenium test case.
+
+It can be whatever.
+
+Then we need to just run it.
+
+And again, if you want to attach the screenshot, we need to additionally create contrast.py file.
+
+So in selenium is also same procedure we follow or playwright.
+
+Also it is the same procedure.
+
+So what we need to understand here is py test is provided their own default report.
+
+So that is the reason playwright is not specifically given any other reporting mechanism.
+
+Okay.
+
+Just like selenium.
+
+Clear everyone.
+
+So this is how we can generate py test HTML report.
+
+So we need to install this plugin, configure this py test and run the test and generate the report
+
+and screenshot we can attach.
+
+So this is a little bit complicated.
+
+You cannot understand now okay just copy paste I've just taken that code from the official documentation
+
+itself.
+
+contrast.py.
+
+So for report also we will use the same piece of code for generating a new report, and if you attached
+
+the screenshot to the report, same code we will use for HTML report and report.
+
+So there are there are n number of built in modules I have used in this particular code okay.
+
+And only this particular thing you can understand.
+
+So this will whenever you say pytest or hook impl this particular fixture will be executed after completion
+
+of all the tests in your suit or in your project.
+
+Okay.
+
+And internally it is using different calls, API calls basically.
+
+And you can see this by test slug.
+
+If I pathlib there are different inbuilt modules it is using.
+
+Okay.
+
+So as of now you don't need to understand all these things not needed also.
+
+So you can just this is simple configuration file they have provided in their official documentation
+
+and they recommend to use it okay.
+
+Otherwise no need.
+
+And if you want to attach screenshot then only it is needed.
+
+Otherwise no Okay.
+
+So this is just copy paste code.
+
+You can try to use it.
+
+No need to understand this.
+
+So everything is clear so far.
+
+These are the only steps you need to follow to generate Pi test HTML report.
+
+But most of the times in real time projects we never prefer this.
+
+Okay, because which contains very basic level information, it is not more attractive.
+
+So we need to see all the environment details, different groups and uh like graphs and everything we
+
+should able to see in the report.
+
+So it is not that much attractive.
+
+So that is the reason we go for value reports.
+
+Most of the times we prefer to, uh, generate value reports.
+
+Okay.
+
+Done.
+
+So now let us move on to the report.
+
+So this is enough guys.
+
+This is more than just understand this and you can have multiple test cases.
+
+Also you have written only one test case file.
+
+Right.
+
+You can have any number of test case files.
+
+And each test case file you can have multiple tests like this for all the tests, you need to maintain
+
+only one single test dot p y, and once all tests are executed, the result will be populated in single
+
+report.
+
+Don't generate multiple reports for multiple pi files.
+
+It will generate single report for all pi files.
+
+So once we start our framework, I will show you there how to create multiple test files.
+
+Okay.
+
+How we can execute them parallelly, how we can execute them serially and how it is generating the report.
+
+We will see that in the framework.
+
+Right.
+
+So now let us move on to the another type of report which is very popular in selenium as well as in
+
+playwright.
+
+Hello.
+
+Reports.
+
+Exactly the same steps in a new report also.
+
+But value reports uh is a third party reports.
+
+This is nowhere related to Python or Pi test.
+
+Okay.
+
+This is platform independent.
+
+So this is supporting almost all kinds of languages like.
+
+Selenium or Java.
+
+Python, JavaScript, TypeScript, everywhere.
+
+All your reports are supported.
+
+This is platform independent.
+
+It is not related to specific platform.
+
+Okay.
+
+It is available globally.
+
+So.
+
+But HTML py test is purely related to py test.
+
+So external report is only meant for selenium Java based project.
+
+We can use external report that doesn't support any other technologies.
+
+It supports Java and also dotnet external report support only Java and DotNet, but it doesn't support
+
+Python or JavaScript or TypeScript, but allow report support.
+
+Almost all languages which is available globally.
+
+You can use report with TypeScript or JavaScript, Python, Java, almost all languages supported earlier.
+
+So which is globally available and it is more popular than external report.
+
+But when people choosing selenium they choose extend report which is popular with selenium Java combination
+
+okay, but selenium Python combination.
+
+Again they come to allow reports because external report doesn't support Python.
+
+Even Pytest or Python.
+
+So that is a major difference.
+
+And if you look at external report a new report external value report is more attractive than external
+
+report.
+
+Okay.
+
+So that is a major difference.
+
+Other than this nothing.
+
+So it depends on the technology which we are using.
+
+Then you choose a proper type of reporting mechanism into your project.
+
+Right.
+
+So now let us see how we can generate reports.
+
+And there are some prerequisites.
+
+I'll tell you what are those prerequisites to generate the report.
+
+So I'll show the steps first of all.
+
+So what are the steps we need to generate the report.
+
+So let me just have some steps here.
+
+So again we have our six steps to generate the report.
+
+Just like a same Pi test HTML report.
+
+So same.
+
+We have a six steps.
+
+First step number one.
+
+So a new report is again third party report.
+
+So we need to install a plugin.
+
+Install all your Pi test plugin all your pi test combination plugin.
+
+We have to install.
+
+This is HTP test HTML plugin.
+
+This is Alur Pi test plugin which is also implemented on top of pi test.
+
+So we need to install this install a pi test plugin.
+
+So to install this plugin uh, we need to uh, give one command.
+
+Uh, let me show you that command.
+
+The first one this is the command pip.
+
+Install all your pi test pip.
+
+Install all your pi test.
+
+So this will actually install your pi test plugin.
+
+This is step number one.
+
+So let me try to install this.
+
+You can install through Windows terminal or Mac terminal.
+
+Or you can open your own terminal instead of the PyCharm.
+
+And here you can just paste this command pip install all your py test.
+
+So once we have installed it is saying requirement already satisfied.
+
+That means I have already installed this plugin earlier.
+
+So it is saying requirement already satisfied.
+
+So in your case it will take few seconds of time and it will successfully install all your py test.
+
+And if you want again uninstall simply, you can use this command and say pip uninstall all your py
+
+test.
+
+Simple uninstall.
+
+Okay, so it is uninstalling now uh press yes, now it is successful uninstall.
+
+Now again I want to install new one so you can use this pip install all your iPhone py test.
+
+So this is the first command.
+
+So once we have installed now it is successfully installed installing collected packages.
+
+All your Pi test the latest version.
+
+By default it will take.
+
+You don't need to worry about it.
+
+So this is how we can simply install all your Pytest plugin.
+
+The step number one.
+
+Now the step number two.
+
+This is another important thing.
+
+This is the additional step which is not there in previous.
+
+Okay.
+
+So we need to also install all your command line tool Y which is needed because whenever you run your
+
+test cases all your reports will be generated.
+
+But you cannot view those reports because the reports by default generated in JSON format and there
+
+are multiple JSON files will be generated.
+
+Group of JSON files will be generated.
+
+So we cannot view the report properly by depending on those JSON files.
+
+So we need to club them converting into HTML form.
+
+And then we will able to see the report.
+
+So to see to view the report properly we need to additionally install a command line tool or command
+
+line tool we have to install.
+
+This is the only additional step.
+
+This is mandatory.
+
+Okay.
+
+So again this will be different from windows, Linux or Mac.
+
+How to install a command line tool I'll show you.
+
+It's very simple.
+
+First you need to go to their official website.
+
+So I will provide the link here.
+
+So this is the one I'll look to.
+
+So here there are multiple versions are there.
+
+So we need to go to the latest version.
+
+This is the 2.35.1.
+
+And in this if I just scroll down there are multiple files you can see here.
+
+So if you are working on windows you need to download the zip file.
+
+If you are working on Mac you can go with the t z z.
+
+So this tg z file.
+
+So I just click on this I'll do 2.35.1. jpg.
+
+It will download one zip file.
+
+so I'll show you that.
+
+Go to download folder I already downloaded.
+
+You can see this.
+
+This is my zip file.
+
+I'll use 2.35.1. j.
+
+So once you unzip the file or folder, you can see the new folder which is got created.
+
+And if you open this folder again you can see one more folder called 2.35.1.
+
+Open the folder.
+
+You can see multiple folders, bin lib, plugins and config.
+
+So what you need to do is you need to go back and wherever these folders are present you need to copy
+
+that folder, copy the folder and keep it somewhere either C drive or D drive or wherever you want.
+
+So I just put them in the C drive under program files.
+
+So the path is not mandatory okay.
+
+You can put anywhere wherever you want.
+
+So here I put the folder.
+
+You can look at this the first folder.
+
+Open this the same folder.
+
+You can see bin config lib plugins.
+
+So on windows this is the procedure.
+
+So what we have done, we just downloaded this zip file and we extracted that zip file.
+
+Then you will get a folder like this and go inside the folder.
+
+And this is the main folder which contains four folders.
+
+You need to copy this folder and keep that folder wherever you want, either C drive or D drive or wherever
+
+you are.
+
+I just put inside the program files here.
+
+After that, go inside the folder, copy the path till bin folder.
+
+Open the bin.
+
+Just copy this because here actually all you dot bat is there executable file.
+
+Just copy this path and you need to set this path environment variable on windows.
+
+To set this path copy this and right click on this PC.
+
+Go to Show Options properties and even Java Path and other tool paths.
+
+We will set right same way.
+
+So just go here Advanced System settings and inside this go to environment variables.
+
+Under system variables select the path variable edit.
+
+And here you need to attach that path.
+
+So I can just click on the new and copy the path.
+
+So you can look at here I have already added this path earlier so I just want to remove this.
+
+This is mandatory.
+
+Otherwise your command line won't work.
+
+So once it is added then say okay okay and close all the windows.
+
+So this is the procedure on windows.
+
+This is the procedure you need to follow on windows to install Azure Command Line tool.
+
+And for Mac users.
+
+For Mac users you need to execute this command.
+
+For windows user everything is manual process.
+
+You need to download the zip file.
+
+I will provide the link later.
+
+I will provide the document also.
+
+Don't worry.
+
+Uh, for windows users you need to download the zip file, extract it, and set the path that is the
+
+procedure.
+
+For Mac users, open the terminal and then execute one command brew install earlier.
+
+So this command will automatically install all your command line.
+
+You don't need to do anything manual process here.
+
+Okay.
+
+So these are the two things Windows and Mac.
+
+So I've already done these steps.
+
+This is mandatory step okay.
+
+Otherwise you cannot view the report.
+
+Report will be generated.
+
+But you cannot view until you have this command line tool.
+
+So this is the procedure.
+
+Second step is done.
+
+Now the third step I and file.
+
+So what we have done in in file earlier we specified the path HTML report path.
+
+And.
+
+All right same thing we need to follow here also.
+
+So where do you want to generate a report so that you should specify in Pi testimony okay.
+
+Inside the testimony we should specify where do you want to generate a new report.
+
+So what is an entry.
+
+We need to add go back and go to by Destiny.
+
+And here we can still keep HTML report okay.
+
+It won't it won't have any conflict.
+
+So we can add another entry.
+
+We can also have a two different type of report for single project.
+
+That doesn't matter.
+
+So hyphen hyphen here we need to provide one keyword called l your d I r.
+
+This is a parameter okay.
+
+Here we need to specify where do you want to generate a report.
+
+So basically value report contains so many JSON files.
+
+So we should keep them in one single folder.
+
+So here we it is mandatory to specify the folder name reports folder.
+
+And here the name of the folder is L.
+
+Your iPhone results.
+
+All your results are different.
+
+Value report is different okay.
+
+First we will get value results By using those results, we will generate the report.
+
+There is multiple processes.
+
+Okay.
+
+This is the entry which we need to add for what are you report.
+
+Because as soon as we generated a new report this path will be followed in this particular folder reports
+
+folder.
+
+All your results will be generated not report.
+
+This is not the report.
+
+Actual results will be generated.
+
+And to view the report from the results again we need to execute another command.
+
+So I'll show you that.
+
+So as of now these are the three steps we have done.
+
+So what we have done here we have to add one more step inside the Py test.
+
+So I will provide the notes in detail later.
+
+But for now I will also copying everything here okay.
+
+So this is an entry which we need to have in the file location of all your results now.
+
+So this step I will do later.
+
+So.
+
+Because if you want to test a screenshot again conf test dot p y we will modify.
+
+So step number three and step number four.
+
+Step number five.
+
+Now step number three also done.
+
+Now step number four.
+
+Let's create and run your test.
+
+So we already created one test.
+
+So let me run it now.
+
+So the same test and hyphen sample I'm going to run.
+
+So previously whatever the folder which we have everything I'm just trying to remove so that it will
+
+create a new.
+
+Even if you have old files still not a problem.
+
+It will be replaced with the new files.
+
+Okay.
+
+So now go back to here.
+
+You don't see any results related folder here okay so now I'm running test sample.
+
+So we will see how low results will be generated.
+
+First test, second test third test and fourth test.
+
+So obviously the fourth test will fail.
+
+Okay.
+
+Done.
+
+Yeah.
+
+Now execution is done.
+
+Now let us look at the earlier results, not the report.
+
+And if I scroll down.
+
+See this previously we don't have the report folder.
+
+Now we got it.
+
+So if I expand this just observe this.
+
+This is important as is shown.
+
+As I said before value results will be having more number of files more number of JSON files.
+
+You can see how many JSON files is got created so we cannot view them directly.
+
+We should able to convert them into HTML form.
+
+Then only we will able to see the report.
+
+Okay, so far we just generated a few results.
+
+So now if we want to see create, run a create and run the test we have done.
+
+And if you want to generate and view the report so far we just generated a new results after running.
+
+But if you want to generate and view the report again.
+
+We have to execute a few more additional commands.
+
+Okay.
+
+So what are those commands?
+
+Let me show you.
+
+So we have already generated the results.
+
+But we want to generate the report and view the report.
+
+So that's how we need to do.
+
+Okay.
+
+So to do that go to the command prompt itself.
+
+And in the command prompt you can give one command earlier generate earlier generate.
+
+So where exactly the results are generated under earlier results folder.
+
+So we need to provide this folder name earlier generate.
+
+This is actually command line.
+
+And your command line you in step number two we have installed here.
+
+Right.
+
+So that is the use of it.
+
+So now give this command earlier generate.
+
+So where exactly this report folder present in our project.
+
+So directly we are in the same project, so directly provide the folder reports hash and what is the
+
+folder name inside the report results?
+
+L your hyphen results all your generate.
+
+Uh, sorry.
+
+Uh I'll you generate reports value results.
+
+So this command we will execute later.
+
+But before that we want to see the report at the runtime.
+
+Okay.
+
+This command won't save.
+
+Actually let me show you earlier the command is serve s e r v then reports slash.
+
+This is the actual command.
+
+So what this command will do is actually this particular command will get all these JSON files and convert
+
+it into HTML form.
+
+And that HTML file will be shown in the browser only at the runtime.
+
+But this command will not save the report.
+
+And if you want to save the report permanently, that won't save.
+
+And for that, again, we need to run another command.
+
+So this command will just view.
+
+The report is only for viewing the report.
+
+Whatever results we already generated from these results we want to view the report.
+
+So for that we need to execute this command.
+
+Now look at this.
+
+As soon as you run this command okay.
+
+So it is giving some error.
+
+So we need to give some options earlier.
+
+So sorry.
+
+The command is just a serve not a server.
+
+Let me clear this earlier.
+
+Just serve a v e reports and results.
+
+So now we can see generating report to temporary directory.
+
+See as soon as the report is got generated is opened immediately.
+
+It is running on my local port local IP.
+
+This is a default port number.
+
+This is just a runtime report and if you want to save this report, it is not there in your folder structure
+
+anywhere.
+
+Only you will have a few results.
+
+But from this results, if you want to generate the report, this is a command you have to give and
+
+this command will generate the report only at the runtime.
+
+So if you are closing this report then you won't able to see this report anywhere else.
+
+This is generated only at runtime.
+
+Okay.
+
+So now look at the result here.
+
+It will show you the name of the report time, date and everything.
+
+As of now we have not populated any environment details or anything.
+
+So it is empty for now.
+
+And categories.
+
+As of now we don't have much categories.
+
+So one test is got failed.
+
+So it is just giving an error.
+
+As of now there is no screenshot available here.
+
+It is just giving the error message.
+
+And what are the things have been executed internally.
+
+It is giving the information.
+
+Go to the source.
+
+You can see this test has got failed and rest of three are got passed.
+
+And this is important graphs.
+
+These type of things are not there in Python HTML report.
+
+So it will show you exactly the graphical form of status.
+
+And and all these fields are as of now we have not populated anything.
+
+But once we have started framework then you will able to see all the details.
+
+We will also populate all type of data here timeline.
+
+And this is behaviors packages.
+
+So the different these are the different views of showing the same kind of report different views okay.
+
+So this is just runtime report.
+
+So how we have generated this runtime report just by giving the command.
+
+So once you control C everything will be closed in the batch.
+
+Now.
+
+Yes.
+
+So this command will generate the report at runtime.
+
+I'll put this.
+
+Okay.
+
+So generate a new report.
+
+This is the command.
+
+This command is only for when only at the runtime.
+
+Only at the runtime.
+
+We will able to see the report when executing this command.
+
+But instead of viewing the report at runtime, I just want to save the report permanently.
+
+And whenever I want to see the report, I should able to see that.
+
+So how we can do that.
+
+So I want to generate the permanent report.
+
+Permanent report.
+
+So how to generate the permanent report.
+
+So for that again we have another command.
+
+So either you can execute this command for temporary purpose.
+
+Or if you want to uh have the permanent report then you need to execute another command.
+
+So then this is not needed.
+
+So both commands are not needed at a time.
+
+Either go for this one or another, one for permanent report.
+
+We will execute one more command l your l your generate.
+
+Generate and then specify the result folder where exactly the results are generated.
+
+And once the report is generated by using this results where exactly we want to save that report actual
+
+value report.
+
+We need to specify that by specifying one option called hyphen Vo representing output.
+
+And where do you want to save in the same reports folder and earlier hyphen report folder.
+
+And suppose in this folder you already have the previous reports that I want to clean up.
+
+Then I can provide one more option hyphen.
+
+Hyphen clean.
+
+This is the complete command for permanent value Reporter okay, so let us run this command and see
+
+how exactly it is going to generate permanent reporter.
+
+So we already have a few results under reports.
+
+Now once you run this command then what will happen is this will create a this particular folder a report
+
+folder will be created in the same reports folder.
+
+Inside this you can see the actual report.
+
+Okay.
+
+Now let me run this.
+
+Now you can see report successfully generated two reports value report.
+
+So now we can look at this.
+
+The new folder is got created.
+
+This is permanent actually.
+
+Now if I look at and open this you can see there are multiple folders and files.
+
+And to view the report you need to just open the HTML file index dot HTML okay.
+
+Just open this in the browser like this.
+
+This is a permanent report.
+
+Same report permanently available.
+
+Okay.
+
+But again, if you run the rerun the same command one more time, then what happens?
+
+It will generate the new reports and the old reports will be disappear.
+
+Okay.
+
+Yes.
+
+We can also have the same reports as part of CI CD.
+
+I will also show you that.
+
+Okay, once we start project, I will show you each and everything how we can set up CI, CD, how we
+
+can populate these reports within the Jenkins.
+
+We will able to see all these reports.
+
+Okay.
+
+So this is all about Lou report.
+
+Now we miss one step actually.
+
+So step number one we install all your Pytest plugin.
+
+Step number two we install command line tool which is mandatory.
+
+Step number three we have added this report path inside the Pytest.
+
+And then we created test cases and run it.
+
+And then to Generate the report value report at the runtime.
+
+We will execute this command to generate the report permanently.
+
+Then we will execute this command.
+
+But as of now in the report we are not able to see the screenshot on failure.
+
+Right?
+
+If I open this index dot HTML, we are not able to see the screenshot on failure.
+
+If I go back and see the failure test case, this is our failure test case, so we're not able to see
+
+any screenshot other than this failure message.
+
+So now we will able to add it.
+
+So let us try to add the screenshot and failure.
+
+So to add screenshot on failure this is again optional.
+
+And if you still want to add screenshot on failure you can add it.
+
+This is step number six.
+
+So how we can add this again same conf dot conf test dot p y.
+
+And this piece of code we already created.
+
+Right.
+
+So just additionally add a few more steps so this particular code will be attaching the screenshot to
+
+the HTML report.
+
+Py test HTML report.
+
+Now we need to add some additional steps which will add screenshot to the report.
+
+Okay, these steps will add screenshot to the HTML report, but not a new report.
+
+But now I want to add the same screenshot to the report also.
+
+So for that we need to attach.
+
+We just we need to add some additional piece of code here I'm adding here in the same if condition the
+
+same if condition.
+
+If the test is got failed.
+
+We attach the screenshot of the py test HTML report.
+
+And also we will attach the screenshot to the report.
+
+So this particular step we need to add.
+
+But again this earlier we need to import this earlier module we need to import.
+
+So here simply say import earlier.
+
+Okay.
+
+That's it.
+
+So this is the additional step we need to just have inside the contest.
+
+So this will attach the screenshot to the Lu report.
+
+And rest of the code is same exactly same.
+
+So this won't have any conflict between HTML report and report.
+
+So both reports will be available in your project.
+
+Now let me run the test one more time.
+
+Everything is done.
+
+Now I'm going to remove the previous everything.
+
+I will try to remove the previous ones.
+
+Whatever we generated reports I'm able to delete normal HTML, so I'm going to delete and screenshot.
+
+Also I'm going to delete test results.
+
+Also I'm going to delete.
+
+Everything is cleaned now.
+
+So we have HTML report entry.
+
+We also have a report entry even contest dot p y.
+
+We have attached the screenshot to HTML report.
+
+Also we have attached screenshot to the Lu report.
+
+Everything is clear.
+
+Now let us run the test.
+
+So right click run.
+
+First test.
+
+Second test.
+
+Third test.
+
+Fourth test.
+
+Okay.
+
+Done.
+
+So now let us see all the reports now.
+
+So HTML report we can directly view.
+
+So if I go back here my report dot HTML.
+
+This is my test HTML report.
+
+Open in the browser directly browser Chrome.
+
+See you can see the screenshot.
+
+Also, if I click on the screenshot you will able to see the bigger screenshot.
+
+This is normal by test report.
+
+This is direct.
+
+We no need to run any command for this.
+
+Now I'll do reports.
+
+So where it is where the results are generated inside the results we are able to see somewhere under
+
+reports.
+
+Look results are generated.
+
+These are the new results.
+
+So now if you want to view the report what we should do.
+
+We should run the command go to Command prompt.
+
+And again if you want to see the report at the runtime, or do you want to see the report in the permanent
+
+report?
+
+If you want to see the report permanent, then you need to execute this command.
+
+Copy this.
+
+Go back and then paste it over here.
+
+So this will generate the report.
+
+So report successfully generated under Reports Value Report.
+
+Now go back and see.
+
+Just refresh the folder reload.
+
+And now we'll able to see report folder.
+
+Inside this you can see here index dot HTML.
+
+Let's open it and see open in browser Chrome.
+
+Okay now you can see one test fail rest of the past.
+
+Now we are looking for screenshot okay.
+
+And this is the failure test.
+
+So here we don't see any screenshot.
+
+Yeah here it is.
+
+You can see under test body failure screenshot if I expand this you will able to see the screenshot.
+
+So only on the failures it will attach the screenshot.
+
+Okay.
+
+So you can see multiple here.
+
+Also you can just click on this.
+
+It will navigate here.
+
+And if I select the failure test here expand it.
+
+You can see the screenshot here.
+
+Okay.
+
+So so even it is a part of CI CD.
+
+It will automatically uh replace the old report with the new report.
+
+So that is the location is up to you okay.
+
+It is if you want to run at the runtime, you can use it.
+
+Or if you want to get the permanent report, you can use it.
+
+And we can configure both in CI, CD pipelines in Jenkins.
+
+That is possible.
+
+Okay.
+
+I will show you once we get there.
+
+Right.
+
+So these are the steps guys.
+
+Okay.
+
+To generate the Pi test report to generate the report.
+
+So throughout our project also we are going to use the same type of reports.
+
+And the limitation here is we already have this, uh, video tracing file.
+
+Right.
+
+Screenshot.
+
+So these are not part of the report.
+
+Even by HTML or Lou reports we cannot populate video and tracing.
+
+Okay.
+
+But this support is there in the playwright specific reports.
+
+When I use playwright with TypeScript or JavaScript.
+
+So playwright is provided their own mechanism of reporting there.
+
+The possibility is there.
+
+But here this is the limitation.
+
+So we cannot have the videos and trace files inside the reports.
+
+We can have only screenshots okay.
+
+So this is all about reporting concept.
+
+So I'll share the document with you.
+
+Each and every step is recorded.
+
+And go through the document one by one.
+
+And you can do it first of all by test HTML report.
+
+So first of all step number one you need to install this plugin Then configure by Destiny with this
+
+entry.
+
+And then I have given the explanation also for each type for iPhone iPhone browser iPhone iPhone video
+
+screenshot tracing.
+
+I have given explanation and third step attach the screenshot on failures.
+
+Then you need to create a contrast dot p y and have this particular piece of code.
+
+In this I have given the code.
+
+Also write and then screenshots will be saved in the screenshot folder, and the same screenshot will
+
+be part of the HTML report.
+
+And these are the sample tests.
+
+And to run the test you can run through command prompt or through directly wherever you want.
+
+And yeah.
+
+So one more thing I forgot to tell for HTML report.
+
+For aloo report you don't have any problem because if you go back the test results or not test results
+
+reports report by default index dot HTML will be created whenever you create a new reports.
+
+But when you come to this Us HTML report have given hardcoded name here.
+
+My report HTML in the petition.
+
+Right?
+
+So every time you will see the same name.
+
+So if you have any old report that will be replaced with the new report.
+
+So if you want to save this file with the timestamp, this HTML report by test HTML report, then what
+
+you can do, you can just comment here this entry, you can comment the same command you can provide
+
+through command line.
+
+So now I'm running the test through command line.
+
+Just observe.
+
+So through the command line how to run the test in the command line using Pytest command right py test.
+
+And where is my test under day 34.
+
+Day 34.
+
+And what is the name test underscore sample test_sample.py.
+
+So this command actually uh runs your test case day 34 slash test sample run your test.
+
+But here you can provide this option.
+
+So the same option whatever you provided here you can just copy paste.
+
+But instead of giving this my report dot HTML, you need to give this along with the timestamp.
+
+So to do this you need to follow this report's HTML.
+
+This is the path.
+
+Actually you can directly give it also uh on windows this is the command.
+
+So I can just directly give this name report underscore report folder is optional.
+
+And you can give directly so report this is a complete file in the double quotes you need to provide.
+
+So I'm just pasting over here.
+
+Now you can just look at this is a complete file name.
+
+So I say my report itself put in double quotes.
+
+My report underscore dollar get funded.
+
+This is our date format okay.
+
+Don't worry.
+
+Just put that.
+
+So instead of giving some hard coded name, I'm just adding the timestamp to the report name and rest
+
+of the things are exactly same.
+
+No change.
+
+Now let us run and see.
+
+This time it will generate the report with the timestamp.
+
+And done.
+
+So three passed, one failed.
+
+Okay.
+
+Now let us go back and see the see here.
+
+The report name has got changed 2025 1015.
+
+Some timing it is showing.
+
+So if I open this browser Chrome you can see the same kind of thing.
+
+All three passed.
+
+One failed is a screenshot.
+
+Okay.
+
+So only through command prompt the possibility is there.
+
+But when you run all these commands in CI CD pipeline we will follow this approach.
+
+So we will follow this command line approach.
+
+The same command we will call, we will put inside the pipeline code and that will automatically execute
+
+in the runtime.
+
+Right.
+
+So I provide this document one by one and you can try this.
+
+So this is how you report steps.
+
+Just need to install this plugin and install your command line.
+
+For windows.
+
+You need to follow the steps for Mac users, for Linux users and then pedestrian.
+
+We need to add this entry and then this is the conf test.py code.
+
+Same code again.
+
+Additionally, we have added this code for attaching the screenshot to the report and then create and
+
+run the test same test and to run this after running it will create a new results.
+
+And from that we can create a temporary report by running this command.
+
+Or we can create a permanent report by using this command okay.
+
+So this is a command.
+
+Or in the Ini file we can also combine HTML and hello directory.
+
+So this command I already provided here.
+
+So we have already combined both.
+
+But when you run through command prompt through timestamp you should comment this one.
+
+You should not have both okay.
+
+Either you should have here or you can run through command prompt.
+
+So these are the few things.
+
+So these are the five steps for HTML report six steps for same procedure we follow.
+
+Once we start our framework concept.
+
+Same kind of report we are going to generate for multiple test cases there.
+
+Okay.
+
+So that's all for today's class.
+
+We will stop here.
+
+Just do one round of practice and try to generate the report and see how exactly they looks like.
+
+And tomorrow we will continue further.

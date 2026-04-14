@@ -1,0 +1,2569 @@
+So in today's class we will discuss some different concept, which is very much important for our automation
+
+projects.
+
+And uh, before starting our automation framework, uh, we have to implement this concept, which is
+
+basically called Page object model pattern.
+
+So this is one of the most popular model and through which we can implement framework from the scratch.
+
+So before jumping into the framework concepts we need to know what is page object model pattern and
+
+how we can implement this.
+
+And to implement this concept we need to know hoops concepts.
+
+So as we have already learned as part of Python programming like what is class, what is object and
+
+how to call the methods from the class?
+
+What is constructor?
+
+What is method?
+
+So these are very basic concepts which we need to know before creating the page object classes.
+
+Okay.
+
+So that is a prerequisite.
+
+So if you don't know if you are not aware of it, please go through my Python sessions and try to understand
+
+classes and object concept.
+
+So today the whole session is totally depends on the object oriented programming concept, which is
+
+class and object.
+
+Okay, there are only two concepts and constructor okay.
+
+So before that let us see what is exactly page object model pattern.
+
+So most of the people think it is a kind of a framework.
+
+So page object model is not a framework actually it is a part of the framework.
+
+So we can call it as a pattern, the way of maintaining the elements in proper way to organize the elements.
+
+In other words, we can simply say to organize the page elements in the proper way.
+
+So that is basically page object model talking about.
+
+So first let us see what is page object model.
+
+And if I don't use page object model pattern then what are the disadvantages or what are the challenges.
+
+Normally we face if we do not use page object model pattern.
+
+And after that we will see If I use Page Object model, then what are the benefit you will get?
+
+So how we can reduce the repetition and how we can achieve the reusability.
+
+Right.
+
+So we can simplify the managing all the locators and everything.
+
+So first of all let us see what is page object model I'll share this document later.
+
+Don't worry.
+
+So basically the page object model we will maintain our page elements as a separate file so we don't
+
+club them into your tests.
+
+So normally in the previous classes how we have created our test.
+
+So once I create one single test function or test method.
+
+So which includes everything right.
+
+We created a page.
+
+And then we have identified elements.
+
+And then we perform different actions.
+
+And then we have done some validations.
+
+Everything clubbed together into one single test.
+
+So that is a normal procedure.
+
+So in the page object model pattern we will have test case.
+
+But we don't put all the locators in it.
+
+So we will separate the locators or we'll will separate the page elements in a separate class, and
+
+we will use the same class in multiple test cases.
+
+So that is the main advantage of page object model.
+
+So let me tell you something here.
+
+So if I look at this picture so you will understand exactly what is page object model pattern.
+
+And without using page object model this is a procedure.
+
+So normally what you will do you will create some test case and test methods.
+
+And inside the test method everything we will include in one place like we have locators, we have actions
+
+and we have validations.
+
+Everything we will put into one single test.
+
+This is the old pattern.
+
+So all the test method and test method includes element actions, even all expectations.
+
+Also, we'll put everything in the test method.
+
+So this is all one test case contains a multiple test methods okay.
+
+So for example if I look at this scenario if I automate one single test, sometimes we need to interact
+
+with multiple pages.
+
+Right.
+
+So for example, if I have multiple pages, you need to interact with multiple pages in single test
+
+case itself you have multiple steps, but some steps you want to execute in one single page.
+
+Rest of the steps you want execute another page.
+
+So you need to keep on navigating between multiple pages when you're automating single test, right?
+
+So in that particular context, if I look at this, let's say I have a test one, test two, test three.
+
+There are multiple tests out there.
+
+Now if you want to automate the test one I need a login page.
+
+Elements.
+
+The elements which are present inside the login page which we need and to automate the test two I need
+
+a login page elements and also search page element.
+
+Let's say the test two is designed to interact with the elements on the login page, and search by two
+
+pages are needed here.
+
+And to automate test three, I want to interact with the three pages like login page, search page and
+
+then advanced search page three pages.
+
+Now let us look at this scenario.
+
+So in this particular scenario, if you want to automate test one, then only one page is needed.
+
+So we will locate all the elements in test itself.
+
+But when you're automating the test two what is the problem?
+
+Here is again we need to locate the login page elements.
+
+We will keep them inside the test two and also page two elements.
+
+Also we need to keep in the test two.
+
+So there is a repetition.
+
+So login page elements we already located in test one.
+
+Again we are trying to locate the same elements in the test two.
+
+Also even test three also.
+
+That means what if we have elements in one single page?
+
+You may use same elements or you may refer the same elements in multiple test cases.
+
+Same case.
+
+Let's say if I look at the test three here, I need a login page elements, search page elements and
+
+advanced search page elements.
+
+So I all three pages elements.
+
+I again I want to write the all the locators in test three.
+
+So this is a procedure if I don't use any page object model pattern.
+
+So there are two major problems here.
+
+One is duplication of elements because login page elements we have already located and put them in test
+
+one.
+
+And again, one more time we have to look at the same elements in the test two and test three.
+
+Okay this is a problem.
+
+So duplication of elements and locators and updation is also another biggest problem.
+
+Suppose if the login page elements are used in multiple test cases let's say you have a 50 test cases
+
+like this.
+
+And almost all the test cases you have used the login page or login page elements.
+
+Suppose if there are any change happened in the login page.
+
+In the element level, you need to go and modify each and every test case.
+
+So wherever you refer these elements in all the places you need to update those elements locators according
+
+to the changes.
+
+This is another biggest problem.
+
+So duplication of elements and also updation is also another biggest challenge.
+
+If I do not use any page object model pattern.
+
+So why these two problems?
+
+Because the same page elements we are duplicating in every test case, wherever it is needed.
+
+So that is the reason this is not recommended in our frameworks.
+
+This approach is for just for learning purpose.
+
+It is okay at the beginner, but once you start our automation projects, we never prefer this particular
+
+approach because in the real time projects we have hundreds of test cases, hundreds of web pages in
+
+your application.
+
+So the maintainability will be very, very difficult in that case.
+
+So with this page object model, what we can achieve is reusability.
+
+That is a major important thing.
+
+So once you create your page object class for login page, the same page elements you can refer in multiple
+
+test cases.
+
+But you don't need to locate multiple times.
+
+You don't need to duplicate them.
+
+So this is this picture elaborates like if I don't use any page object model pattern, this is a situation.
+
+Now How if I use page object model then what is an advantage you will get?
+
+Let us look at this.
+
+This is with the page object model pattern.
+
+So in the page object model what we can do is test cases doesn't have any elements.
+
+For example we have a multiple pages in your application let's say login page search page advanced search.
+
+Each page is having different type of elements.
+
+Each page is having different type of elements.
+
+What we will do is we will separately create new class.
+
+We will create a separate file or class.
+
+And this class contains the only elements which are belongs to the specific page and not on the elements
+
+corresponding action methods also.
+
+So for example, if the element is an input box.
+
+So what can be what kind of action we do in this we will fill the text, right?
+
+If it is a drop down type of element then what kind of action we do.
+
+We select the option from the dropdown.
+
+So for every page element there will be some associated action.
+
+And that also we will specify in the page object class itself.
+
+So what is page object class.
+
+It is also.py file which is a class actually Python class.
+
+And this class is dedicated only for this particular page.
+
+So whatever elements are present inside this login page we will identify those elements.
+
+Keep them in the specific page object class login page object class along with the action methods.
+
+Similarly, for every page in your application, we will have those elements in the corresponding page
+
+object class.
+
+This is the step number one.
+
+So first we need to identify if I have one simple test case one single test case.
+
+How many pages our test case is interacting with.
+
+We need to identify those pages.
+
+And those pages we will maintain separately.
+
+So those pages, each and every page we will create a separate page object class.
+
+This is step number one.
+
+And what is this page?
+
+Object class contains page elements and corresponding action methods.
+
+Okay, so this is step number one.
+
+We will identify the pages.
+
+Step number two we will create a page object classes.
+
+Then we will start creating the test case.
+
+So for example let's say login test I'm going to create.
+
+So in the login test we do not have any page elements.
+
+We do not have any actions.
+
+Just we need to call the action method from the page object class.
+
+And these action methods will interact.
+
+Use these elements and this page object class.
+
+Will you execute our test on the login page.
+
+So in the test case we don't put any elements and we don't put any action methods also.
+
+But what test case contains the test case contains only validation steps and validations.
+
+Steps in the sense again we have to call this action methods, right?
+
+If I don't call this action methods, they won't be invoked automatically.
+
+We need to call them.
+
+So actionable methods, whatever action methods we created inside the page object class, we need to
+
+invoke them.
+
+That is the one thing.
+
+And expectation or validations also part of the test.
+
+Similarly if I look at the search test.
+
+So here we need two different pages.
+
+Then what happens here.
+
+The login elements also we need.
+
+So we will get those login elements from the login page.
+
+And we will get another separate page for search search page.
+
+So this test search test will use elements from the login page and the search page and similarly advanced
+
+search.
+
+This is another test.
+
+So this required three pages.
+
+So login page elements you will get from the login page.
+
+Object class search page elements you will get from the search page object class and advanced search
+
+page elements.
+
+You will get it from the Advanced Search page object class.
+
+So totally three different page object class will be used in the advanced search.
+
+So look at this.
+
+We are locating the elements and action methods only one time in page object class, and we are referring
+
+the same elements and action methods in multiple test cases.
+
+So this is an advantage.
+
+So through which we can achieve the reusability.
+
+So there is no duplication at all.
+
+Second problem is what updation.
+
+But here we can achieve that problem.
+
+Suppose if there is any change happen in a particular page.
+
+So we no need to touch any test cases.
+
+So for example if there is a change in the login page then directly get modify simple login page object
+
+class corresponding page object class.
+
+And you don't need to touch other page object classes.
+
+You no need to touch any test cases.
+
+Also every time you don't modify the test case.
+
+So once you create a test case, once it is finalized, once it tested passed, that's it.
+
+So we never touch the test case.
+
+If there are any issues, we will always look at the page object classes because this is the main part.
+
+All elements and action methods are part of the page object class.
+
+And what is the test class contains the test.
+
+Test is not a class a simple Python file.
+
+We can create normal test methods we created.
+
+Similarly, and this test method.
+
+This login test will invoke the action method from the page object class okay, this is page object
+
+model pattern means what the way of maintaining the page elements in separate classes.
+
+And those classes are called as page object classes.
+
+And this concept is very popular even in selenium.
+
+Also with all the combination like selenium, Java, selenium, Python, selenium, C-sharp, even playwright.
+
+Also same concept is implemented even if you go for playwright with JavaScript, TypeScript, Python,
+
+Java in all the languages, in all the combinations.
+
+This page object model pattern is become very popular.
+
+It's very, very famous.
+
+Okay, so almost every type of project automation projects we will prefer to use page object model pattern.
+
+So this is the first activity we do.
+
+Once we start our framework we will identify all the pages from your application and accordingly we
+
+will create all our page object classes.
+
+So today we will see.
+
+I'll show you simple example how we can implement this.
+
+And once we start our framework concept then you will see so many page object classes so many test cases
+
+in one single place.
+
+Okay so this is the concept okay.
+
+Page object model concept theoretical understanding.
+
+Now we will try to implement this practically.
+
+And then you will get more understanding.
+
+So far we have clubbed everything into one single test.
+
+So this time we will separate element and action methods into separate page object class.
+
+So basically this page object classes also.py files which contains a class, Python class and class
+
+contains a constructors and methods.
+
+So most most of the times the page elements will be part of the constructor and action methods we will
+
+separately create, which are all belongs to single class.
+
+Okay so this is a theoretical understanding of page object class.
+
+So we will try to implement.
+
+I have given some example but we will implement some different example.
+
+So go to our PyCharm and create new folder for today and day 35.
+
+Day 35.
+
+Uh I'm giving form page object model.
+
+Okay.
+
+So before that let me show you that application.
+
+What is application we are going to automate.
+
+So let me take a small e-commerce application so that we will try to interact with the different pages.
+
+I will show you the first test case flow.
+
+And we will try to automate those steps uh by interacting different pages okay.
+
+I'll create multiple page object classes.
+
+Now this is the application we are going to launch first.
+
+And in this this is uh first we need to go to login page okay.
+
+So I will directly go to this login.
+
+Click on the login link and here we need to provide the login.
+
+So this is our login page okay.
+
+In the login page we will provide all the details.
+
+The login page we will provide username and password clicking on the login.
+
+And once you successfully login then you will enter into the home page.
+
+So this is our second page.
+
+The first page is what login page.
+
+Second page is what home page.
+
+So in the home page we can find different products.
+
+So now what I will do is I will add one of the product to the cart.
+
+So I'm clicking on this one of the product.
+
+Now you can see here and this is also we can consider as a home page.
+
+And here we can click on Add to Cart.
+
+So once you click on Add to cart it will give you some pop up or dialog.
+
+We need to close it.
+
+So once you click on this add to cart we need to close this okay.
+
+Once you close it now we will go to next page Steppage cart page.
+
+So then we need to go to cart link.
+
+Click on the cart link.
+
+It will navigate to cart page.
+
+And here you will able to see the product.
+
+Whichever product we have attached added you can see this product.
+
+So this is the cart page.
+
+The total how many pages we have interacted from the login page.
+
+Again I'll show you logout.
+
+So this is the login page.
+
+Click on the login.
+
+You will get the page of course.
+
+So you will you will add all these elements as part of the login page.
+
+Just add the rate 123 login.
+
+And once you successfully logged in this is our home page.
+
+And in the home page itself we will add one product and this is also part of home page.
+
+Still we are not entering to the cart page.
+
+So once we click on it and close this dialog which is also part of the home page, once we have done
+
+it, then we have to navigate to the cart page.
+
+Third page cart is a third page.
+
+And here we can look at the product okay.
+
+Till here I'm just going to automate and restore them.
+
+We will try to do.
+
+As part of the framework I will introduce one big e-commerce application.
+
+This is a simple demo application, but we will see one real time e-commerce application there.
+
+We will try to automate all the test cases end to end test cases okay.
+
+So total three pages we have identified here.
+
+So one is login page.
+
+And after successfully login we can see home page where we can find the product add to the cart.
+
+And the third page is cart page where we can verify particular product is successfully added or not
+
+okay.
+
+So as of now I'm just deleting all the products.
+
+Nothing is there.
+
+Okay so these are the three pages and we need to interact.
+
+And we will create one simple test case.
+
+So what is the validation here.
+
+After adding the product to the cart we will verify the product is successfully added to the cart.
+
+Whichever product name we want to pass we can pass.
+
+That is a dynamic value because there are so many products out are there and we will pass this as a
+
+parameter.
+
+The product name we will pass as a parameter and accordingly it will go and add to the cart.
+
+So this is our test case.
+
+Now we'll see how we can automate this test using page object class pattern.
+
+Okay so we have identified three pages.
+
+Now we want to create a three page object classes.
+
+And this is a very crucial thing.
+
+Listen carefully.
+
+So how we can create a page object class.
+
+Let us take the first page which is login page okay.
+
+And go back to PyCharm.
+
+And now I'm creating the first file Python file I call it as a login page.
+
+This is the just a file name.py file.
+
+And inside this we will create a page object class class we need to create.
+
+So before that we need to import required thing from the playwright.
+
+So how to create a class in Python.
+
+So what is a keyword we have to use.
+
+Class keeper and a class name.
+
+As per the standard, the class names should start with the uppercase character.
+
+Okay, remember.
+
+So here all the Python files we can put in lowercase characters.
+
+But the Python classes, not only Python in every programming language class is always represented with
+
+uppercase.
+
+Start with uppercase.
+
+So here I'm giving a class name called as a login page.
+
+Login page.
+
+This is my class name and colon.
+
+Now inside the class.
+
+What are all things we can create.
+
+So in the class class contains water.
+
+Class contains a constructors and methods.
+
+And as I said before, what is a page object class basically contains page elements along with the action
+
+methods.
+
+These are the two important things.
+
+So page elements we will keep inside the constructor.
+
+Why?
+
+Because at the time of creating an object of the class constructor will automatically invoked at runtime,
+
+so at runtime itself, all the locators will be captured.
+
+That is basically comes under initialization part.
+
+So initialization tasks we will do as part of constructor.
+
+So inside the class I'm going to create a constructor.
+
+So how to create a constructor.
+
+Anybody remember this.
+
+We have seen this topic long back.
+
+How to create a constructor.
+
+What is the name of the constructor.
+
+Yes.
+
+Init underscore underscore init hyphen hyphen not hyphen hyphen underscore underscore def is just like
+
+a function okay def underscore underscore init underscore underscore.
+
+And by default, whenever you create a constructor or method inside the class, you must pass self.
+
+That is mandatory rule, right?
+
+If you have a normal function, we don't need any self.
+
+But when you create a function inside the class, we call it as a method.
+
+So methods always take one default parameter called self.
+
+Self is always representing the class.
+
+So apart from this I will also pass a page picture.
+
+Page picture.
+
+Also we needed right?
+
+So if you want to locate elements page dot locator we will use.
+
+So page also needed.
+
+So inside the constructor I will create all the locators which are related to login page.
+
+Now this is a login page.
+
+This is a login page index page.
+
+So what is the first thing we need to do.
+
+We need to click on the login link.
+
+So if you inspect this element and id is available and take this ID and add that element.
+
+How to get that element here is simple.
+
+So whenever you create a method, all the variables inside the method will be.
+
+For example here I created some variable like this.
+
+Is it local variable or a class variable?
+
+Is it local variable or class variable?
+
+Local variable means we can access only within the method.
+
+But these locators.
+
+Suppose if it is a locator that we are going to access in multiple action methods later.
+
+Right.
+
+So we need to create a methods are part of the class not a local.
+
+Variables are local right.
+
+There should be part of the class.
+
+So if you want to make this variable as a class variable then how we can make it happen using self keyword
+
+self is representing the class right?
+
+So self dot x means what.
+
+This x is related to the class not related to only method.
+
+So this we can access anywhere.
+
+Once you create an object for the login page.
+
+Similarly the page elements whatever we located that also part of the self.
+
+So.
+
+But before that we need a page right.
+
+So we grab grabbed this page constructor as a parameter.
+
+So we need to make this a part of the class.
+
+Because this we will pass from the test case later will pass the space feature from the test case actually.
+
+So here it is not using this page which we have imported.
+
+So this page feature we will pass as a parameter from the test case later.
+
+So we need to create our own class variable for this page.
+
+So take this page.
+
+We will assign this page into our class variable.
+
+How to create a class variable using self dot page.
+
+Okay, from now onwards, whenever you want to refer the page you have to use self dot page.
+
+Okay not only simple page, self dot page now.
+
+So we will look at the element now.
+
+So self dot page dot locator.
+
+And what is the CSS for the login to button.
+
+This is a CSS.
+
+Now this is actually locator for word login button so that we are going to store in a variable, even
+
+that variable.
+
+Also we will refer using self keyword, self dot login, underscore link.
+
+So always try to give some meaningful names to the variables so that the name is reflecting the actual
+
+element.
+
+So this is a procedure okay.
+
+First we will get this page into our class variable.
+
+And every variable will refer with the self.
+
+Similarly login link we have identified okay.
+
+And after clicking on this we will get this login window.
+
+And in this also we need three elements.
+
+One is username element password element and then login button element.
+
+So three elements we need.
+
+So let us inspect those elements also which are also part of the same page.
+
+Now login username which is also CSS.
+
+Go back again same self dot I'm giving some name user underscore input user underscore input equal to
+
+page.
+
+How we can refer the page again self for self dot page dot locator and then user name.
+
+And similarly we will also get the password element.
+
+Go back and spread this password element CSS.
+
+And again self dot page dot locator CSS.
+
+And this again storing into the variable variable is what again self dot password password underscore
+
+input.
+
+And what is another element okay button a login button.
+
+Inspect this element login button.
+
+And this is a CSS which is given use.
+
+Self dot Login underscore button equal to page dot locator and specify the locator.
+
+So do you feel any difficulty in this task?
+
+Do you feel any difficulty identifying each and every element and grabbing the locator and again pasting
+
+it in in the script?
+
+Like this.
+
+If you have a 3 to 4 elements, you can do this simple, but if you have a ten elements or 20 elements
+
+in the page, it's a difficult task, right?
+
+Yes.
+
+So here actually I will be very, very useful because the selector hub we can locate all element in
+
+one single shot.
+
+Okay.
+
+Later I will show you as part of AI features.
+
+So if you have a so many elements in one single page, you can get all element locators in single shot
+
+every time you need to locate one by one and copy this path and use it again here.
+
+You don't need to repeat the same task for all the elements.
+
+It is very simple.
+
+Okay, I can make it more simple.
+
+Later I will show you as part of a classes.
+
+But for now just follow the same concept.
+
+So this self dot page is representing the page.
+
+Okay so the same page we are going to refer everywhere.
+
+Everywhere okay.
+
+So why.
+
+Because we are going to pass the page picture to the constructor.
+
+And we want to make it as a class variable.
+
+So for that we are storing this page parameter into the class variable.
+
+Here self dot page is a class variable same self dot page.
+
+We are going to refer to locate the element even after storing into the variable.
+
+Also the variable also is should belongs to the same class.
+
+So everywhere you have to use self keyword.
+
+Okay so with this we have added required elements to the constructor for now for our test case these
+
+elements are enough.
+
+But tomorrow if you automate some more test cases and there you need close button and other things.
+
+You can keep adding more number of elements.
+
+So these elements are not finalized.
+
+Okay, so as soon as you keep on adding more number of test cases.
+
+Whenever you want to add new elements you can keep adding them in the page object class.
+
+Okay so I will discuss Selector Hub separately.
+
+Okay.
+
+For now just follow only this particular model.
+
+So there are many options are there in the selector hub okay.
+
+I'll discuss all the options in one single session okay.
+
+So you will be able to understand that right.
+
+So these are the elements which we have added to the constructor.
+
+So what is the next thing we need to do.
+
+We need to create an action methods for every element which we have identified in the constructor.
+
+That is another task.
+
+Now in the same class we will start creating the action methods.
+
+Action method.
+
+So how to create an action methods?
+
+For every element there is a dedicated action method.
+
+For example let's say login link.
+
+So what is an action we do on the login link?
+
+Click action click is an action.
+
+So for that we need to create one method.
+
+Separate method.
+
+Let's def in the same class we need to create okay def click underscore login underscore link.
+
+Okay uh.
+
+Click underscore login underscore link.
+
+And here again by default the self is a parameter.
+
+Default self is a parameter okay.
+
+Sorry here we missed self self dot page dot locator okay.
+
+Yeah.
+
+So now we will create a each and every action method for every element.
+
+So for that this particular method inside this what we need to get this element whatever element we
+
+have already identified use that element dot.
+
+Yeah.
+
+What is the method.
+
+Click.
+
+Click is an action method.
+
+That's it.
+
+So this is an action method for what the login link.
+
+Similarly we will create an action methods for rest of the elements.
+
+So the next action method I'm going to create def for user input.
+
+For the user input is a input box.
+
+What you will do in this we will try to enter the user name right.
+
+So there's an action.
+
+So write a method enter underscore user name self comma.
+
+But here when entering the user name we need a username value that we will pass through test case later.
+
+So here we need to receive that parameter.
+
+So I'm providing one parameter name is username.
+
+Self is a default and username I will pass from the test case and whatever username and passing here
+
+the same username value we have to enter in the self dot user input.
+
+So self dot user input dot fill and which value we need to fill user name.
+
+So this is the value we need to fill.
+
+Okay.
+
+This is the value we need to fill.
+
+But sometimes if we have any predefined value sometimes in the login pages you will see some auto fill
+
+value.
+
+So when I enter the new value immediately what happens.
+
+It will keep on appending like this.
+
+So to avoid this kind of condition we can just clear the existing value like this.
+
+And then we will pass the new value.
+
+So how to clear this.
+
+We can simply add one more statement here before entering the username.
+
+Same user input fill empty just two brackets.
+
+Okay better to clear the value.
+
+It will just clear the Or clears the input box.
+
+So whenever you try to fill the value in the input boxes always try to do this activity.
+
+So this is clear the value.
+
+And then we pass the user.
+
+This is one action method.
+
+Now the next one password input.
+
+So for that also we need to create another function.
+
+So def enter underscore password self comma.
+
+So for every method in the class must have a self.
+
+So here we will pass the password as a parameter.
+
+So I say password.
+
+And again password element.
+
+We have already identified here.
+
+Take this self dot password dot input dot fill and whatever parameter we have received here the same
+
+parameter we need to just pass it.
+
+This is our password again for password.
+
+Also we can make it empty.
+
+So we can simply say fill empty.
+
+Okay now with this we have done another action method for password.
+
+So next one is login button.
+
+So we can just click on this login button.
+
+So for that again another action method def uh Login button, you need to click right so I can say click.
+
+Def click underscore login underscore button.
+
+And here do we need to pass any parameters.
+
+No we just click on the button.
+
+So take this self login self login button dot click okay.
+
+So with this we have created all the action methods from offer all the elements okay.
+
+Sometimes for example login is a common scenario.
+
+So if I enter the username obviously you have to enter the password.
+
+You cannot escape for that.
+
+So you can also combine into one single method.
+
+Also you can create one single action method for login purpose.
+
+The whole login purpose.
+
+All three action methods we can put in one single action method also.
+
+So I'm additionally writing this method, but not mandatory because you already created action method
+
+for individual element.
+
+This is the recommended one, but most of the times we don't split these two methods because whenever
+
+you enter the username, you must enter the password.
+
+This is all comes under one single action, right?
+
+Login is a one single action basically, so we can combine them into one single.
+
+Also one single method.
+
+I say def, I call it as a perform underscore login.
+
+If I call one single perform login method, then you don't need to call all these methods from the test
+
+case.
+
+But if you want to call them individually, you need to invoke these methods individually.
+
+Or else you can just call one method which will take care of all the things.
+
+So perform login and login require two parameters let's say username, comma, password and same thing.
+
+So whatever we have done here same thing you can put it here.
+
+So this is for username.
+
+But before that we need to click on the login link.
+
+And after that we just.
+
+Enter the username.
+
+And then we just enter the password just combining into one single thing.
+
+nothing else.
+
+Okay.
+
+And then we click on the login button.
+
+That's it.
+
+So either you can call them as a separate methods from the test case.
+
+Or you can just call in one single method.
+
+So this will perform the action.
+
+It will automatically click on the login.
+
+And this username will pass it here.
+
+And then password will pass it here.
+
+Click on the button.
+
+So this will perform only login.
+
+And one important thing is we do.
+
+We should not put any validations in the page object classes okay.
+
+Page object classes representing only the elements corresponding action actions.
+
+That's it.
+
+But we never include any validations as part of page object class.
+
+So all the validations should be part of test case itself.
+
+Okay.
+
+So in this case we can combine.
+
+It will be case by case.
+
+We can decide.
+
+Yes.
+
+So here you have a both approaches.
+
+Either you want to invoke these functions one by one.
+
+Or you can just invoke one single function.
+
+So that is up to you whichever you want to use.
+
+Okay, so this is how we need to create a page object class for single page only login page I have created.
+
+So still two more pages we need to create okay.
+
+So once it is done.
+
+So let's go and create another page object class.
+
+Let's close this.
+
+This is login page object class just I created.
+
+Now let me go.
+
+And I've written the comments also for some methods.
+
+And you can just go through this.
+
+Close this.
+
+Now let us go and create page object class for home page.
+
+So once you successfully login then we go to another page.
+
+So once the login successful.
+
+Now this is the home page.
+
+So what are the elements we need to add in the home page.
+
+So here important thing.
+
+In the home page we will create one action method called add product to the cart and we will pass the
+
+product name to that method, and accordingly, it will choose one of the product in this whichever
+
+product name we are passing.
+
+Accordingly, we need to pass it here.
+
+Okay.
+
+Can comments can be auto generated?
+
+No comments.
+
+We need to write here manually okay.
+
+Here we need to write everything manually okay.
+
+So next thing so we are in the home page.
+
+In the home page we need to select one of the product.
+
+But which product we want to add depends on the parameter which we passed.
+
+Okay.
+
+So what I'm going to do is I'm going to first add elements which are required in the home page.
+
+So go back and create another Python file.
+
+I'll name it as home page dot p y.
+
+So I already created one page object class.
+
+Here I will just copy here and go through it.
+
+You will able to understand clearly.
+
+Okay so this is simple page object class which is created for home page.
+
+Okay.
+
+Let me explain what exactly it is.
+
+So the class name is Home page.
+
+And this is again same constructor that passing page picture and class variable we created here page
+
+which is belongs to the class.
+
+Now I have added few things here.
+
+Uh one is product list locator, add to cart button and copy the link.
+
+Three elements I have added actually this element right.
+
+So this locator is pointing multiple elements.
+
+So what exactly it is.
+
+If I look at the CSS and check it here inspect go to Selector Hub and see this pointing to nine elements.
+
+So what exactly this CSS is pointing to all the products which are displayed on this home page.
+
+So this particular CSS is pointing all the products which are displayed in the page.
+
+So why I'm capturing all the products?
+
+Because at a time you cannot select all the products.
+
+At the time you can select only one product.
+
+But what we need to do is we will capture all the products and depends on the product name which we
+
+passed.
+
+We will compare each and every product one by one, wherever it is matched.
+
+We will add the product to the cart.
+
+So that is the logic we are going to implement now.
+
+So before that we will capture all the products.
+
+So with the CSS.
+
+So the page object class.
+
+This is the CSS for targeting all the product links under the product cards on the product page okay.
+
+And this is another element add to cart button.
+
+Because suppose if you selected this product after clicking on the product, then what you will do,
+
+you will get the Add to cart button.
+
+So you will add this.
+
+Also this add to cart button.
+
+Also we have added here and after that.
+
+uh, once you click on this add to cart button, you will close this.
+
+Anyway, this we will add this is the dialog.
+
+So we already learned how to add dialog right.
+
+So we need to initiate a listener before clicking on this add to cart I will come to that.
+
+So once you close this we need to click on this cart link.
+
+Then only we will navigate to the next page.
+
+So this cart link also we have added here on the same page.
+
+So totally three elements.
+
+This is this is pointing for multiple products.
+
+This is for add to cart button.
+
+This is for cart link.
+
+All three elements are present in the same page okay.
+
+These are the elements.
+
+Now we need to create an action method.
+
+So if I look at here I have created action method only two action methods for everything.
+
+I have not created an action method here because here it is.
+
+There is no requirement for that.
+
+Why?
+
+Because What is the main thing we do in this page?
+
+If I go back to the previous page home page.
+
+So here what is the main thing we do is we will click on one of the product and which product on which
+
+product.
+
+We have to click decided by the product name which we passed through test case.
+
+So even though we captured all the elements, all the products, we don't click on all elements.
+
+At one shot we will select only one element.
+
+Okay.
+
+So basically what is the main action we do is we will add product to the cart.
+
+That is the main action here.
+
+And after adding product to the cart then we will go to cart page and we'll do validation.
+
+That is the next page.
+
+So here the main action is what add product to the cart.
+
+So I have created one action method here which is actually add cart to add product to the cart and self
+
+keyword and which product we need to add to the cart.
+
+We need to pass as a parameter product name.
+
+We have to pass to this method and this will pass from the test case.
+
+Okay.
+
+And we already captured all the products with this locator.
+
+So we need to implement this logic.
+
+So what this logic basically do is I'll let me explain.
+
+So we already captured this self dot product locator we are using here page dot locator.
+
+We provided this.
+
+This will return all the products.
+
+And we are counting also how many products are there.
+
+And this is the logic.
+
+So we got all the products here.
+
+And among these products we have to select only one product, which one depends on the product name
+
+which we passed.
+
+So this logic will do that.
+
+So here what exactly we are doing is we already counted how many products.
+
+So we are iterating one by one.
+
+And when iterating one by one this I will keep incrementing by 1234.
+
+So from the products we are getting nth of I product, capturing the text and remove the spaces and
+
+getting the name of the product.
+
+If this name is exactly equal to the product name which we passed here, then what we should do?
+
+We should go and click on the product and then break the loop.
+
+Suppose the product name which we passed which is not matching here.
+
+Then it will go and get another product here.
+
+So it will repeat multiple times.
+
+And once you get the product, as soon as this match is successful, it will go and click on the product
+
+and break the loop.
+
+So once you click on the product then what will happen here is it will go to the next page.
+
+Here we need to click on the Add to Cart button.
+
+So here we are going to click on the Add to Cart button.
+
+But before that we have to register one event which will take care of dialog.
+
+Right.
+
+So if I click on this immediately what happens you will get a dialog.
+
+So to close this dialog automatically we have to register an event before clicking on the button.
+
+So before clicking on this button.
+
+We registered this event.
+
+Have you guys remember this page dot on how to handle dialogue?
+
+So event is a dialogue lambda function.
+
+Dialogue parameter.
+
+Simple dialogue dot accept.
+
+So this will automatically handle the dialogue after clicking on the button.
+
+So this event we have to register before clicking on the button.
+
+Not after that okay.
+
+So this is the procedure.
+
+So what exactly this action method will do.
+
+This action method will take the product name as a parameter.
+
+And we already grab all the products.
+
+And from all the products it will get to each and every product one by one compared with our expected
+
+product.
+
+If it is matching, then go and click on the product and once the dialog is got closed and click on
+
+the Add to Cart button, then it will go to the cart page.
+
+Cart page.
+
+So once it is, go to the cart page.
+
+What we will do we will validate the cart page.
+
+So how to validate the cart page.
+
+So when I click on this cart button then it will go to the cart page.
+
+So even the cart button, the cart link.
+
+Also we need to click in the same class go to cart.
+
+Because this go to cart link is also a part of the same page.
+
+So that is the reason we have create another action method for clicking on go to cart only this particular
+
+element.
+
+We have created a separate action method for these two elements.
+
+We already have one single action method.
+
+Okay, so depends upon your requirement.
+
+Comfortably you can just write an action methods.
+
+So this action method home page we have created two action methods.
+
+Add product to the cart and go to the cart.
+
+So once you go to the cart what is the next thing?
+
+Go to the cart.
+
+Once you click on the cart it will go to cart.
+
+So here we will validate the product is displayed or not.
+
+Whatever product we have added to the cart, the same product should be displayed here.
+
+So for that we need to create another page object class.
+
+Okay.
+
+So close.
+
+This home page is done.
+
+Now go and create another page object class and I call it as a cart page a.
+
+Cart page okay.
+
+Now in the cart page we already there in the cart page.
+
+So in the cart page you may have one single element.
+
+Sometimes you may have multiple elements.
+
+Right.
+
+But among all those elements you among all those products you should verify.
+
+So whatever product you have added to the cart in the previous page, that product should be displayed
+
+or visible here or not so that you need to verify.
+
+So here currently I have one element.
+
+Sometimes you may have multiple products.
+
+So you need to capture all the product names.
+
+Again you have to iterate one by one and compare with your expected product.
+
+So here also same logic we will apply and let me go to cart page.
+
+So this is our cart page object class.
+
+So cart page Class cart page.
+
+This is a constructor.
+
+And again in the constructor I have written only one single locator.
+
+If I look at this, this particular CSS actually pointing to the products which are already added to
+
+the cart.
+
+See this.
+
+As of now there is only one product.
+
+If you have multiple products, the same CSS will match with all the products.
+
+So for example, let's say I'm going to add one more product let's say Nokia.
+
+So this product I'm going to add add to cart okay.
+
+So now go to the cart page.
+
+So this time you can see two products.
+
+Now again check the same CSS.
+
+Two elements are matching.
+
+So you may have one or multiple elements.
+
+But among these all the product elements you need to check whatever product you have added.
+
+That product is a part of this cart or not.
+
+That's our validation.
+
+So I'm just grabbing all the products for that.
+
+I'm using this locator.
+
+So this is the only thing I'm using in this, uh, product names locator.
+
+And for that, I'm writing one action method because we have only one locator.
+
+So in action method again same logic we have to implement just like in the uh home page how we have
+
+implemented same thing.
+
+Uh, we use the self dot page, dot locator and whatever locator we grab it here, put it and it will
+
+return all the products which are there in the cart.
+
+Again we have count them and write the looping statement.
+
+So one by one I will keep incrementing by 1234.
+
+Like this.
+
+Start from zero.
+
+So from all the products get first product.
+
+Get the content text content that means name of the product and the name we are just printing here.
+
+And if the name equal to product name then what I'm doing here, I'm not doing any validation here.
+
+I'm not doing any validation.
+
+If the name equal to product name then what we should do, we are returning the product here.
+
+This is important thing.
+
+So what is the first rule in page object classes?
+
+We should not put any validation.
+
+So whatever product I have added to the cart.
+
+Even though if you found the same product here condition is matched, you should not put any expert,
+
+just you return the product.
+
+That's it.
+
+So whatever product we have identified matched and return the product.
+
+Okay.
+
+For example, it is repeated all the products.
+
+It is not found any product.
+
+Then finally it returns none.
+
+No product available.
+
+Either it is return none or it may return particular product if it is found in the list.
+
+Okay, so this is simple one action method we created for this.
+
+So with this we have two page three page object classes okay.
+
+So among these three three page object classes we are going to refer in one single test case okay.
+
+Now let us see how we can create a test case.
+
+So far everything is clear.
+
+Everyone.
+
+How to create a page object class.
+
+So for three different pages we have created three different page classes.
+
+So the locators are up to you in whichever way you want to write you can create.
+
+Okay I'm not deciding.
+
+Like you have to use only this one or this one.
+
+So whichever way you are, feel convenient.
+
+Accordingly, you can write all the locator, but action methods are very important because the same
+
+action methods we are going to invoke from the test case, right?
+
+The action methods use this locators.
+
+According to this application, the CSS will work which is matching with all the products.
+
+If the UI is a different or your application is different, there may be the different procedure.
+
+Okay, you can change the locator accordingly, but you if you want to get all the products which are
+
+added to the cart in this application.
+
+This locator is working fine, so I'm using it.
+
+So you need to understand the logic first okay.
+
+So this is again keeps changing from application to application.
+
+I'm not saying this is the same thing for all e-commerce applications.
+
+No you need to remember that okay.
+
+So that is the first condition first prerequisite in page object class elements and action methods.
+
+Page object class always contains what elements and corresponding action methods.
+
+These are the only thing the page object classes contains.
+
+It doesn't have anything else.
+
+Okay, so now we have done with the page object classes.
+
+The last thing is what creating the test and the same test we are going to refer three page object classes
+
+okay.
+
+So can we use action methods.
+
+No that is against the page object class pattern that is violating the page object class model pattern
+
+okay.
+
+According to the page object mode, pattern elements and action methods should be part of one single
+
+class.
+
+Okay, again, if you separate them again, it becomes a complicated.
+
+Again, you need to import the class into another class and then you can refer the variables.
+
+Okay.
+
+But according to the page object class two thumb rules one is page object class contains only elements
+
+and action methods.
+
+The second rule is what page object class should not contains any validations.
+
+Page object class should not contain any validations.
+
+These are the two rules you need to keep in your mind when you're creating the page object classes.
+
+Okay, so this is the way we have to create a page object classes, even in the real time projects.
+
+This is the same way we have to follow.
+
+So even if you page is very big every time, you don't interact with all the elements, right?
+
+According to the test case, you need to decide what type of what elements you want to.
+
+What are the elements you want to add it to the page.
+
+For example, if I look at this, if I go back to the contact page, for example, or you can go to
+
+any other page.
+
+So you may have multiple elements here.
+
+As you can see, I have added only few products here.
+
+I have not added these phones laptops monitor.
+
+Why?
+
+Because as per my test case, I don't need these elements.
+
+But in future, if you have any other test case which is related to these elements, then you can add
+
+these elements.
+
+Okay, so if you have 100 elements on the page, you no need to add 100 elements every time in the page
+
+object class.
+
+It depends upon your test case requirement.
+
+You can add few elements and then you can create action methods in future if you need to add some more
+
+elements according to some other test case, then you can keep adding this.
+
+Okay, so one test case equal to one no no no one page object I think your question is different.
+
+So page up.
+
+As I said beginning I think you have joined late.
+
+So what is page object class referring.
+
+The page object class means what every one single test case can refer multiple page classes.
+
+Multiple page object classes.
+
+That is was the important thing here.
+
+Okay, so one single test case can use multiple page object classes.
+
+But each page is having corresponding single page object class.
+
+That is important.
+
+Okay.
+
+One single page should contains only one single page object class.
+
+This is 1 to 1 relationship.
+
+But when you come to the test case, one test case can use multiple page object classes or can refer
+
+multiple page object classes, but one single page object class is referring only one single page from
+
+your application.
+
+Clear so far everyone.
+
+So now I'm going to implement the test case by referring three page object classes.
+
+Because everything we have done with the page object classes locators are there.
+
+Action methods, everything is there.
+
+Now the test case becomes very, very easy now.
+
+So let's see how we can create the test case.
+
+So go and create another Python file and I'll call it as a.
+
+So test case file always start with the test keyword, remember.
+
+Okay.
+
+If I look at here page object classes.
+
+When I create I get normal names.
+
+Here.
+
+It is not started with the test underscore as per the py test.
+
+If any name is start with test underscore.
+
+Then only the py test will consider that file as a test file.
+
+Otherwise it's a normal Python file okay.
+
+So when you're creating the page object classes you have to give file names.
+
+Normally should not use test underscore but only test test files.
+
+You need to use test underscore.
+
+So I'm writing the test case now.
+
+So I'm using test underscore.
+
+Test underscore I'm giving some name add product underscore to underscore cart.
+
+This is my test case file name.
+
+So test underscore add underscore product to cart.py.
+
+Now we are going to run the test case okay.
+
+Uh one important.
+
+So here uh as usual we need to import playwright and py test.
+
+And first and important thing when you try to automate this test case, what are the page object classes?
+
+We want to refer three page object classes.
+
+One is cart page, home page, login page.
+
+Again, in each and every file we have a class.
+
+So from this particular file we need to import this class.
+
+Then only we can create an object for the class.
+
+And we can invoke the action methods.
+
+So that is the first activity.
+
+So let us try to import the login page.
+
+So from where we need to import the login page.
+
+Login page is a class.
+
+And from where we need to import the login page class from the login page file.
+
+So this is the procedure from login page file import login page class.
+
+Okay, same thing again from uh home page file Import home page.
+
+Class.
+
+Home page.
+
+Class.
+
+And similarly from cart page.
+
+Import cart page class.
+
+So we need to import whatever classes we are referring into the current test.
+
+So now we need to start writing the test.
+
+So we can write the test normal.
+
+So def test underscore def test underscore.
+
+So what is the test here.
+
+Uh I'm writing the detailed name.
+
+I'm giving some detailed name so that the test method should name should reflect the what.
+
+Actually we are going to test here.
+
+So I'm giving something like user underscore can log in and add product to cart.
+
+More meaningful right.
+
+Even though it is lengthy but it is more meaningful.
+
+So what we are going to test in this.
+
+They are going to test.
+
+User can log in and add product to the cart.
+
+That's the test case.
+
+So what are the parameters we need to get here.
+
+Page here self is not needed.
+
+Why?
+
+Because we are not using class concept here and directly create the test function.
+
+So page is required and username and password is required.
+
+Right to login.
+
+And that we can hardcode here.
+
+Or we can parameterize that.
+
+In the previous class we have seen data driven right.
+
+So you can also add this one like I'm going to add few things here to get this test dot mark dot parameterize.
+
+You can also parameters one single input also.
+
+Right.
+
+So username and password product name product name I'm passing as a parameter.
+
+So that we are going to search this product and add the same product to the cart.
+
+And what are the values username password and product name.
+
+So these three values are these are basically tuple okay.
+
+Tuple.
+
+We are put inside the uh set and this is a username.
+
+This is the password.
+
+This is the product name.
+
+So this is again data driven parameterized.
+
+We are passing only one input.
+
+If you want to pass another input you can simply put comma and you can add another input.
+
+So it depends on here you can pass another product.
+
+Okay.
+
+So we can make it as simple one single test case.
+
+Or you can make it the same test case a data driven this is up to you.
+
+So whatever parameters we are passing the same parameters we need to pass to the test function also.
+
+Username password and product name okay then let us implement the test.
+
+First thing we need to navigate to the application.
+
+So page dot go to and launch the application URL.
+
+Done.
+
+So now we need to do the login.
+
+So to do the login which page we have to refer the login page we have to refer.
+
+So if we go back to the login page we have action method.
+
+So we can call these four methods separately.
+
+Or we can just call only one single method.
+
+Perform login is also fine.
+
+Or you can call them separate methods.
+
+So let me call them separately for now in the login page.
+
+How to access the functions.
+
+How to access the methods from the login page.
+
+So we already imported this login page.
+
+So from this we need to access all this methods.
+
+So how to access methods from the class.
+
+Can we access them directly.
+
+Can we access methods directly from the class name by using class name.
+
+Yes or no.
+
+Can we access methods from the class name directly because we already imported the class here?
+
+No, because we need to create an object.
+
+So object is needed, right?
+
+If it is a static method then that is a different story.
+
+But here these are not static methods, so there are normal methods.
+
+So we can access them by creating an object of the login page.
+
+So how to create an object for the class in Python.
+
+Simple login page.
+
+That's it.
+
+This is an object actually.
+
+So we can refer this object by using a name called login underscore page.
+
+So this is creating an object okay.
+
+So when creating an object what will happen.
+
+The constructor will automatically invoked.
+
+But when a constructor is invoking it is expecting a page fixture as a parameter.
+
+This constructor is expecting page as a parameter.
+
+So we need to also pass that page fixture whatever we are created here.
+
+Okay, this is step number one.
+
+So we create an object for what login page.
+
+Then you can call all the methods one by one login page dot.
+
+First click login link.
+
+Click login link.
+
+So here here it it is.
+
+Login link.
+
+After that username and password.
+
+So same thing again after clicking the login by using same login page dot enter, you can see all methods
+
+are automatically populating here.
+
+You're getting these methods from page object class because we already imported the login page.
+
+So username just select the methods.
+
+Very simple login page dot enter username.
+
+You can hardcode the username here or else you are already passing the parameters here and receiving
+
+in this variable username that you can pass same login page dot enter password.
+
+So this password we can pass it here.
+
+Then we need to click on the login button.
+
+So login page dot click on login button.
+
+So this time here we click on the link.
+
+Here we click on login button.
+
+So these are the actions we have done through login page object class.
+
+So instead of calling all these methods, you can just call one single method also.
+
+Fine.
+
+Right.
+
+So with this the login page is done.
+
+Now what is the next one.
+
+We need to interact with the homepage.
+
+Homepage.
+
+So in the homepage what you will do go to homepage.
+
+So add product to the cart.
+
+So this process is a part of the homepage.
+
+So how to access that function.
+
+Again how to access the method from the homepage.
+
+We need to again create an object for the homepage.
+
+So for this homepage how to create an object homepage bracket.
+
+And again I call it as a home underscore page.
+
+Now object is got created again here.
+
+Also we need to pass page picture because the homepage constructor is also expecting the page picture
+
+as a parameter.
+
+So we need to pass page here.
+
+Okay so here we already hard coded this data okay.
+
+This is the username.
+
+This is the password.
+
+This is the product name.
+
+So from here it will take these three values.
+
+This is actually parameterization process.
+
+Okay.
+
+If I don't want to use parameterization simply remove this part and remove these three parameters.
+
+And hard code your username password here.
+
+Okay.
+
+But instead of hard coding data here I'm just passing the parameters like this.
+
+This is the part of data driven test which we have seen in the last classes.
+
+But here I'm passing only one parameter one set of data.
+
+So this will execute only one time right.
+
+So from the home page what is the method we have to interact add product to the cart.
+
+So in add add product to the cart we need to pass the product name also right.
+
+So let us call this method home underscore page dot add to or add to cart button.
+
+Sorry what is the method Add product to the cart.
+
+Sorry, this is the one in the home page.
+
+Add product to the cart.
+
+So we need to pass the product name.
+
+Here you can add code the value so whatever product you want to.
+
+So because we are already passing product name also here that will store in the product name so that
+
+I'm passing here.
+
+And if you do not use this parameterization concept then remove these three variables here and hardcode
+
+those values username and password and product name in three places okay.
+
+So homepage dot product to the cart.
+
+So this will add product to the cart.
+
+And after that we need to go to the cart.
+
+Go to the cart.
+
+So from the same home underscore page dot go to cart.
+
+That's it.
+
+So from the homepage also we have done everything.
+
+Now the next we need to move on to the cart page.
+
+Cart page.
+
+What we will do in the cart page only the validation part.
+
+So home page is done.
+
+Now go to cart page.
+
+So in the cart page we have only one action method which is check product in cart.
+
+And we need to pass product name.
+
+Also let's call this and how to create an object for cart page.
+
+Cart page.
+
+And I call it as a cart underscore page.
+
+So again when you invoking the cart page we need to pass again page picture because which is also having
+
+the same constructor.
+
+Now by using the cart page I'm calling one method called check product in cart.
+
+And when I'm checking the product in the cart and which product, we want to verify whatever product
+
+we are passing here or add it to the cart, same product should be displayed, so I'm passing the same
+
+product name.
+
+Okay.
+
+And after that we need to validate that the validation.
+
+Also we should have a same product.
+
+Whatever product is added to the cart, the same product should be there.
+
+So how we can add a expectation here we need to add expectation because in the cart page we don't have
+
+any expectation.
+
+So this logic will decide the product is displayed or not on the page and returns the product name or
+
+it is written the product locator.
+
+Actually okay, if there is no product in the cart, it returns none.
+
+So depends on the product it is returned.
+
+We need to put assertion so on the same cart page.
+
+So expect directly expect and actually this check product in the cart product name returning the product
+
+actually right.
+
+If the product is displayed in the cart I go back to the cart and the product is returned according
+
+to the implementation of this function.
+
+Either it returns the product or it returns a none one of them.
+
+So we need to receive that in a variable.
+
+So what is the variable?
+
+I call it as a product in cart.
+
+So now we need to check the visibility of this expert product in cart dot to be visible.
+
+So this is a assertion.
+
+So assertion should be part of test case.
+
+So with this we have done with the test case.
+
+And again I'm repeating if you do not want to use this parameterization concept you can just remove
+
+this part and remove these three variables.
+
+But you need to pass hard coded value.
+
+Username password.
+
+Product name.
+
+Here here okay three places you need to pass the product name in two places username and password.
+
+And if you want to use parameterization you can simply use this and put the data here.
+
+Okay.
+
+So if you want to make it data driven let's say if a same test case I want to execute multiple times,
+
+then you can add multiple entries here like this.
+
+And this time change the product name each and every iteration.
+
+Put a different product name so that it will be more clear.
+
+And even you can change the username and password.
+
+Also, if you have created multiple username and password, you can check with multiple username, password
+
+and multiple products.
+
+You can make the same test data driven also.
+
+Okay, so this is a procedure I think.
+
+I have not attended my previous class.
+
+I have already told you in the previous class data driven testing three files we have covered JSON file,
+
+csv file and excel file.
+
+Here we have hard coded the data.
+
+So if you want to read this data from JSON or Excel or CSV, you can go with that.
+
+Okay, I have already covered that part.
+
+So here we are just focusing on page object model pattern how we can write the test cases using page
+
+object model.
+
+So that is a concept that is a concept today okay.
+
+Don't deviate for that.
+
+So when you do data driven testing, that is up to you which type of source you want to use.
+
+Either you can use JSON file, CSV file, excel file.
+
+We already covered that part in our previous sessions.
+
+Okay.
+
+Done.
+
+So we have done everything.
+
+Page object classes are ready.
+
+Our test case is also ready.
+
+So the only thing is we need to just execute.
+
+So before executing that.
+
+So what I can do is I can just put some wait time so that you will able to see.
+
+Otherwise it will go very fast.
+
+Uh, after adding product to the cart here, I will wait for three seconds.
+
+Uh, and one more place after adding to the cart.
+
+Also, I'll wait for few seconds here.
+
+Okay, done.
+
+So let's go and execute the test.
+
+So to execute the test, uh, you can execute whichever you want.
+
+Which one?
+
+We want to execute.
+
+We won't execute page object classes.
+
+Okay.
+
+Page object classes.
+
+We already referred in the test case.
+
+So we need to execute the test.
+
+Go to modify run configurations and provide I have an editor and apply, say okay and then run it.
+
+See, the test will execute only one time.
+
+Now you can look at this login page.
+
+Login.
+
+Successful product is added.
+
+Go to the handler dialog also.
+
+Then it will go to the cart.
+
+Then you can see the product here.
+
+Then my test is successful.
+
+So you can repeat the same test with multiple user names and multiple product names.
+
+Just you need to copy the same entry in this particular thing.
+
+Okay.
+
+So this is how we can automate test case using page object model pattern.
+
+Okay.
+
+Clear everything.
+
+So this is the document I will share later I will give one example.
+
+Also here I've given some simple search page page object class.
+
+And this is simple test based on the page okay.
+
+If you remember this picture you will understand exactly what is page object model means and why we
+
+need to use in our automation frameworks and only few rules you need to remember, as I'm repeating
+
+once again when I creating a page object classes, the first rule is the page object class should contains
+
+only elements which are part of constructor and corresponding action methods.
+
+When you implement the test case, you should have validations.
+
+Okay, validation should be part of the test case, and in the test case you will basically calling
+
+all the action methods from the corresponding page object classes.
+
+So here we are using three pages.
+
+Now login page we referred home page.
+
+We referred cart page.
+
+Also we referred.
+
+So it depends upon our number of test cases.
+
+Suppose here for my login test I don't need all the elements from the login page.
+
+I need only three elements.
+
+So I have just added only three elements.
+
+Sometimes if you if you find a complex page and you have multiple more than 2 or 3 four elements, then
+
+you can add all the elements in the page object class.
+
+That is a continuous process at the beginning day or the first day itself.
+
+You won't add all elements in the page object class.
+
+So as soon as in progress, like once you start adding the more number of test cases, and if you find
+
+any elements on the particular page and go and add those elements on the corresponding page object class.
+
+So that is a continuous process till you complete your framework.
+
+Okay.
+
+So this is how we can implement this.
+
+And you can try this.
+
+And you can just practice.
+
+And if you want to add you can add multiple data sets.
+
+Also because this is my username and password I have added, you create your own username and your own
+
+password and you can pass multiple products also.
+
+Okay.
+
+So same test will be executed multiple times okay.
+
+So that is you can do as part of your assignment and we will continue in the next class.
+
+So that's it all about page object class okay.
+
+So that's all for today's class I will stop here.
+
+We'll continue in the next.

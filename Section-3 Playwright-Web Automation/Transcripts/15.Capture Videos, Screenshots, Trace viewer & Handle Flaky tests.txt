@@ -1,0 +1,3346 @@
+So in our previous classes, we have seen how we can use playwright to interact with different elements
+
+on the web page.
+
+So we have seen how to interact with input boxes, check boxes, radio button, drop down tables, date
+
+pickers and how we can do mouse actions or mouse events.
+
+Keyboard actions.
+
+Right?
+
+So from today we are going to focus on playwright specific features.
+
+So whatever.
+
+So far we covered those features are there in even selenium also.
+
+But especially playwright is also having their own features which are not there in selenium.
+
+Okay.
+
+So we will try to focus on those topics from today.
+
+And we will also see how we can, uh, use playwright features.
+
+Along with that, we will also see how we can achieve page object model okay and other other features.
+
+Other important feature.
+
+Data driven testing is also one of the topic which is pending how we can automate data driven test cases
+
+using different type of files like how we can use JSON file, CSV file, excel file.
+
+So we will also cover the topic.
+
+So especially today's concept or today's concept, we will focus on playwright features and especially
+
+how we can record the videos of our test case and how we can capture the screenshot.
+
+And also we will see how we can debug the test by using Trace Viewer.
+
+So Trace Viewer is a one of the most important component which is available in playwright.
+
+So by which we can achieve time traveling feature from playwright.
+
+Also we can see each and every step before and after action.
+
+What are the steps are executed?
+
+How we can see the logs and network logs.
+
+There are many things are there in trace viewer.
+
+So that is one of the most important component which we have to learn from.
+
+Playwright okay.
+
+So we'll see one by one in today's class.
+
+So first we will start with the how we can capture the videos and screenshot of your test case okay.
+
+So to do that uh previous class we have seen about browser context.
+
+So how we can create browser right?
+
+How we can get the playwright feature and browser.
+
+And based on the browser, we can create a context.
+
+And by using context we can create multiple pages.
+
+Right?
+
+So in the same context browser context we have multiple options.
+
+We can provide browser settings and all we can do inside the browser context.
+
+So video capture is also one of the option which is available in the browser context itself.
+
+And there are many ways to do that.
+
+So we can capture the videos through the code and through some configuration file.
+
+Or we can do some configurations and even screenshot.
+
+Also, we can capture the screenshot through code, and also we can achieve with the configurations.
+
+So all the approaches I will show you one by one.
+
+Listen very carefully okay.
+
+So first thing let us see how we can record the videos of our test case.
+
+Okay that's the first thing.
+
+Then we will see the screenshot capturing the screenshot.
+
+So to take the record or to take the video recording of our test case.
+
+First, we will try to create one simple test case and I will show you how we can capture the recorded
+
+video.
+
+So this particular feature is not there in selenium.
+
+And if you want to achieve this again we have to integrate with some third party API like a shot and
+
+other things.
+
+But selenium alone is not provided this type of features.
+
+So let us see how we can achieve this video recording and capture the screenshot.
+
+And you can find this information even in the playwright official documentation also.
+
+Right.
+
+So now let us go to our PyCharm and let us go and create new directory for today's class.
+
+Day 32.
+
+And inside this I'm simply creating a new Python file.
+
+I will call it as a test underscore video recording.
+
+If you have one test, we can create a video for each and every step.
+
+And if you have a multiple tests also we can create a videos for multiple test depends.
+
+So I'm just creating test underscore video recording a Python file.
+
+Now inside this I'm going to create a few one test simple test case.
+
+Before that I'm importing Playwright sync API and creating simple test function.
+
+So dev test underscore recall underscore video.
+
+And we need a browser context for recording the video okay.
+
+So I'm getting the playwright feature for recording the video.
+
+So I'm taking playwright right.
+
+So how to create a browser context.
+
+So in the previous classes we have already seen that.
+
+So by using this playwright feature we can create a browser context.
+
+So what is the first step.
+
+Playwright dot which browser we want to launch.
+
+We need to specify that dot launch.
+
+And whenever you say browser context, if you want to execute our test in the headless mode.
+
+Right.
+
+So by default headless mode is true.
+
+So we need to make it false.
+
+So this is mandatory if you want to run your test cases in headed mode.
+
+Whenever you are, you want to use browser context.
+
+So I'm using headless equal to I'm making false okay.
+
+And even if you run your test case headless mode or headed mode record will be created.
+
+Recorded file will be created.
+
+So now I'm going to store this in a browser variable.
+
+So with this I have created a simple browser.
+
+By using this browser we can create a multiple context.
+
+So here I need one.
+
+Single context is enough.
+
+So I'm going to create one single context browser dot new context.
+
+And inside the context normally what we will see browser dot new context.
+
+This will return the context.
+
+So by using this context we can create a page.
+
+So context dot context dot new page.
+
+So this will go and create a new page.
+
+And this will actually return our own page.
+
+And then we will use page dot go to and then particular URL.
+
+Right.
+
+So to record the video we can also pass.
+
+Yeah.
+
+Even in the headless mode.
+
+True or false the recorded video will be created.
+
+Okay.
+
+Right.
+
+So now we created the browser and context and we created a page.
+
+And then rest of the code will be continued with the page.
+
+Now the additional thing which we need to add here is video option.
+
+Right.
+
+So to what we want to create a video for each and every step in your test case.
+
+So for that in the new context, whenever you are creating a new context here we need to pass a parameter.
+
+There are multiple options, are there?
+
+If you put the cursor here under new context, you can see these are the different options.
+
+Viewport screen ignore HTTP errors JavaScript enabled.
+
+There are any number of options are provided in the documentation.
+
+So in the new context we can pass required parameters depends upon our requirement.
+
+So for now we need to record the video of the test case.
+
+So for that we have an option here called video record video directory.
+
+First two parameters we need to pass.
+
+You can put them in the single line.
+
+Or you can put them in the multiple lines.
+
+So you can just put multiple lines.
+
+The first parameter is record video dir.
+
+So record video directory.
+
+So where you want to keep the video.
+
+So the directory we need to specify.
+
+That's the first parameter.
+
+So most of the times video screenshot everything.
+
+The files which are related to your project will be will keep inside the project framework itself.
+
+So what I'm going to do is I'm just going to create a new directory here.
+
+Even though if you're not created by default, your script will automatically create the folder.
+
+Okay.
+
+No problem.
+
+So here what I'm doing.
+
+I'm just giving you four direct video slash.
+
+So by default we are in the project directory itself.
+
+So when I do just a videos slash, this directory or folder will be created inside our project by default
+
+or wherever you want to create.
+
+You can just give the full path.
+
+Also if the folder is already available, no problem.
+
+If folder is not still available, it will create a new folder automatically.
+
+Okay, so video slash.
+
+This is the folder name I'm giving.
+
+This is a one parameter.
+
+So where do we want to keep the video file comma.
+
+The second parameter is video file size because the video can be the dimensions right.
+
+So when you look at the YouTube videos there will be some dimensions in like size of the video, video
+
+size that is representing a dimension like 909 hundred into 101024, like this HD quality and so on.
+
+Right.
+
+So multiple dimensions are there.
+
+So we can put some standard dimension here.
+
+Recorded video size record video size.
+
+These are the two important mandatory parameters we need to pass.
+
+So most of the times we will follow a standard size.
+
+Uh the video size is width and height.
+
+We need to specify in the curly braces we need to pass okay.
+
+Because this is basically a dictionary object.
+
+So in the curly braces key and value pair.
+
+So the key is width and colon.
+
+And the standard size is 1024 comma.
+
+And the second parameter is height comma 768.
+
+This is a normal standard okay.
+
+This video recorded size is standard.
+
+So even though if you're not provided this option still the video will be recorded in the same size.
+
+Okay, this is a customized option.
+
+This is optional and not mandatory, but better to keep the size.
+
+So this is the two.
+
+These are the two options we need to provide in the new context.
+
+So this will take care of creating the video of our test case.
+
+Okay.
+
+Now we created the page using page context.
+
+And then we can continue the rest of the code.
+
+So what I'm going to do is I have already have a simple script here.
+
+Let me copy this.
+
+And just record a simple script.
+
+So we already created a page.
+
+So by using the same page I'm just going to this web page.
+
+Let me open this.
+
+First of all this is the web page.
+
+So demo.com.
+
+And what I'm doing in this web page I'm just clicking on the login link.
+
+Now you got the login page.
+
+And here I'm passing a username and then password and then clicking on the login.
+
+And after that I'm just verifying the logout link is visible or not.
+
+And then whatever username you provided in the login screen, that username should be displayed here,
+
+along with the welcome message that I want to validate so I can keep multiple assertions.
+
+Now let's go back and see the code.
+
+So I've just go to click on the login link then username I'm filling password.
+
+Also I'm filling here then clicking on the login button.
+
+And then I'm waiting for few seconds to get the dashboard page.
+
+And I'm verifying two things.
+
+So logout link should be present.
+
+And the name of the user.
+
+This is the locator I've captured for this element.
+
+Welcome one.
+
+All right.
+
+So this is the element I've captured.
+
+And in this element I'm verifying the text.
+
+So this is the text I'm expecting.
+
+Okay.
+
+Simple.
+
+Uh the test I have created okay.
+
+So one important thing is whenever you run this particular test, if you want to see this video or if
+
+you want to create this video.
+
+So it not only these options.
+
+Apart from this, we need to close the context.
+
+So that is a mandatory step.
+
+Okay.
+
+So the whole context session should be closed.
+
+Then only you will able to see the video.
+
+So that is also best practice.
+
+Whenever you create a new browser new context always try to close them okay.
+
+Before after execution of our test try to close them.
+
+So first context should be closed context dot close and then browser should be closed browser dot close
+
+because the session will be ended.
+
+Then video file will be ready until unless you close.
+
+Sometimes you won't see the video in the folder.
+
+Okay, so this is a simple test I have created and you can create multiple tests.
+
+But in the real time in the framework, what we will do is we will make this context as a common for
+
+all the test cases.
+
+So for example, if I write another test in the same file again you need to create another context because
+
+this context won't work for another test method, right?
+
+So we can also create a different reusable fixture in which we can keep this context.
+
+Okay.
+
+We will see that also as part of framework how we can organize reusable components.
+
+But for now I have only one single test.
+
+And in the context itself I provided the options.
+
+And now let us run this and see whether it is creating the video file or not.
+
+So after creating the video, we can also play and see how exactly it perform the steps.
+
+So my test is done.
+
+Now let me run the test.
+
+So to run this test we already created our own browser context.
+
+And unless we provided false itself.
+
+So when you run this test through the UI here you need to provide hyphen.
+
+Hyphen headed.
+
+Okay here it is not needed.
+
+Why?
+
+Because we already configured in the browser itself so we can directly run it.
+
+Now as of now I don't have a videos folder.
+
+Whichever we provided here, this folder is not there in my framework.
+
+It will go and create once execution is done.
+
+So let me run this.
+
+I can simply say run.
+
+Okay, now it is picking up the test.
+
+Yeah.
+
+So now it is launched my browser launch application URL login successful.
+
+And after that it is get passed.
+
+Now we will see the where is video is got created.
+
+Now we can look at this.
+
+The new folder is got created inside this new folder video folder.
+
+Now we can see this is the video file.
+
+It is not mp3 or mp4.
+
+By default it is created web dot web m and you can play this file in any media player.
+
+Okay.
+
+So what I can do is I can just try to right click.
+
+If you want to play this file, you can just right click and you can say open in.
+
+Pinene and you can just say open in associated application.
+
+There are multiple options open in associated application.
+
+You can choose this option.
+
+And now it is directly played with the window.
+
+Now you can see the same video which is got recorded and it is just playback.
+
+Okay.
+
+So this is simple test I have created within few seconds.
+
+Within I think five seconds everything is got completed.
+
+I'll show you one more time.
+
+You can just right click and open in associated application.
+
+Done.
+
+So this is how we can simply create videos for your test cases.
+
+This is one way.
+
+There is another way.
+
+This is with code okay without coding.
+
+Also we can configure these options in pi testing file.
+
+Actually that feature is not comes from playwright which is pi test feature.
+
+So that also I will show you.
+
+This is one approach okay.
+
+How to capture the video from the test.
+
+So later I will show you how we can capture screenshot everything through configuration file.
+
+So first we will see everything through code.
+
+Now let's go to the screenshots.
+
+So how we can capture the screenshot of your test.
+
+And there are multiple things we can capture a screenshot of a test.
+
+Or we can capture screenshot only on the failure.
+
+There are multiple options are there.
+
+And we can see those options in the configuration file.
+
+So let's go and create another test for capturing the screenshots.
+
+Create a new Python file test underscore I call it as a screenshots test underscore screenshots.
+
+Okay so first of all we will see how we can capture screenshot through the code.
+
+And there are multiple approaches are there.
+
+So we can capture the full page screenshot and or sometimes you can see if you open this page and you
+
+can't see the entire page right on the browser.
+
+If you want to see the bottom of the page, you need to scroll down like this.
+
+So if you want to capture screenshot, we can just capture the page, whatever is visible here.
+
+Or you can capture the full page from top to bottom.
+
+Or you can capture the screenshot of the particular section of the page or particular element from this
+
+page.
+
+It depends upon our requirement.
+
+Okay, let's see how we can do this using code.
+
+So for this uh, we need multiple things here because we can also capture the screenshot by adding some
+
+some timestamp kind of thing, because otherwise the screenshot will be duplicated every time when you
+
+run.
+
+The screenshot will be generated.
+
+If I give standard name, the screenshot will be replaced with the new screenshot.
+
+So here we can also create a screenshot with the dynamic name.
+
+So to make the name dynamic we can add timestamp to the screenshot name.
+
+File name.
+
+So we'll see how we can do that.
+
+So first of all we will import playwright stuff and then create def test underscore screenshots underscore
+
+demo.
+
+And here we don't need any browser context.
+
+Okay.
+
+If you want to create browser context you can create.
+
+But we are not going to pass any parameters in the browser context.
+
+So I'm directly taking the page page picture directly you can use.
+
+Because for videos we are passing options in the browser context.
+
+So that's the reason we have taken there.
+
+But here we don't need it right.
+
+So we can directly write our test script.
+
+So I'm writing simple page dot go to.
+
+And at this time I'm trying to use this application.
+
+Go back to our old application.
+
+So this is our page, so let us see how to capture the screenshot of page and different options.
+
+So go back and this is the page I'm going to launch it right now.
+
+So first of all there are multiple things I have said right.
+
+So first thing page screenshot.
+
+Second is full page screenshot.
+
+Third thing is Elementor or specific section of the page screenshot.
+
+So it depends upon our requirement.
+
+We can take a different ways.
+
+So page screenshot is nothing but it is not full page.
+
+Actually these are partially page.
+
+Or we can say visibility visible page, whatever is visible on the browser.
+
+Only that part we can capture.
+
+So if I look at this currently only this part is visible on the page, but there is still some content
+
+in the web page if you scroll down the page.
+
+Right.
+
+So these are the three options.
+
+The first option.
+
+So how we can capture the page screenshot like whichever is visible on this particular page.
+
+Simple.
+
+So for that we can use one method called page fixture.
+
+We already have right.
+
+So by using this page we have one method called screenshot screenshot page dot screenshot direct method.
+
+In this we can pass a path.
+
+So where do you want to have the screenshot where you want to keep the screenshot of the test.
+
+So for that, uh, we can simply put the path like how we can specify using path variable okay.
+
+But so path equal to.
+
+In the double quotes we can specify where exactly you want to create the screenshot.
+
+So what I'm going to do is I'm giving one folder called screenshots and I say, uh, slash.
+
+And apart from this and where this folder will be created inside the project.
+
+Okay.
+
+Screenshot slash and I want to give some name to the screenshot.
+
+So we should give the name also for the screenshot.
+
+So I'm giving some name called home page home page.
+
+And what is an extension of the file.
+
+All extensions are allowed like jpg, png, jpeg, any extension.
+
+I'm checking png, so we need to provide the path folder name along with the name of the file.
+
+Okay, so this is how we can specify the screenshot path.
+
+This is the first thing path equal to this one now.
+
+So let us run this.
+
+I've not created the multiple steps.
+
+I've just launched the page.
+
+And this captures screenshot.
+
+And if you have a multiple steps you can just add the statement and whichever screenshot you want to
+
+capture.
+
+So in that particular action step, under the step you can add the statement okay.
+
+So I'm just capturing the home page.
+
+I'm just executing only one single statement.
+
+So let us see whether it is capturing the screenshot or not with this statement.
+
+Go back.
+
+And here we have not used any browser context.
+
+So when you run this we need to specify edit mode hyphen hyphen headed model say apply okay.
+
+And then run it.
+
+It will just launch the page and capture the screenshot.
+
+So how much page is visible on the browser?
+
+Only that part will be captured.
+
+Now let us go back and see.
+
+Yeah.
+
+Now screenshot folder is got created.
+
+Now you can see whatever name I have given here with the same name.
+
+The file is got created.
+
+Now if I just double click opens the page.
+
+So this is a partial page.
+
+It's not complete full page.
+
+Okay.
+
+Suppose.
+
+Suppose if you run the same test one more time, what will happen again?
+
+It will capture the screenshot but the same name I have given every time, right?
+
+So old screenshot will be replaced with the new screenshot.
+
+New file old name will be replaced with the new file.
+
+But every time when I capture screenshot I want to maintain the multiple files.
+
+First round, second round, third three four times.
+
+I will execute the test case every time I want to capture the same screenshot, but different names
+
+because I want to maintain the history of the screenshot.
+
+So to do that we need to add a timestamp to this particular name.
+
+Okay, so to add the timestamp uh, we have something called uh a time module in Python.
+
+So the default module is there.
+
+So which is called time module.
+
+Sorry date and time.
+
+Uh that we need to first import.
+
+Let me import this import I say date and time import date and time And time module.
+
+Also, there are two different ways I will show you both the ways.
+
+So first we will see the time module okay.
+
+Import time time module.
+
+Import it.
+
+Now with this time we should able to generate the current timestamp.
+
+So current timestamp in the sense what day year, month, day, hours minutes and seconds.
+
+Everything should be part of this.
+
+So by using the time module we can create a timestamp.
+
+So at the beginning I'm creating one simple timestamp.
+
+How we can create timestamp equal to.
+
+So I have already imported time module right.
+
+So inside this module we have to call one method called time.
+
+Actually this time method will return the time in the different format.
+
+So floating format in decimal type of thing.
+
+So we need to convert that into number format for that.
+
+What we need to we need to do typecast.
+
+Again.
+
+When you pass this timestamp along with the file name, that should be in string format.
+
+So once you converted an integer format again that should be converted into string format.
+
+Again I can concatenate again with the str.
+
+So this is the whole thing.
+
+So this will give the current timestamp right.
+
+So now this timestamp we need to attach to the file name to the file name.
+
+So how we can attach them.
+
+We can format this output.
+
+So we can format this string actually.
+
+So to how to format using keyword called f.
+
+And here home page underscore home page underscore I can use curly braces.
+
+And inside the curly brace I can pass this timestamp.
+
+This is the way.
+
+Okay.
+
+This is the way.
+
+So whatever timestamp we generated here that we are passing into name name of the file and which is
+
+a format that we have done.
+
+So we just use a keyword.
+
+This is a one way we can pass the timestamp to the page.
+
+Now again, I'm running this test.
+
+See previously just the home page dot png got created.
+
+Now when I run this one more time, the old file still remains the same.
+
+But the new file will be created with the timestamp.
+
+Now I'm running it again.
+
+Right.
+
+So now if I look at this, this has got created.
+
+So 1760367366.
+
+It is included.
+
+Everything.
+
+Actually we cannot go dig into this.
+
+This is a different kind of timestamp which is given.
+
+But every time it keeps changing okay.
+
+It is also considering milliseconds.
+
+So every time the new file will be created.
+
+This is one way.
+
+And suppose if you want to create timestamp with your own understandable format.
+
+So you can also do that uh, instead of using time model, we can also use another way date and time
+
+that is also built in module in Python that we need to import.
+
+Import date and time.
+
+This is again built in module.
+
+So this is the one approach we have seen right now.
+
+Another approach I'm going to show you.
+
+So just comment this.
+
+And another approach is again take this timestamp equal to.
+
+We already have DateTime module.
+
+Use this date time dot now date time dot and one more time date time dot.
+
+Now.
+
+So basically what this now method is return.
+
+This is returning the date and time in the different format.
+
+Actually construct a date time from time and time and optional time zone info.
+
+So it is returning something.
+
+But here additionally we need to add one method str f time.
+
+Okay, this is one method.
+
+Here we can put format actually.
+
+So this will return the time.
+
+Uh it will return the date month and everything.
+
+But that is not in proper format like previously.
+
+We generated the timestamp, right?
+
+This is a format, but we want to clearly understand which one is here, which one is month, which
+
+one is date hour seconds.
+
+If you want to understand clearly here, we can pass the time format.
+
+So here we can pass the format.
+
+So I'll specify what is the format we need to pass.
+
+And all these things.
+
+You can see the Python documentation itself.
+
+So here here I want to print first.
+
+So percentile capital Y which is representing here percentile small M which is representing month in
+
+numeric format percentile D which is also representing the day in the numeric format percentile h capital
+
+H which is representing hours percentile M which is representing the minutes again percentile yes.
+
+Which is representing the seconds.
+
+So this is actually format.
+
+Now we can easily understand after generating the time stamp.
+
+So same timestamp again.
+
+I'm passing to the screenshot.
+
+Now let me run one more time.
+
+Run it.
+
+Done.
+
+Now we can look at this.
+
+This is more meaningful this time.
+
+So you can see 2025 is here.
+
+Ten is basically a month, 13 is a date and date.
+
+After that hovers 2033, 28 is following 24 hours time format.
+
+So it is basically 20, 33, 21.
+
+It is giving.
+
+So this is more meaningful.
+
+So again, if you run the test case multiple times every time it will generate the new screenshot.
+
+So these are the different options which we have here okay.
+
+So this is how we can capture the a partial page screenshot.
+
+Now let us look at the full page screenshot.
+
+So far we have just created partial page.
+
+If I look at all three screenshot it's just giving a partial screenshot.
+
+Now I want to capture the full page screenshot.
+
+So to capture the full page screenshot again we use the same method.
+
+But this time we want to use a different options.
+
+So here page dot screenshot path parameter is exactly same.
+
+And we need to pass some additional parameter here.
+
+Just say comma.
+
+Full page lowercase.
+
+Full underscore page equal to.
+
+We should make it as a true full page equal to true.
+
+So this particular parameter will capture the full page screenshot.
+
+This is single equal to okay full page equal to true.
+
+So when you pass this option then it will capture the full page screenshot.
+
+Let us run one more time.
+
+So even though the page is visible in small way so but still take the full page.
+
+Now take the latest one.
+
+Open this.
+
+Now we can look at this.
+
+This is our full page screenshot.
+
+You can maximize and look at this okay.
+
+This is one more option which is available.
+
+So you can just pass this option right.
+
+So actually both are same.
+
+Only thing is here we are not passing this parameter.
+
+So only partial page is taken.
+
+But here full page is taken.
+
+Now the third thing is a specific section of the page or specific element screenshot.
+
+Also we can capture.
+
+And for that we need to use a locator.
+
+We need a locator for that particular section of the page or for the particular element of the page
+
+we need a locator okay.
+
+So let's see how we can capture the locator.
+
+So on the same page I want to capture the screenshot of this particular logo element.
+
+Simply what you can do.
+
+You can just inspect this element and get the CSS or any other locator and capture this locator.
+
+go back and get that element page dot locator.
+
+So this will actually return the element.
+
+So store that element in a variable let's say logo.
+
+Now we want to capture the screenshot of this particular logo element.
+
+So now this time use logo not page dot screenshot.
+
+You have to use logo dot screenshot.
+
+So this screenshot is available in both element as well as in the page.
+
+So this time we want to capture the screenshot of the particular logo element screenshot.
+
+And rest of the same here we no need to give full path or anything.
+
+Just like this.
+
+We can pass the same parameter path equal to screenshot, and this time I'm giving a different name
+
+as logo underscore timestamp dot png.
+
+So we can capture the specific element.
+
+And suppose if you want to capture specific section of the page let's say on the same page if you scroll
+
+down I have a featured products.
+
+Reps.
+
+Now I want to capture the screenshot of all the feature products.
+
+Total six products are displaying here.
+
+Now we want to capture the screenshot of this entire section featured products.
+
+Then we want to write a proper locator which is pointing to this particular section.
+
+So let us see how we can do that.
+
+So inspect this go to selector hub and properly we need to write.
+
+So look at here this one.
+
+This particular div tag is matching with the entire section.
+
+If I look at this this particular div element is matching with entire section right.
+
+So now let us take this locator one element.
+
+The entire featured product section is considered as one element.
+
+Now take this locator.
+
+And now you can use.
+
+This is also specific section.
+
+And this one element and section is also same specific section.
+
+Then how we can do this page dot locator.
+
+Pass this locator element.
+
+And this is feature products section.
+
+Now we want to capture the screenshot of this.
+
+Take this element dot screenshot.
+
+And again same procedure.
+
+You can simply specify the path.
+
+Where do you want to see this.
+
+So here I just give this different name called feature products and timestamp dot png.
+
+That's it.
+
+So here I'm taking logo screenshot.
+
+And also I'm taking a specific section of the screenshot.
+
+Let's run this now.
+
+Okay perfect.
+
+Now we can look at this.
+
+This is our logo screenshot PNG double click and you can see the logo screenshot and feature products.
+
+Double click.
+
+You can see only feature products.
+
+Right?
+
+So these are the different ways to capture the screenshots, videos and screenshots.
+
+Okay.
+
+Now the third thing.
+
+So for what we have seen how to capture the videos.
+
+Captures the videos and also to capture the screenshots.
+
+This is one way we have seen through the code.
+
+Okay, through the code we have seen without writing the code.
+
+Also we can do that.
+
+So now the third thing is capture the trees.
+
+This is very very important concept in playwright.
+
+This feature is not there in any other automation tools.
+
+So this feature is very very important very useful from playwright.
+
+So we'll try to understand this.
+
+What is exactly this means trace.
+
+So trace is basically providing so many features.
+
+And especially time travel feature is provided by tracing.
+
+And not only that, we can see the advanced level logs network logs.
+
+And we can also navigate to future and past each and everything we can see in our test execution.
+
+And everything will be captured into the trace.
+
+So whenever your test got failed, immediately get the trace file in the zip format it will generate.
+
+Get the trace file and simply send it to the developer so developer can unzip it.
+
+He can analyze what is an issue.
+
+We can easily understand that by using trace not only logs, it contains a lot of other information
+
+through which even the developers also can easily debug the issues in our application.
+
+Okay, so let us see how to capture the trace.
+
+And we will also see the functionality of the tracing.
+
+And this is especially specific uh playwright feature okay.
+
+Right.
+
+So now tracing part.
+
+So again I'll show you how to get the trace file using code itself.
+
+And once you understand this then I will show you all three things using configuration file.
+
+Okay.
+
+Without writing any single line of code, we can capture the video screenshot and trace.
+
+That is a different thing again.
+
+Okay, I'll show you at one shot.
+
+But now we will see how to capture the trace using coding by writing some simple steps.
+
+Okay, so now for that I'm also creating some other another test file I call it as a test underscore
+
+tracing.
+
+And inside this and whatever test we have already written previously I'm just copy pasting.
+
+So this is video recorded file we created.
+
+Right.
+
+So what I'll do is here we need a browser context.
+
+And without browser context also we can do that.
+
+But here especially in the test I'm going to show you using browser context.
+
+Same test I'm copying as it is for tracing.
+
+But here this time we don't need this videos and all.
+
+Same test, same playwright fixture.
+
+We are passing and we need a browser context to generate the trace file.
+
+Browser context and rest of the test is exactly same.
+
+No change.
+
+Okay, now.
+
+So to get the trace file to get the trace file, we no need to pass any parameters in the context.
+
+Actually, inside the context we no need to pass any params.
+
+It is just empty.
+
+Okay.
+
+But to generate the trace file we need this context variable.
+
+So how we can use this context variable.
+
+Before going to create a page here we need to start getting the trace file.
+
+So to initiate the trace file and starting and stopping there are two things.
+
+Are there stopping the trace and starting the trace and stopping the trace.
+
+So there are two entries we need to add in the script.
+
+The first here, as soon as you created your context here we need to add tracing.
+
+So that is up to you where you want to start, where you want to end.
+
+Suppose you have 100 lines of code.
+
+Sometimes you want to get the trace for all the hundred lines, or sometimes I want to get the trace
+
+only for 1 to 10 lines.
+
+Or sometimes you need only 50 to 100 lines.
+
+That is up to you.
+
+What are the statements?
+
+You want to get the trace.
+
+So here I want to get the trace for all the steps I provided in the test.
+
+So I'm starting the trace before initiating the page.
+
+So how we can start the trace here?
+
+Starting.
+
+Starting the trace.
+
+To start it, use the context.
+
+Use the context.
+
+Dot.
+
+Uh, this is a context dot.
+
+There is a method called tracing.
+
+Tracing dot start okay.
+
+Context dot tracing dot Start.
+
+So here we can pass multiple parameters.
+
+Inside the start there are multiple name title name of the trace title snapshot screenshot sources.
+
+There are multiple options most of the times uh name default name will be created whatever name you
+
+have given to the test case, default name will be created.
+
+Otherwise you can give our own name.
+
+But most important thing is screenshots here.
+
+Also we can specify screenshot true because in the trace file is basically zip file which contains all
+
+information video, screenshot logs, network logs, locators.
+
+Everything is bundled into one single zip file, so I can provide one option called screenshots equal
+
+to true and snapshot.
+
+Also we need.
+
+So that is another important snapshots.
+
+Also we need to make it as a true.
+
+So until unless you have these two options there is no there is no use of trace okay.
+
+So these two things should be populated in the trace file.
+
+So this is the starting the trace.
+
+So where do you want to end the trace.
+
+trees.
+
+So after completion of my test, I want to end the trace.
+
+Okay.
+
+So that you need to do before closing context and browser.
+
+So here I will do that.
+
+Here I'm stopping the trace.
+
+Here I'm stopping the trace.
+
+How to stop instead of start you can simply say stop.
+
+And here you need to pass these two parameters.
+
+But ultimately we need to pass one more additional parameter called path.
+
+Where do you want to have the trace file.
+
+Where do you want to create the trace file.
+
+So after stopping the trace you need to provide the path path equal to.
+
+So I'm giving some name called trace dot zip.
+
+Most of the times it is only zip file.
+
+So this file directly created inside the project directory itself.
+
+Okay so here we have started and we are stopped.
+
+So if you have 100 lines of code you can keep wherever you want to start.
+
+You can keep this wherever you want to stop.
+
+You can keep this.
+
+Two statements are mandatorily required to generate the trace file.
+
+Okay, once it is generated, I will explore what exactly the trace file, what it contains, how we
+
+can use it and all.
+
+Okay.
+
+Now so let's try to execute the test.
+
+So we already created the headless mode and everything.
+
+So headed mode.
+
+Let's run the test and see how exactly the trace file is going to create.
+
+As of now I don't have any trace dot zip file.
+
+Now it is going to create.
+
+Let's run the test.
+
+So test underscore tracing I'm running the test.
+
+So now my test is running login successful login.
+
+And then close the page and test is passed.
+
+And now you can look at the folders.
+
+You can see this trace dot zip file is got created.
+
+Till here everything is easy.
+
+Very simple.
+
+We can just add one single statement for starting and ending stopping.
+
+Now the major thing is we need to analyze the trace.
+
+Sometimes your test may fail, or sometimes it may skip.
+
+It may pass.
+
+So we need to identify the reasons where it is failed, why it is failed, what is the what went wrong
+
+and all.
+
+So all these things we can get it from the trace file itself, which is very helpful for testers as
+
+well as developer the time of fixing the issues now.
+
+So to analyze this zip file we cannot directly open it.
+
+So this zip file, we cannot directly open it.
+
+There are two ways to open the trace file.
+
+There are two ways to open this trace file.
+
+So one approach is through the command.
+
+Through the CLI command we can open the zip file.
+
+The second approach is there is a website to open the trace files.
+
+You can just drag and drop the zip file.
+
+It will automatically open the trace file.
+
+There are two options are there okay.
+
+So let me show you what are those options.
+
+So to see the trace file.
+
+First of all let's go to terminal Okay, now we are in the terminal.
+
+Here you can see the terminal option.
+
+We are in the terminal in the same project.
+
+In the same project, the trace dot zip file is present.
+
+So here we need to give one CLI command which is playwright playwright show hyphen trace.
+
+This is a command playwright show hyphen trace space.
+
+Then give the name of the trace file.
+
+Trace dot zip trace.
+
+What is the name of DRC?
+
+Trace dot zip.
+
+So we cannot open the zip file directly.
+
+Even if you open it, you cannot see anything.
+
+The information you can see only files, but the visibility you will lose.
+
+So you need to open the file using this command.
+
+Playwright show.
+
+Trace.
+
+Trace dot.
+
+ZIP.
+
+Now I'm executing this.
+
+See the beauty of this?
+
+Once executed this command, the new window will be opened like this.
+
+This is the trace viewer window.
+
+This is a trace viewer window.
+
+Just hold on.
+
+I'll explain what exactly it is.
+
+What is the purpose?
+
+What is the use?
+
+There are very, very important.
+
+This one is from playwright.
+
+Okay.
+
+There is no other tool having this kind of feature.
+
+Now let us see and explore what exactly this, uh, trace we are and what is the use of it?
+
+Okay.
+
+This is having more number of features.
+
+Guys, let me tell you, the first and most important feature is time travel.
+
+So what is time travel feature.
+
+And if I look at this let me maximize this window.
+
+Yeah.
+
+What is time travel.
+
+If I look at the top bar you can see that this is called timing 200 milliseconds 400 milliseconds showing
+
+the time.
+
+Right.
+
+So when you move the cursor like this, when exactly my test is got started, exactly 1.6 seconds,
+
+my test is got started.
+
+Here it is started.
+
+And then it is went on like this.
+
+Now if I just move the cursor, it is showing each and every activity what is happening on your application.
+
+This is called time travel feature from playwright.
+
+You can just go forward and go back like this.
+
+So by just navigating your cursor on the screenshots you will see the navigation.
+
+Okay, if you have a multiple steps, you can see all the steps in all the screenshot, each and every
+
+screenshot of the page you can look at here.
+
+So first initially launch this page and then it is open the login page then provided information.
+
+Then click on the login.
+
+Then it is went to the dashboard page here.
+
+So when it is got completed at exactly 4.4 seconds, my test is got completed.
+
+So you can just move forward and go backward like this.
+
+This is called time travel feature.
+
+Second, and all these things will be useful whenever your tests are got failed.
+
+If everything is goes well, no problem at all.
+
+But sometimes if your tests are unstable or sometimes you may have flaky tests, then this will be very,
+
+very useful.
+
+It is.
+
+You can easily identify where it gets stopped, why it got stopped, what type of data you entered,
+
+everything, each and everything at micro level you can look at in this bar.
+
+So this is time travel feature.
+
+Now another one.
+
+Go to the left side.
+
+There are two tabs here.
+
+Actions.
+
+Metadata.
+
+Actions means what here each and every action.
+
+Whatever we have done on the application is showing.
+
+So create a page then navigated this index dot HTML page and click on this login.
+
+Then fill the data again.
+
+Fill another password.
+
+You can just look at this whenever I'm moving the cursor on this particular action or step, it is pointing
+
+the element on the screenshot.
+
+Now we can look at the right side screenshot.
+
+I put the cursor on the navigate, then I move cursor on the click.
+
+So second step I put my cursor on the click Second action.
+
+Now you can see there is a red ball which is identifying that element login.
+
+It's pointing that element.
+
+And again fill and fill.
+
+You can see look at this and click.
+
+Now you can see it is pointing the login window.
+
+And then expect these are assertions.
+
+So it is nothing is there for showing.
+
+So you can just highlighting the elements whenever you move the cursor on this each and every action.
+
+Parallelly, at the right side it is highlighting the elements on the web page.
+
+These are all the different actions we have done.
+
+Second thing is metadata and here it will show you more some more detail information like when exactly
+
+started time stamp and everything, how much time it is taken, which browser we have used, which platform
+
+and viewport like how much size of the page is displayed.
+
+So by default this is a size 12, 8720 even video also the same size is mobile.
+
+No, it is a desktop we have used and how many pages we have navigate only single page, how many actions
+
+we have done, nine mine actions.
+
+How many events we triggered internally?
+
+Ten events is triggered.
+
+So this is more detailed information.
+
+It will show this is called metadata actions metadata.
+
+Now come to the these three types action before after.
+
+It is also most important.
+
+Let's go to the action.
+
+So as of now go to the actions tab.
+
+First of all action is nothing.
+
+But these are the actions for every action there will be before action and after action.
+
+Right?
+
+So for example, let's say I'm highlighting this particular step fil one oil.
+
+I'm just clicking on the step.
+
+So as of now this is the screenshot is giving.
+
+Now before doing this fil, what is the action we have done before so that you want to see go to the
+
+before tab.
+
+So when you click on the before tab this here, it will show you the before action.
+
+And if you click on the after it will show you the after action.
+
+Now we can look at this or you can select another action.
+
+For example I'm selecting this one.
+
+So before clicking on this what we have done we have entered the password and username.
+
+So go to before tab.
+
+Now we can see username and password is not entered.
+
+And after clicking on that what will happen.
+
+Go to after tab.
+
+Now it will show you.
+
+So after clicking on the login is waiting for some time here okay.
+
+And then it will go to next statement.
+
+So this is before and after action will be shown.
+
+For every action there will be before action and after action.
+
+So these are the three tabs.
+
+Now scroll down.
+
+Now you can look at this bottom window.
+
+There are multiple tabs.
+
+You can see locator call log errors console network source attachments locator.
+
+So here for every action we have used some locator right.
+
+So here also you can paste the locator and check this is highlighting the element or not.
+
+So for example let's say this is the locator hash login password.
+
+So here I'm typing the same locator hash login.
+
+Say password.
+
+And when I click on this it will just try to highlight this element.
+
+You can see locator login password.
+
+It is just giving some tooltip kind of thing.
+
+So if you want to locate the elements from here, if you want to check, you can also paste the locator
+
+and also check it is highlighting properly or not.
+
+Sometimes because of locator it is failing some test for example.
+
+Then instead of this locator you can choose or check another locator is working or not here itself.
+
+And if it is working here, then you can use the same locator.
+
+Again.
+
+You can modify the test and the call.
+
+So here internally whenever you trigger any action internally there will be some calls will be happen
+
+to the server.
+
+Like how many seconds it happened, how many duration it is taking for each step.
+
+It will show you the particular call.
+
+Like say for example, I click on the login to button.
+
+So when I click on this button this particular call went to server.
+
+So how much time it is taking?
+
+When I click on the login to button 1.9 seconds one one two milliseconds duration 1.9 seconds.
+
+Exactly started and this is the parameter we have passed.
+
+Strict mode true maximum timeout.
+
+It is taken.
+
+Maximum timeout is by default.
+
+It is given to every action.
+
+This is outer waiting mechanism.
+
+Internal will follow okay.
+
+So for every action what type of calls are triggered into the server.
+
+So that information will be shown on the call tab and the log.
+
+And again in the call tab.
+
+These details are action specific okay.
+
+So whichever action we have selected corresponding data will be shown in the call tag and all the tabs
+
+again.
+
+So whichever action you selected corresponding data will be shown in the locator call logs.
+
+Errors everywhere depends on the action you have chosen here.
+
+Now I'm taking some action here.
+
+Click action.
+
+Now go to the log see in the log when I click on this login button.
+
+So these are the logs will be generated is waiting for the login button and locator is got resolved.
+
+Attempting the click action.
+
+Waiting for the element to be visible.
+
+Enable stable element is still not stable.
+
+Retrieving the click action.
+
+Waiting for element.
+
+So this is automatic mechanism will be followed by playwright.
+
+So these are the different logs generated for this.
+
+And let me take another one.
+
+So for every action.
+
+So for example take this expectation.
+
+These are the logs will be generated for every action.
+
+The logs will be generated and errors.
+
+So if there are any errors if any action is got failed, if there are any errors occur in errors tab
+
+will be shown here.
+
+And console.
+
+So in the console also it will show you some kind of information.
+
+So the developers most of the times can understand here like network related stuff.
+
+So videos have taken reload.
+
+So here some error is gone.
+
+So when you are communicating with the server from the client.
+
+So these type of errors will be triggered sometimes.
+
+So those things also will be captured from the network.
+
+So your network is another tab.
+
+And especially when you're working with API testing these things will be very useful.
+
+So we can also capture the network logs especially when you triggering the API calls like get put post,
+
+delete.
+
+So the network information is very useful.
+
+You can see for every action internally some API call will be triggered.
+
+So most of the times these are the HTTP requests.
+
+Most of the times you can see the Get request Post request and somehow here get request is fail.
+
+Again.
+
+It is retrieved and continue this.
+
+So for these actions there are different type of API request internally sent to the server.
+
+So this network tab will be shown.
+
+So what is the status code.
+
+What is the content type duration size.
+
+All this information will be shown for each and every action.
+
+So we will understand this information.
+
+More about API testing okay I will cover this part at that time.
+
+So what is the HTTP code status code content type?
+
+All these things will be covered in API testing.
+
+So this is network tab and source is a this is the code actually we have run.
+
+This is source code.
+
+And if there are any attachments and all.
+
+So here it will show you.
+
+Otherwise it is empty okay.
+
+So all this information will be very useful when your your finding the issues in your automation or
+
+debugging the code or identifying the issues in your application.
+
+So all these times this trace file will be very very useful.
+
+It contains everything along with the logs also.
+
+So you need you need to capture the separate logs for your test cases.
+
+Your trace file contains everything.
+
+And as of now we set this trace only for one test.
+
+But in the real time you will have multiple tests.
+
+Create a trace file so we can do that in the framework later.
+
+Okay, I'll show you that how we can create the trace file for multiple test cases.
+
+So this is all about.
+
+Praising praise is nothing, but it will help us to debugging the information.
+
+All information is required, especially when you're debugging your code or debugging your application
+
+issues and all.
+
+And the development point of view.
+
+It will be very useful even if you're not understood something from this.
+
+Developers can easily understand all these things like network log consoles, errors, logs and everything.
+
+And based on that, only they can, uh, replicate the issues in their environment and they can try
+
+to fix them.
+
+Okay, so this is all about tracing.
+
+This is especially playwright specific built in feature, playwright specific built in feature okay.
+
+So far we have seen three things.
+
+Capture the videos.
+
+Capture the screenshot, capture the trace.
+
+Now one more feature which we have from playwright which is called auto retrieve.
+
+Auto retrieve Which is also called as a rerun, an entry perspective.
+
+These are all very important because these are all playwright specific features which are not there
+
+in selenium auto retrieve or rerun.
+
+So in selenium, suppose if your test is got failed, then what you will do again you will rerun manually,
+
+right?
+
+There is no automatic mechanism in selenium.
+
+So if your test is got fail, you need to rerun your again one more, one more time.
+
+You need to initiate the run.
+
+But in playwright there is auto retrieve option available.
+
+So what is auto retrieve.
+
+So let us try to understand this feature.
+
+Auto retrieve.
+
+Let's say your test is got executed first time.
+
+First round your test is got executed failed failed in the sense it is not automation issue because
+
+of multiple reasons.
+
+Your test is got failed.
+
+Maybe your network is not your network speed is very less, or your page is loading very slowly, or
+
+some animation, images or animation is running on your web page because of some multiple reasons.
+
+Your test is unstable means sometimes it is passing, sometimes it is failing.
+
+And without doing any changes in your code, it is passing sometimes and sometimes it is failing.
+
+Same test case without doing any changes.
+
+That is the behavior of a test case.
+
+So such type type of test cases we call them as a flaky tests.
+
+Remember this term okay.
+
+Flaky test.
+
+So flaky test is nothing but what sometimes will fail or sometimes it will pass means it is not a test
+
+case.
+
+So test case is perfectly write all statements.
+
+Whatever we have done, everything is perfectly fine.
+
+It is executing sometimes, but sometimes it is failing because of some other unstable issues and such
+
+type of tests we call as flaky tests.
+
+Okay, now, so how we can handle this flaky test using auto retrieve mechanism.
+
+So to handle the flaky test, we will use auto retrieve mechanism, which is provided by playwright.
+
+Okay.
+
+So let's see how we can do that.
+
+Suppose my test is got failed first time.
+
+Then what we should do, we should rerun it.
+
+And this time is cost passed.
+
+And again rerun it again.
+
+It is failed again rerun it.
+
+Sometimes it is passed, sometimes it is failed.
+
+So these type of tests we call as a flaky.
+
+Okay.
+
+These type of tests are called flaky test.
+
+But in selenium how we need to handle this.
+
+We need to manually run it.
+
+There is no other way.
+
+But in playwright provided a new feature called auto retrieve mechanism.
+
+So what is this auto retrieve mechanism.
+
+So at the time of running the test case we can specify how many times it should rerun the test if it
+
+is failed.
+
+So the first time my test is got executed passed.
+
+If it is passed.
+
+No problem.
+
+Suppose if it is a failed, then I want execute one more time so that how many times you want to rerun
+
+the test if it is got failed that number you have to specify.
+
+Let's say I specify the rerun time or auto retrieve time is auto retrieve number of times are three.
+
+Then what happens?
+
+Three times it will execute.
+
+For example, let's say I provided three.
+
+First time a test is got failed.
+
+Will it rerun or not automatically?
+
+Yes or no?
+
+First time it is got failed.
+
+I provided rerun number of times or three.
+
+So first time it has got failed.
+
+Will it rerun or not?
+
+Please respond.
+
+Will it rerun or not?
+
+First time failed.
+
+Yes, it will rerun again.
+
+Second time it is failed.
+
+Will it rerun or not?
+
+Yes, second time also it will rerun automatically.
+
+Third time also failed.
+
+Will it rerun or not?
+
+Yes.
+
+Fourth time is also failed.
+
+Will rerun or not?
+
+No.
+
+Why?
+
+Because we provided only three times.
+
+Rerun it if it is failed.
+
+Okay.
+
+So this we can configure.
+
+So at the time of running the test we can specify this number.
+
+If it is passed somewhere in the middle of the time.
+
+That's well you no need to continue further.
+
+Suppose three times I've specified first time itself is passed, first time itself is passed, then
+
+it won't rerun again okay.
+
+It won't rerun.
+
+So by default you can specify this number 2 or 3 times.
+
+That is up to you.
+
+That is completely your choice okay.
+
+So there is no deciding the number and all this is up to you.
+
+You can put two times or three times.
+
+That is up to you.
+
+So hardly we will specify three maximum okay.
+
+If three times continuously failing means definitely there should be issue.
+
+We need to figure it out later.
+
+but three is an approximate appropriate number.
+
+Okay, so auto retrieve is only for failure.
+
+Exactly.
+
+So if my test is got passed, it won't go and rerun again.
+
+If the test is failed, then only it will rerun.
+
+Okay, so that's how auto retrieve mechanism works in playwright.
+
+Right now let us achieve this.
+
+How we can do that.
+
+So to do this, I want to fail my test intentionally at the runtime.
+
+Okay, my test is got passed.
+
+We cannot check whether it is auto retrieving or not.
+
+If my test is failed at runtime then only we will check auto retrieving mechanism is working or not.
+
+Okay, so we will see that uh, how we can do that.
+
+Let me show you so how we can handle flaky test.
+
+So for that I am again going to create another test simple test.
+
+And we will see auto retrieving how exactly the auto retrieving is working.
+
+Go to new and take another file.
+
+Okay.
+
+I will call it as a test underscore flaky.
+
+Okay.
+
+Test underscore flaky.
+
+So in this I just copying the same test whatever we have done in the previous example.
+
+I've not done anything else.
+
+I directly taken page launching the page here.
+
+I'm just waiting for some time because I just want to fail the test intentionally at the runtime.
+
+Okay, so I'll show you how to intentionally fail.
+
+If it is passed, nothing will happen.
+
+If it is a fail, then only it will happen.
+
+So for example, let's say here I will put five seconds only.
+
+So by default this test will be executed and passed by default.
+
+Let me run and show uh, you can directly run from here modify run config.
+
+But if you want to specify the options here also you can specify or through the command prompt.
+
+Also you can specify.
+
+So by default what I'm going to do this time.
+
+I will run the test through command prompt.
+
+Okay, then we will see.
+
+So how to run the test through command prompt?
+
+I think at the beginning classes I have shown you many times I think we shifted to UI.
+
+Now again we move on to the CLI.
+
+How to run the test through CLI.
+
+What is the command by test?
+
+By test.
+
+So where exactly we created the test under day 32.
+
+Specify that path data 32 slash.
+
+What's the name of the test?
+
+Test underscore flaky test.
+
+Underscore flaky the test name.
+
+Now we want to run this edit mode.
+
+So what is the option we need to provide for edit mode.
+
+flaky.py then.
+
+So what is the parameter for running the test in edit mode.
+
+Hyphen hyphen edit hyphen hyphen headed.
+
+Next.
+
+Uh, yeah.
+
+So now we have provided the parameters only this much.
+
+So by default, what happens?
+
+Our test will run in edit mode and everything will go successfully.
+
+Let me run this now.
+
+So one item has got collected launching the page.
+
+And now it will go and click on the login.
+
+Successfully done.
+
+And my test will be passing.
+
+So there is no interruption because everything is got passed.
+
+There is no auto retrieving nothing.
+
+Right now.
+
+What I will do is I will specify this time I want to specify run this test if it is got failed.
+
+I just want to rerun the test.
+
+If it has got failed, how many times you want to rerun?
+
+If it is failed three times so that I can provide here how we can specify given space.
+
+Hyphen hyphen reruns.
+
+Hyphen hyphen.
+
+Reruns three Space and between reruns.
+
+You can also specify the delay time between the one reason and another reason.
+
+You can specify the delay time that also you can specify, but optional hyphen hyphen reruns.
+
+Hyphen delay.
+
+Let's say two seconds.
+
+Delays two seconds.
+
+This is a command.
+
+And one important thing.
+
+This particular feature we can achieve only through by installing additional plugin.
+
+Okay.
+
+So to achieve the auto retrieving in py test.
+
+So to achieving the auto retrieving my test, I'm writing this point to achieving.
+
+To achieving or to retrieve.
+
+In playwright.
+
+My spelling mistakes are there, so please ignore auto retrieve in playwright.
+
+So we need to install additional plugin.
+
+So what is additional plugin is by test rerun failures.
+
+The plugin name is.
+
+Py test rerun failure.
+
+So how to install this particular plugin using pip command pip install py test rerun failure.
+
+So this is the prerequisite okay.
+
+This is a prerequisite to achieve the auto retrieving feature in playwright.
+
+This is the prerequisite.
+
+So what is the prerequisite?
+
+Py test rerun failures.
+
+This particular plugin we have to install to install we need to run this command pip install rerun.
+
+And then only this command will work.
+
+This command will work okay.
+
+So first we will install that and then come back and execute.
+
+This is actual command we have to run.
+
+So till here everything is fine.
+
+But if you want to specify these rerun options and everything, you need to install this particular
+
+plugin.
+
+So I already installed this and if not you need to install.
+
+So before running this I'm going to install that.
+
+So we can directly install here.
+
+Or you can directly go to the command prompt like this.
+
+Open the command prompt.
+
+And here also you can install like simply say pip install and specify the plugin.
+
+Whatever plugin you have installed you can simply specify that.
+
+Press enter so you can see requirement already satisfied means I already installed it.
+
+So it is giving like this.
+
+So you need to run this command first.
+
+That is a prerequisite for achieving the auto retrieval.
+
+Right now I have already installed.
+
+So we can directly run this command.
+
+So.
+
+So first time I already run the test it is passing right.
+
+But this time screen not sharing.
+
+Guys, can you see my screen?
+
+Is it visible?
+
+Okay, I think you can't see the command window.
+
+Maybe.
+
+Okay.
+
+Or else you can type this command.
+
+Okay, so whatever command I've given here pip install rerun failures.
+
+You can directly copy it here.
+
+Pip install rerun failures because you already have it is giving requirement is satisfied satisfies
+
+the requirement.
+
+In your case it will be installed few seconds.
+
+It will take it will install.
+
+Very simple.
+
+Right now I'm clearing this.
+
+Now let us run the test okay.
+
+So I will give the document.
+
+No problem.
+
+I'll already make one simple document I will give you.
+
+You can find all the commands in the document okay.
+
+Right.
+
+So now just copy this command.
+
+This is very important guys listen carefully.
+
+So till here we.
+
+Everything is clear.
+
+We are running the test in edit mode.
+
+And I already run this earlier.
+
+It is passing perfectly working now.
+
+Additionally, I provided reruns three and delays a two.
+
+So to when the test will be rerun.
+
+If it is a failed then it will rerun.
+
+Okay, so how the test will be failed.
+
+So for example, uh, here it is a to be visible.
+
+So you can also provide not visible here two content.
+
+So not two content.
+
+It will fail.
+
+But again if you rerun again it will fail.
+
+Rerun again it will fail multiple times it will fail.
+
+But here we want to ensure our test is unstable.
+
+Test case not the failure test case every time right.
+
+So what I will do at the runtime I will fail the test intentionally.
+
+How will fail?
+
+I will show you.
+
+So I just give maximum 10,000 seconds here because after clicking on the login I will navigate to different
+
+page in the runtime manually.
+
+I will do that so that the logout button.
+
+A logout link and the name of the user won't be visible on the page.
+
+Our test will fail, obviously, right?
+
+So I will do that intentionally.
+
+So let me run this command.
+
+I say reruns three.
+
+Remember that point.
+
+Okay.
+
+Let's run it now.
+
+So when I'm running I'm doing something here.
+
+Let us check here.
+
+So I just go to contact page.
+
+See I just simulating the issue.
+
+And now I am in the on which page contact page.
+
+So it is it is not able to continue login.
+
+Now.
+
+It is not able to continue login.
+
+It is waiting for some time for login page.
+
+Actually just look at the behavior.
+
+If I click on the contact page to make my test failure.
+
+So it is trying to find the login page.
+
+It is not able to find it, still it is waiting for the login page.
+
+So observe few seconds it will automatically close it and again it will open the page because we specify
+
+the rerun option right.
+
+So it is automatically closed.
+
+Now I can observe.
+
+Second time it is automatically open again.
+
+I went to contact page.
+
+Second time I'm simulating the failure.
+
+Second time I'm simulating the failure.
+
+Observe carefully.
+
+Now again it is waiting for few seconds.
+
+Second time simulating the failure.
+
+Third time I don't want to disturb so that it will pass.
+
+See?
+
+It will close this page automatically.
+
+And again it will reopen the page because we specify the auto rerun three times we specified.
+
+So third time I'll try to make it pass.
+
+So this will close in few seconds.
+
+We specify 10s right.
+
+So in the code itself.
+
+So it is waiting.
+
+Now we can see third time it is open.
+
+This time I'm just ensuring my test will pass.
+
+I'm not disturbing anything.
+
+So login page is open successfully.
+
+Login and my test is got successfully passed.
+
+Third time it is passed.
+
+So first two times I just interrupted intentionally means I just make intentionally unstable.
+
+Now just observe the output here.
+
+Here it is additionally showing r r how many hours it is.
+
+Showing how many hours?
+
+Three hours.
+
+Actually two hours.
+
+Right.
+
+So that means what two times it is try to retrieve the test and third time it is passed.
+
+So it is just giving dot.
+
+Third time it is passed.
+
+So dot is representing passed okay.
+
+So first two times it is trying to retrieve.
+
+Third time it is get passed.
+
+Suppose intentionally even though third time intentionally failed, then what happens three times it
+
+is retrieved and finally it will fail the test.
+
+Okay, because we specified only three number of times.
+
+Okay, so this is how it will work.
+
+So even in the parallel runs also the same feature will work as usual.
+
+Even in the parallel test.
+
+Most of the times there is a chance of failing the test, especially when you run the test in parallel
+
+mode, right?
+
+Chances are very high.
+
+So in those cases also this feature will work.
+
+This is called auto retrieve feature, which is also called rerun feature.
+
+And how we can achieve this by installing Pytest rerun failures plugin.
+
+To install this we can execute this command.
+
+This is only one time job.
+
+Okay, so this is how we can achieve this.
+
+So okay now all these features we have seen through the code.
+
+So how to capture the videos.
+
+We written the code for screenshot trace even auto retrieving.
+
+Also we specify the command through command line right.
+
+But this time we can achieve all these things in one single shot using configuration file.
+
+So we no need to do any additional coding in our automation tests, we no need to write any additional
+
+lines in our automation test.
+
+We can simply create one single configuration file and we can achieve all these things in one single
+
+shot.
+
+Let me show you how we can how it is possible.
+
+So for that, I will create a simple additional test case, a simple test case.
+
+And I will capture the video screenshot trace file okay.
+
+And also auto retrieving everything I will put in one single file.
+
+So let's go and create another file test underscore sample.
+
+This is a common test for everything.
+
+Okay I'm just calling it a sample okay.
+
+So in the test underscore sample I will create three different test for now.
+
+So this is it will we can achieve screenshot video trace and everything in one single shot okay.
+
+So simple I created one simple test test URL.
+
+I'm launching the page and verifying the title.
+
+Second test.
+
+I'm launching the page again.
+
+I'm verifying the title.
+
+So here I'm verifying the URL.
+
+Here I'm verifying the title.
+
+In this third test I'm verifying the login.
+
+Same application, but three different tests I have written.
+
+Okay, now for this particular test I want to generate the screenshots videos, trace file, everything.
+
+Okay, so for that what we need to we no need to write any additional code inside the test.
+
+Simple.
+
+We no need to write any additional code.
+
+So we need to create one python file py test dot ini file okay py test dot ini file we need to create.
+
+So let me create here.
+
+So that file should be uh part of this folder.
+
+Or you can put inside the main folder.
+
+So let me put inside the main folder here I'm going to create a new file.
+
+I will call it as a.
+
+This is the py test specific feature guys okay.
+
+right?
+
+It is not playwright feature.
+
+That's the reason there is some differences.
+
+So whatever we have achieved through the code may not be able to achieve through NFL.
+
+There are some differences I'll tell you by testing NFL and creating.
+
+So inside the file, the first statement to be.
+
+Sorry.
+
+So have we used this pedestrian file area.
+
+Do you guys remember.
+
+Did we use this file earlier or did you guys remember.
+
+What is the purpose of using pedestrian.
+
+Why why?
+
+We have used it to specify the markers at the time of grouping and all.
+
+We have used this.
+
+Right.
+
+So the same file.
+
+This is a pi test configuration file.
+
+Basically this is not a playwright configuration file.
+
+This is pi test specific configuration file okay.
+
+So we need to write one entry called pi test.
+
+Now here we will add one option one variable called add options Add.
+
+Add op ts.
+
+Add options equal to.
+
+Here you can put all the options whatever you want.
+
+Now I want to run my test in edit mode.
+
+That is also you can specify even browser.
+
+Also you can specify browser equal to chromium that also you can specify hyphen hyphen browser equal
+
+which browser you want to run your test that also you can specify chromium and there are many parameters
+
+chromium and video you want to generate simply say hyphen hyphen video equal to on one parameter.
+
+Now space I want to generate the screenshot.
+
+So hyphen hyphen screenshot equal to on and I want to generate the trace file also.
+
+Then space hyphen hyphen trace not trace tracing equal to on.
+
+So all these parameters you can specify and you can put them in multiple lines.
+
+Also suppose if you want to put multiple lines you can just do like this.
+
+What?
+
+We need to give one tab space.
+
+Okay.
+
+These are all parameters under add options.
+
+So in future I will add more number of options here.
+
+For now these are enough.
+
+Edit mode I'm running I'm running in the chromium browser.
+
+Give one space here.
+
+Okay.
+
+It should be.
+
+Indentation is very important okay.
+
+So edit mode browser chromium video on, screenshot on, tracing on.
+
+And we are not going to change anything in this code.
+
+Just we will run this test only through INF file okay.
+
+So test is ready.
+
+INF file is ready.
+
+Now let us run the test.
+
+When you run the test, what will happen?
+
+Our py test by default will try to choose these options.
+
+When you run your test case.
+
+Okay.
+
+When you're running the test case py test by default, choose these options, then run the test.
+
+Look at this.
+
+But where the video will be, where the video file will be created, where the screenshot will be created,
+
+where tracing file will be created, we will see that okay.
+
+So first of all, videos uploads, everything is there.
+
+Right.
+
+So let me run the test under day two through go to Command prompt directly.
+
+So through Command prompt we need to run.
+
+So remember guys to to pick this peer pi test dot ini file.
+
+You need to run only through command prompt not through UI.
+
+Right.
+
+So now I'm running the test.
+
+So day 32 test underscore test underscore sample test underscore sample dot pi headed mode.
+
+We already given in the options.
+
+So this is not needed.
+
+Rerun everything I'm just removing I'm just giving only test underscore sample nothing else.
+
+So we will see the default locations okay.
+
+Where exactly the video will be created.
+
+Screenshot will be created tracing for three tests I are mentioned.
+
+All three tests.
+
+Okay.
+
+Go back.
+
+Everything is ready now.
+
+I'm running the test.
+
+Just observe.
+
+The items are collected now.
+
+All three tests will be executed one after another.
+
+First test is done.
+
+Now this is my second test.
+
+Now this is my third test login.
+
+Perfect.
+
+Now all three tests are successfully executed.
+
+Okay.
+
+Somehow this is got failed because the time is very less.
+
+Uh, not that one.
+
+I think this is a failed.
+
+So we can identify this.
+
+So expect page to have URL.
+
+So this URL is got failed actually intentionally I'm failing guys okay.
+
+Sorry.
+
+Intentionally I have just failed the test.
+
+So one test will fail.
+
+Second test will pass.
+
+And third test also will be passed.
+
+So intentionally fail the first time because the URL is incorrect.
+
+Again, incorrect URL because in the trace file we can see the failures.
+
+Okay.
+
+Close this.
+
+Now look at this.
+
+Where exactly the video screenshot trace files are got created.
+
+So these files will be created under test results folder.
+
+This file this folder will automatically created by Pi test.
+
+So earlier we don't have this.
+
+Now this folder is newly created by Pi test.
+
+So if you just expand this file now how many tests we have run three tests.
+
+So three folders have been created internally for login title URL.
+
+Now let us open one test folder.
+
+You can see this.
+
+This is a screenshot of the login test trace file.
+
+Video can directly double click on this video file.
+
+It will play.
+
+You can just right click open in associated application.
+
+Now the video will be played because a small test very faster.
+
+Now it is a login test.
+
+Video will be created done.
+
+So the test result folder will be created.
+
+And all these things video screenshot tracing everything will be part of the particular folder.
+
+And these things will be created test case wise or test test test functions or test methods wise.
+
+So even though we are running a single file because we have multiple test functions or test methods.
+
+So that's the reason.
+
+For every test method there is a separate folder is got created and corresponding screenshots trace
+
+file video will be attached here.
+
+And one disadvantage of this particular approach is we cannot specify the names randomly.
+
+So video screenshot tracing everything is a built in names.
+
+We cannot provide any timestamps and are not allowed in this Pi test file.
+
+That is the limitation.
+
+Okay.
+
+So now again if you want to open the trace file how we can open the trace file.
+
+Go to the terminal.
+
+How to open the trace file.
+
+What is the command.
+
+How to open the trace file.
+
+I told you two ways.
+
+Actually I have shown only one way.
+
+Right.
+
+I'll show you a second way.
+
+Also, the command is what?
+
+Playwright show.
+
+Hyphen trace show.
+
+Hyphen trace space.
+
+File name is what trace dot zip can we give like this directly?
+
+Because the where is this trace dot zip file is present inside this folder.
+
+Right.
+
+So first we need to go to this folder.
+
+First we need to go to this folder.
+
+So uh you need to copy the path or reference.
+
+Then you need to give this command.
+
+Command is same playwright show trace and you need to give the complete path, or else you need to navigate
+
+to sorry.
+
+So you need to go to that folder.
+
+Okay.
+
+Let's go to the folder.
+
+So CD test results inside the test results CD.
+
+Day 32 login.
+
+Now here you can see the files okay.
+
+So you can see the trace file.
+
+So here you can give the command playwright.
+
+Show hyphen trace space trace dot zip.
+
+So this will open the trace file.
+
+Now you can look at this.
+
+So for single test I have open right.
+
+So same login steps locators called logs errors everything is there.
+
+So the trace file is got created again test method wise.
+
+Now another way is there to open the trace file.
+
+Suppose if you don't want to see the command and we can we cannot directly open the zip file.
+
+So there is another way.
+
+Like we have a playwright is provided on website.
+
+Uh, let me open this.
+
+Go to the browser in the browser we can open.
+
+Okay.
+
+So in the browser go to this URL trace.playwright.dev.
+
+If I open this URL you need to browse the zip file.
+
+So whatever table you created just you need to browse it.
+
+So how we can do that.
+
+You can just go to this trace file location where exactly you have you need to go to this location first
+
+go to uh windows directory.
+
+Just open this go to this particular folder.
+
+Now this is the trace file right.
+
+So you need to just drag and drop to this website.
+
+So I'm just drag and drop just drag and drop.
+
+Now it is open.
+
+See this trace file is got opened.
+
+So this is another way.
+
+So most of the time developers will use this option.
+
+Okay.
+
+You can just go to the website and drag and drop.
+
+They can analyze it.
+
+So these are the two different ways to open the trace file.
+
+So video we already seen this is a screenshot trace file video.
+
+So all three things will be configured through Ini file.
+
+So for this we don't need to add anything into that test.
+
+Okay.
+
+So this is all about video screenshot and tracing concept along with auto retrieving.
+
+Auto retrieving we cannot specify the Ini file.
+
+So you need to go with the command line itself and start and stop.
+
+Also, we cannot specify when I use ini file.
+
+Okay, so when I get the tracing start and stop is not there, but there are few options out there.
+
+So I'll show you what are the additional options.
+
+So one disadvantage is what here.
+
+What is the disadvantage of this disadvantage.
+
+We cannot specify the video path and name.
+
+We cannot give the screenshot name and path.
+
+We cannot also give the name and the path of the tracing file, so by default it will create a test
+
+results folder.
+
+Inside this everything will be there.
+
+This is a disadvantage actually.
+
+But what is an advantage?
+
+The advantage is we can provide the different options here.
+
+So suppose when I say video on every time, it will take the video where the test case passed or fail
+
+in all the cases.
+
+But I want to take the video only on failures.
+
+Or I want to capture the screenshot only on the failures.
+
+Do we have such options in the coding?
+
+No, but here we can do that.
+
+So how we can do that?
+
+Let me share a small document.
+
+You will understand that.
+
+So by default on option I provided.
+
+But apart from that you can also provide other options.
+
+I'll show you those options.
+
+So I'll share this document you can understand.
+
+Okay.
+
+See for example if an iPhone screenshot on means what it will capture.
+
+Screenshot every time for parser test case failure test case every time.
+
+But instead of on you say off.
+
+So screenshot will be disabled obviously, but only on failures.
+
+I want to get the screenshot.
+
+Then you can specify this only on failure option.
+
+Or suppose if you are, you are running the test unstable test cases.
+
+You provided the auto retrieve option, then only first failure you want to capture the screenshot and
+
+the next failure you don't want.
+
+Then you can specify on first failure option.
+
+So these are the four options you can provide here.
+
+Whichever is feasible according to your requirement.
+
+So these are the facilities which we have.
+
+Same thing for videos.
+
+Also if I go back to the videos again four options are there.
+
+So by default on means for every test case passed or failed video will be captured.
+
+And that will unnecessarily increase the space.
+
+But every time we don't need videos right.
+
+So you can make it as off whenever you don't want the videos, you can disable it by specifying off
+
+option on means every time, will record all the tests and retain on failures.
+
+Keep videos only for failure tests and on fast retrieve means only first time whenever the test is got
+
+failed.
+
+Whenever the first time it is retrieving it will record the video.
+
+Same thing here.
+
+Also, whenever the first time got failed, it will try to retrieve right that time it will take the
+
+screenshot.
+
+So these options are additionally available for screenshots and records recording and for tracing.
+
+Also, we have three options, so every time we can make it on for every test, every time it will take
+
+the trace.
+
+And if you want to disable it, we can make it as off and return on.
+
+Failure means keep traces only for failure.
+
+Test.
+
+Whenever tests are get failed, then only we can choose this option.
+
+Okay.
+
+So this these are the additional options are supported when I choose any file option.
+
+But when I choose coding option, these options are not available.
+
+Okay, yes.
+
+So when I specify this in an Ini file, this is applicable for all the test cases in your project.
+
+Remember that.
+
+And previously we have done with specific to test case.
+
+So if you if you are using coding concept that is specific to test case but this is global.
+
+It is applicable for all the test cases.
+
+Okay.
+
+So these are all some important playwright specific features.
+
+Just do one round of practice.
+
+Get familiar with this.
+
+Okay.
+
+So we don't need much assignments on this.
+
+Just do 1 or 2 rounds of practice.
+
+You will be more familiar with this.
+
+Try to open the trace file.
+
+Try to understand the options and capture the screenshot.
+
+Capture the videos and try with the file.
+
+I will share this document.
+
+Everything is very clear.
+
+Screenshots in playwright capture screenshot on partial page, full page through the coding.
+
+Okay.
+
+This is specific element.
+
+We already seen this.
+
+And through INF file you can specify this option.
+
+And same thing for video recording.
+
+This is through coding and this is through INF file and same tracing and trace viewer.
+
+Uh through the coding we need to specify start and stop and through the INF file.
+
+Also we can specify that and how to open the trace file using command line.
+
+And using this website and Flaki test I already shown you how to handle.
+
+And the prerequisite is we need to install py test, rerun and failure or rerun failures.
+
+This is a plugin we need to install.
+
+Then we can run the test by specifying the number of reasons and reruns delay.
+
+Okay, so this is how we can handle flaki tests.
+
+So these are all the topics for today's class.
+
+In the rest of the features we will continue in the next class okay.
+
+That's it.
+

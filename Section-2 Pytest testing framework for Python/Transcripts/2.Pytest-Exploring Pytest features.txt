@@ -1,0 +1,2515 @@
+So in the previous class we have seen how to create pie test test cases.
+
+And then we have seen how to use fixtures concept which is basically reusable functions.
+
+So today we will see some more uh features from pie test, especially how we can skip the test functions,
+
+how we can group them and how we can execute them in proper order.
+
+So there are multiple features are there for pie test.
+
+So let us see how we can achieve them in today's class.
+
+So let's directly go to PyCharm and create new directory today day 17.
+
+So first let us start with the skipping how we can skip the test functions.
+
+So I'm going to create a new Python file.
+
+I'll call it as a.
+
+Whenever you create a new module in pie test it should start with the test given.
+
+So test underscore.
+
+Then you can provide whatever name you want.
+
+I can say skipping test underscore skipping right.
+
+So test underscore skipping dot p y.
+
+So this is a new file which has got created.
+
+And we already installed py test also right in yesterday.
+
+So we can continue with the same thing.
+
+So before starting py test test functions first of all what we need to do we need to import py test.
+
+This is mandatory.
+
+So after that we will write a few test functions.
+
+And then we will see how we can skip the specific test functions.
+
+Now I'm writing few test functions.
+
+Let's say def test underscore login by email.
+
+And inside this I'm printing something.
+
+This is login by email test.
+
+Also I'm adding some assertion how we can add assert one equal to one.
+
+A simple assertion one equal to one is true, right?
+
+When I say assert to true, the test will pass.
+
+Simple assertion.
+
+And in the coming sessions I will discuss more about this these assertions.
+
+Especially we have a playwright assertions we will try to use.
+
+I'm just adding a simple pie test assertion here.
+
+Now.
+
+Similarly, I'm also going to create a few more test functions.
+
+Def test underscore login by Facebook.
+
+And this is another test function.
+
+So I say print.
+
+This is login by Facebook.
+
+And similarly I'm also going to create another one test underscore login by phone.
+
+And inside this I'm writing a simple here.
+
+Also I'm just trying to add one assertion.
+
+Assert one equal to one and inside the test login by login by phone.
+
+Also, I'm trying to print something here.
+
+This is login by phone.
+
+Also, I'm adding one assertion here.
+
+Assert one equal to one, so three test functions have added, and similarly I will also add a few more
+
+test functions.
+
+Let's say sign up by email.
+
+This is another test function and sign up by Facebook.
+
+This is another test function.
+
+And if you want to align this properly suppose indentation is not correct sometimes right.
+
+So if you want to beautify this code you can simply control A and simply say control alt L.
+
+This is the shortcut control alt L.
+
+So this will beautify the code.
+
+So no no if I should not we should import this by test because we are.
+
+Yeah.
+
+If I don't put this by test, by default they will be considered as a normal functions.
+
+And uh, and also we have started with the test.
+
+It is not exact reason, but whenever you start a function with a test underscore, to recognize this
+
+as a test function, we need to specify pytest.
+
+Okay, if I don't import this Pytest, this won't be considered.
+
+This won't be recognized by the Pytest.
+
+So the first thing before starting every test function we need to start test underscore.
+
+This is the prefix.
+
+And to recognize this as a test function we need to import the pytest.
+
+Okay.
+
+Now let us see the few more functions.
+
+So this is sign up by email.
+
+Then I want to align this properly.
+
+So what we can do we can simply control select control A then ctrl alt L.
+
+So when I say ctrl alt L everything will be properly aligned.
+
+You can see this.
+
+This is another test function.
+
+Sign up by email.
+
+Sign up by Facebook.
+
+And this is sign up by email.
+
+Sign up by Facebook.
+
+And one more function I will add.
+
+We will try to skip some of the functions at the runtime.
+
+Okay, so this is another function.
+
+Sign up by phone.
+
+Okay.
+
+So now uh, let us see how many functions we have.
+
+Test functions.
+
+Login by email.
+
+Login by Facebook.
+
+Login by phone.
+
+So there are three test functions.
+
+And sign up by email and sign up by Facebook and sign up by phone.
+
+So totally three six test functions which we have.
+
+So the shortcut is control alt l control alt L.
+
+We are working on Mac control option L.
+
+That is the shortcut which will, uh, format your codes, control alt L if you are working on windows,
+
+we are working on Mac control option L control and option key is there in MacBook.
+
+So control option L that's the shortcut okay.
+
+Now let us see by default how many uh test functions will execute.
+
+If you run this.
+
+Go back to the terminal.
+
+And now I'm running this clear this console and how to run the Pi test.
+
+Pi test?
+
+What is the command we need to provide the day 17 slash name of the module is what test underscore skipping
+
+dot pi.
+
+And what are the options we can provide.
+
+Hyphen v hyphen yes.
+
+Order is not important okay.
+
+Before you can put minus hyphen hyphen v or hyphen hyphen v also fine.
+
+That's fine.
+
+And you can also provide these options before providing the path also okay.
+
+There is no mandatory like we have to provide only here.
+
+We can also provide them after Pi test command wherever you want.
+
+So by default when you run this how many test functions we have totally six functions we have.
+
+All six have been executed.
+
+But I want to skip some of them.
+
+I just don't want to execute some of the test functions.
+
+So for example here I want to execute only login by email.
+
+And also here I want to execute only login by sign up by email.
+
+Only two test methods I want to execute our test functions.
+
+I want execute rest of them.
+
+I just want to skip them.
+
+So simply what we can do is we have to specify one decoration.
+
+We can call it as a annotation or decorator whatever.
+
+But most of the people will use a terminology like decorator like which is starting from at the rate,
+
+even the fixture.
+
+Also we specify the same thing by tester dot, right?
+
+Similarly, at the rate by test dot, we have something called mark.
+
+Inside the mark we have to say skip.
+
+So this particular marker or decorator will skip this particular test function at runtime.
+
+And whichever test method you want to just skip it you can specify this.
+
+So this I want to skip login by Facebook login by phone.
+
+Also I want to skip and then sign up by email.
+
+I don't want to skip.
+
+But rest of the to sign up by Facebook I want to skip sign up by phone.
+
+Also, I want to skip.
+
+Just add this decorator and whichever test function you want to skip in the runtime.
+
+So once you have specified this mark, then just run it one more time.
+
+Now you can see it is executed.
+
+Only two four got skipped.
+
+So we specified this particular marker for four test functions and all of them are skipped.
+
+Okay.
+
+So this is how we can skip the test function.
+
+So whichever test function you want to skip just add this marker at the rate pi test dot mark dot skip
+
+which will skip the particular test function.
+
+And even if you write this test function inside the class, same marker will be using same marker you
+
+can use.
+
+Okay, so there is no difference.
+
+So this is the one concept.
+
+How we can skip the particular test functions depends upon your choice.
+
+And whichever test function is specified with the decorator pi test dot mark dot Marked skip.
+
+That particular test function will be skipped at the runtime by pytest.
+
+Okay, now let us move on to the next concept grouping concept.
+
+So decorator means this is the decorator.
+
+This is called as a decorator.
+
+These are all called decorator.
+
+There is a terminology okay.
+
+There's a name.
+
+Or if you are confusing and you can in other languages we call them as annotation in testing in Java.
+
+But here they use some different terminology.
+
+Here we call it as a decorator.
+
+And in Java testing we call it as annotation okay.
+
+So this is a decorator.
+
+Now let us move on to the next one grouping how we can group the test.
+
+So this is the most common scenario.
+
+You you may have 50 or 100 test cases.
+
+You need to group them into a particular category.
+
+Let's I want to group some of them or sanity test or some of them are regression and some test book
+
+comes under both the sanity and as well as regression group.
+
+So you can also group them and whenever you want to execute specific group of test, you will able to
+
+execute it.
+
+So let us see how we can execute the test in the grouping.
+
+So for that what you need to do.
+
+Let me create another test another module Python file.
+
+Name it as a test underscore grouping.
+
+This is most important even playwright.
+
+Also we are going to use this concept.
+
+So first thing import py test.
+
+Okay now here I'm giving some requirement because what are the test comes under sanity.
+
+What are the test comes under regression.
+
+What are the test comes under the sanity and regression.
+
+So accordingly we will try to execute a specific groups.
+
+So here I will mention them.
+
+So these are the different groups.
+
+So first thing test login by email which comes under both sanity and regression.
+
+Login by Facebook comes under only sanity log in by phone comes under only regression.
+
+Again, sign up by email comes under both sanity and regression.
+
+Sign up by Facebook comes under regression.
+
+Sign up by phone comes under the sanity only sanity.
+
+And again payment in dollar comes under both sanity and regression.
+
+Payment in rupees comes under only regression.
+
+Before uh.
+
+Adding this particular groups, we need to first do some work on it.
+
+So what are the test comes under sanity regression.
+
+We need to properly identify.
+
+And then first we need to get ready with these groups.
+
+And then we will apply or we will execute a specific group of tests okay.
+
+So let me just uh copy the same test whatever we created before.
+
+So same test I'm just copying.
+
+And put it here and I try to remove this marker.
+
+You can also have multiple decorators and don't worry about it.
+
+So I'm just removing this for now.
+
+I want to add these test functions into the group.
+
+Additionally, I will also try to add two more tests.
+
+So far we have added only these three.
+
+Six are there, so these two are not there.
+
+So I'm just trying to add them here.
+
+So def test underscore payment payment in dollar.
+
+And here I'm just trying to print.
+
+This is payment in dollar test.
+
+Also I'm adding one assertion asset one equal to 1 or 2 equal to two is also okay.
+
+Any assertion okay.
+
+Simple assertion.
+
+And similarly I'm also adding one more test function test underscore payment in rupees okay.
+
+And this is let's say I have added a few test functions.
+
+Totally.
+
+How many are there?
+
+12345.
+
+Six seven.
+
+Eight.
+
+So totally eight tests are there.
+
+Okay.
+
+So now, uh, see, even though if you put the group, there is no connection actually.
+
+Okay.
+
+So we cannot skip group actually.
+
+So whenever you specify the skip tag for specific test function, whether it is a part of the group
+
+or not, by test will simply skip the test method or test function.
+
+Okay, suppose here if I add something here, I say pi test dot mark dot skip right.
+
+So whether this is a this particular test function is a part of the group or not, it won't consider
+
+at runtime.
+
+Pi test will simply skip this test function.
+
+Okay.
+
+And individual test functions only you can skip it.
+
+But a group of test functions you cannot skip it, right?
+
+So now let us see how we can group them.
+
+So first we need to get ready with the requirement.
+
+So what are the test functions are comes under which group.
+
+So accordingly we need to specify we need to add one decorator for every test function.
+
+So login by email comes under two groups sanity and regression.
+
+So how we can add them.
+
+Here we need to specify something called py test at the rate py test dot.
+
+Again same mark.
+
+If you say skip it will be skipped, but we want to add this test function to particular group.
+
+So that group is basically a user defined.
+
+Okay Mark, you can put whatever name you want.
+
+You can say ABC group or you can say sanity regression or you can say XYZ.
+
+So the group name is user defined.
+
+So here I'm calling as a sanity.
+
+So after py test dot mark the sanity is a user defined.
+
+This is not the keyword.
+
+You can also put some a dot mark dot a that is also okay A, B, c groups like that okay.
+
+This is a name is a customized.
+
+Whichever group name you want to give we can give it.
+
+So here I'm saying sanity is my group sanity.
+
+So now this particular test function comes under sanity group.
+
+And also it is belongs to regression.
+
+So you need to add one more decorator at the rate pi test dot mark dot.
+
+Again this is also user defined regression.
+
+You can call it as ABC also okay.
+
+Now this particular test function is belongs to both the groups.
+
+So can we connect each test script to test case in Jira or add or create a test plan.
+
+That is another thing okay.
+
+So that is the second thing we need integrating JIRA and the tool.
+
+We need to again use some third party APIs for integration purpose.
+
+So that is the difference story okay.
+
+Now this is how we need to add two different decorators.
+
+If the particular test function is belongs to two, this belongs to sanity and also it is belongs to
+
+regression.
+
+Similarly, we need to also add the decorators for each and every test function.
+
+So now the login by Facebook belongs to only sanity.
+
+So now I'm adding same decorator for Facebook.
+
+And then login by phone belongs to only regression.
+
+So I'm just adding that to the phone and sign up by email belongs to both sanity and regression.
+
+So I'm just adding both the tags for this.
+
+Sign up by email.
+
+Now sign up by Facebook.
+
+Sign up by Facebook comes under regression.
+
+I am just adding regression tag for sign up by Facebook and then sign up by phone again.
+
+Belongs to only sanity.
+
+I'm adding that to the sanity.
+
+Sign up by phone And then payment in dollar.
+
+Payment in dollar comes under both sanity and regression.
+
+You can add n number of groups.
+
+I'm just adding only two groups.
+
+You can add few more groups.
+
+And payment in dollar belongs to both sanity and regression.
+
+And payment in rupees belongs to only regression.
+
+I'm just adding only regression.
+
+So this is how.
+
+First we need to add all the decorators for each and every test function.
+
+So now we have to execute a specific group of test functions.
+
+So again go back to the terminal.
+
+And here so total how many are there.
+
+Totally eight test functions are there.
+
+Okay.
+
+Now let me run this.
+
+So here test underscore grouping.
+
+So I'm directly running the module.
+
+I'm not providing any options here to run the specific groups.
+
+So by default if I run this command this will execute all the test functions.
+
+And you can see it is giving eight past and there are some warnings.
+
+It is giving actually.
+
+So these warnings are coming from this marker because we have used some user defined markers.
+
+Right.
+
+So regression sanity these are user defined markers.
+
+So when are using user defined markers you will see these type of warnings actually.
+
+So to ignore this warning or to avoid these warnings what you can do is you can simply specify those
+
+user defined markers inside the dot inf file.
+
+So we need to create that pi tester dot inf file.
+
+So I'll show you how to create in the same directory or same package.
+
+You can just go and create a new file, not a Python file.
+
+It is a inf file.
+
+So select the file option here.
+
+Select the file and here the name is pi tester dot I and II file pi test.
+
+The name should be exactly the same.
+
+So inside this inf file we need to specify the markers.
+
+So what are the markers we have used here?
+
+Sanity and regression.
+
+So those two markers we need to specify inside the py test dot ini file.
+
+Okay.
+
+So how to specify that I will show you now.
+
+So to specify that we need to first uh okay.
+
+So first we need to put two brackets inside this.
+
+We need to specify the py test module.
+
+And inside this we need to write a markers using markers keyword markers equal to here.
+
+What are the markers we have used sanity and then regression.
+
+And if you are using a different names like ABC then you have to provide them ABC here.
+
+So what is the need of this py.
+
+Test.
+
+Ana.
+
+Even though if you don't have this py test still this will work.
+
+Grouping will work but you will see some warnings in the console window.
+
+You can see, you will see.
+
+These are all the different warnings.
+
+But finally it is executed.
+
+All eight tests, test.
+
+Whatever eight we have created, all of them has executed successfully.
+
+But we got some warnings here because we have 11 warnings because we have added two to some places,
+
+right?
+
+Two to decorators.
+
+For every decorator there will be one warning.
+
+Why?
+
+It is giving a warning?
+
+Because we have used our user defined marker names like sanity regression.
+
+They are not keywords.
+
+Actually, they are the user defined markers.
+
+We have created our own markers, so that is the reason Pytest is not able to recognize them.
+
+Pytest is not able to recognize this marker, so it is simply returning a warning.
+
+So to ignore or to avoid this warning, we have to create a pedestrian.
+
+So this is the purpose okay.
+
+So this is the pedestrian.
+
+Whenever you provide your user defined markers you have to add them inside the pedestrian.
+
+So how to create it.
+
+Simply right click on the directory.
+
+Take the new take the file option.
+
+Don't give don't create Python file okay.
+
+it's a py file option.
+
+Inside the file option you should specify py testimony.
+
+Now the first option is this one py test should be put inside the bracket.
+
+And then this is a syntax of creating py.
+
+According to the py test documentation, we have to follow the exact same thing.
+
+So now marker is equal to.
+
+As of now we have only two markers.
+
+If you have more number of markers you can just keep on adding here.
+
+So once you added this now just observe this.
+
+Previously we got this warnings right.
+
+Now let me run once again clear I'm running the same command one more time.
+
+See this.
+
+This time you won't see any warnings.
+
+All successfully executed.
+
+Eight items have collected.
+
+All eight test functions are successfully executed without having any warnings.
+
+So this is the purpose of creating this particular ini file.
+
+Py test dot ini file.
+
+You can use whatever the names you want.
+
+These are user defined.
+
+I'm saying sanity regression or ABC or XYZ.
+
+So whichever the way you want to group it, you can just provide some names.
+
+And those names should be part of this file to just ignore the warnings.
+
+Okay.
+
+Even though if it's not created pedestrian is still it will work.
+
+But you will see some warnings in the console window because pi test cannot identify those markers.
+
+Yes, this Pi testing should be in the same directory.
+
+Wherever you are created this module on the same directory, you should have this pi tested dot ini
+
+file.
+
+Okay that's it.
+
+It's a simple.
+
+Now when you run this particular test file or module, by default all eight tests are running right.
+
+But I want to execute a specific group of tests or a specific group of test functions.
+
+So then how we can run them.
+
+So we need to provide an additional argument when you run the test file.
+
+So let me show you.
+
+So go to command prompt.
+
+Again we have already done everything.
+
+So I have added all the required markers according to our requirement.
+
+Also, we have created a Ini file to define all the groups.
+
+And now we want to run a specific group of test functions.
+
+Okay.
+
+Now my first requirement I will also specify here what are the commands I am going to run so that later
+
+you guys can, uh, use them.
+
+So here I will put all the commands okay.
+
+The first thing my first requirement is what I want to run.
+
+Only sanity test.
+
+I want to run only sanity tests.
+
+Then how to provide the command.
+
+See here normally how to give the command to run the test.
+
+This is how write py test folder name and then test.py iPhone the iPhone.
+
+So additionally, apart from these two, we need to also provide one more argument to specify the group
+
+how we can specify hyphen m, hyphen m and in the double quotes specify the name of the group.
+
+Sanity.
+
+This is the additional argument we need to pass while running the command.
+
+So now this time it will pick only sanity test functions and those will be executed.
+
+Now when I run this.
+
+See this?
+
+How many entries are there?
+
+Five got executed and three got deselected.
+
+Now, if I look at our requirement, how many sanity tests are there?
+
+This is the one, 2345.
+
+Totally five sanity tests are there.
+
+So totally five is got executed perfectly fine.
+
+This is the first requirement.
+
+So what is the command we have executed?
+
+This is the one.
+
+I'll put the command also so that later you will try to use this.
+
+Now the second requirement.
+
+So I want to run only sanity test.
+
+Now this time I want to run only regression.
+
+I'll show you all the combination just to have some patience okay.
+
+Run only regression.
+
+Now you tell me command how to specify the same command instead of sanity, just specify the regression.
+
+That's it.
+
+Instead of sanity, just specify the regression.
+
+So how many sanity checks have executed?
+
+Totally five are executed.
+
+How many regression tests are there now in this regression?
+
+123456 totally six regressions are there.
+
+So let me run this regression.
+
+So now all six have been executed.
+
+Two of deselected.
+
+So only regression we have successfully executed.
+
+So how many are there.
+
+Total is six.
+
+Test functions are executed now.
+
+So we have executed all sanity tests.
+
+We have executed all the regression tests.
+
+Now see this requirement.
+
+Third one I want to run test Which are belongs to both, which are belongs to both sanity and regression.
+
+This is a a special type of requirement.
+
+I want to run the test which are belongs to both sanity and regression.
+
+Previously we have executed only sanity, only regression.
+
+But this time we want to execute the test.
+
+The test should belongs to both sanity as well as regression.
+
+Okay.
+
+Both sanity and regression.
+
+So how many tests are there for both sanity and regression?
+
+The first one, second and third.
+
+Only three test functions are there, which are belongs to both sanity and regression.
+
+So then how we can run it?
+
+How we can specify the command.
+
+Let's see this same command.
+
+But this time we want execute both sanity and regression.
+
+So you have to just specify Sanity and operator we have to use and sanity and regression.
+
+So this command will run the test methods or test functions which are belongs to both sanity and regression.
+
+How many are there?
+
+Only three.
+
+Are there only three?
+
+Login by email.
+
+Sent by email.
+
+Payment in dollars.
+
+So these are the three test functions which are belongs to both sanity and regression.
+
+So this is the command.
+
+So the third command run the test which are belongs to both sanity and regression.
+
+Now fourth requirement I want to run only sanity but they are not belongs to regression run only sanity
+
+test which are not belongs to regression.
+
+So this is another special type of requirement.
+
+So what I'm saying is I want to run a sanity test.
+
+Normally, how many sanity tests are there?
+
+In the first example we tried so totally five sanity tests are there.
+
+But again, among them some of the tests which are also belongs to regression.
+
+Right?
+
+So when I say only sanity, it is picking up these, uh, the sanity as well as regression also.
+
+Right.
+
+Because this is also belongs to sanity along with the only sanity.
+
+It is also picking up this test.
+
+But my requirement is what I want to run.
+
+Only sanity, which is not part of regression.
+
+So what are they?
+
+This is the one which is only sanity, which is not part of regression.
+
+And then second only two, right?
+
+There are only two test functions belongs to sanity which are not part of regression.
+
+Now how we can specify that.
+
+So the next requirement run only sanity tests which are not belongs to regression only sanity test.
+
+So specify sanity first, which will pick all the sanity, and after that the test should not belongs
+
+to regression.
+
+So provide another parameter again one more time.
+
+Hyphen m hyphen m space regression.
+
+So here what will happen.
+
+So it will pick all the sanity but not regression right.
+
+So here we should specify not operator not.
+
+So pick all sanity hyphen m sanity again not regression okay.
+
+So this will pick only sanity which are not belongs to regression.
+
+Now just observe only two tests are there.
+
+So it is written only two tests which are belongs to sanity but not regression.
+
+So this is the command.
+
+Okay.
+
+Now.
+
+Right.
+
+So similarly again opposite I want to run only regression.
+
+Run only regression, which are not belongs to sanity.
+
+Yeah.
+
+How to write the same command now?
+
+Same command.
+
+Run only regression, which are not belongs to sanity.
+
+Means what?
+
+Just opposite regression, but not sanity.
+
+So not sanity.
+
+So this is how we need to run this command.
+
+So how many are there?
+
+Only regression, but not sanity.
+
+So not this one.
+
+This is a one regression.
+
+Purely regression.
+
+This is second.
+
+This is third.
+
+Only three tests are there which are belongs to regression but not sanity.
+
+No, only two are there I guess.
+
+Let me run it once again.
+
+Belongs to sanity but not regression.
+
+Let me count.
+
+Once again, sanity but not regression.
+
+Okay.
+
+Sorry, I have not changed it, actually.
+
+Okay.
+
+Regression.
+
+This is the command, right?
+
+So we want to get all regression, but not sanity.
+
+I say not sanity.
+
+Okay.
+
+So now we got a three.
+
+So this is the command.
+
+So run the regression but not sanity.
+
+Same command okay.
+
+So this is how we can run a specific group of tests.
+
+So there is no particular limit for filters okay.
+
+You can put how many you want if you have a five groups or six groups.
+
+Most of the times you don't maintain those many groups max 4 to 5 max I don't see more than them.
+
+So you can specify there is no specific limit here.
+
+You can put hyphen m and specify the group name.
+
+That's it okay.
+
+so only through command we can choose a particular group of test functions.
+
+Okay.
+
+We cannot directly run them.
+
+Only through command we can configure it.
+
+So this is all about grouping concept.
+
+So what we have to do to achieve the grouping.
+
+What's the first step.
+
+Step number one we need to identify what are the test functions are belongs to which group.
+
+That's the first thing.
+
+Second thing is what according to our requirement we need to add these two decorators or one decorator.
+
+Depends upon your requirement for each test function.
+
+That's the second.
+
+Third step is what?
+
+Whatever the user defined markers we have added.
+
+You should be add them in the pi test dot ini file.
+
+That's the third step.
+
+Now fourth step is what we have to open the command prompt.
+
+And then when you run the test or module specify hyphen m and name of the group.
+
+So this is a step by step process how we can manage the groups and how we can execute a specific group
+
+of tests.
+
+Okay.
+
+Clear everyone.
+
+So far this is how we need to do the grouping in Pytest.
+
+All right.
+
+So this is how we can achieve the grouping.
+
+So we can skip by adding the decorator.
+
+Yeah we can also skip whichever you want.
+
+So for example let's say I want to skip this particular thing.
+
+Let's say sanity I have added right I want skip this.
+
+So at the rate simple I can say pytest dot mark dot skip skip is a keyword.
+
+That's not that is not a our own marker.
+
+So this particular thing will be skipped.
+
+Actually this is the part of sanity or regression right.
+
+So if I go back and see the console window I'm just want to run sanity.
+
+So when you want to run the sanity actually how many tests should run?
+
+Five tests you should run.
+
+And we have already specified this decorator skip.
+
+Right.
+
+So when I run this you will get only four because this is got skipped actually.
+
+Okay, so we can skip only specific test function.
+
+You cannot skip a group of test functions at a time.
+
+Remember that okay, we cannot skip a group of test functions at a time.
+
+Only one function at a time.
+
+We can skip it.
+
+Okay, so now let us see the next concept ordering.
+
+So how we can run the test in proper order whichever order you want.
+
+But by default when you run the test in which order they are executing in sequential order, right?
+
+The first test function, then second third.
+
+In whichever order we have written this functions in the same order they are executing, right.
+
+But if you want to control the order of the execution.
+
+So that is also possible in Pytest.
+
+So let us see.
+
+This is the same concept we can achieve in testing using priority option.
+
+But here we have something called we have to install a third party, another additional plugin from
+
+Pytest, and through that we can achieve the ordering concept.
+
+But by default Pytest won't support ordering.
+
+But we need to add some additional add on or plugin on top of Pytest.
+
+So let me show you how we can achieve the Pytest how we can achieve the ordering.
+
+So to achieve the ordering, the prerequisite is we need to first install Pytest hyphen order, which
+
+is a plugin which we need to install.
+
+So first let me create a Python file.
+
+So test underscore I call it as a ordering.
+
+So what is a prerequisite.
+
+The prerequisite is we need to install the prerequisite.
+
+Prerequisite we need to install pytest hyphen order login.
+
+So how to install it.
+
+Simple pip command how we have installed Pytest in the same way.
+
+So.
+
+So to run the test functions in proper order, we need to additionally install one plugin called Pytest
+
+underscore order.
+
+So previously this was actually Pytest underscore hyphen ordering.
+
+That is that was deprecated now.
+
+Okay.
+
+This is enhanced version of Pytest hyphen order.
+
+If I go back and see our old Pi Pi test videos and all in community or any blogs, you will see Pytest
+
+hyphen ordering plugin.
+
+Previously it was like this Pytest hyphen ordering, but now it is just a pytest hyphen order.
+
+Okay.
+
+So we need to install this particular plugin to maintain the orders order of execution, or else by
+
+default Pytest will execute our test functions in whichever order we have already created.
+
+It won't change any order by default.
+
+But if we still want to control order of execution of your test functions, We need to additionally
+
+install Pytest iPhone order plugin.
+
+So how to install simple command pip command?
+
+How we have installed Pytest yesterday in the same manner pip install Pytest hyphen order.
+
+This is simple command we need to run in the command prompt.
+
+You can open the terminal and run it, or else you can open the built in terminal in PyCharm.
+
+Open this terminal and just run this command pip install.
+
+If you want uninstall, simply say uninstall pip install by default it will install latest version by
+
+test hyphen order.
+
+This is the prerequisite only one time we have to install, so once we have install it pip install is
+
+successfully done.
+
+Successfully installed Pytest order 1.3.0 is the latest version, so once it is installed, this is
+
+the first prerequisite we need to install pip test order plugin and this is also implemented on top
+
+of Pytest.
+
+So now we need to create certain test functions and some test functions.
+
+And then we will see how to control the order of test functions.
+
+Okay.
+
+Now I'm importing Pytest.
+
+And now I'm going to create a few test functions.
+
+Let's say def test underscore login.
+
+This is one test function.
+
+And inside this I'm simply writing.
+
+This is login test.
+
+Now I'm creating another test function def test underscore.
+
+Uh let us say add item.
+
+Add item.
+
+And this is print.
+
+This is add item test.
+
+Okay so two functions and another test function I'm going to create.
+
+def test underscore.
+
+Let us say logout.
+
+Print.
+
+This is a logout okay.
+
+Now I have created three test functions three test functions.
+
+So by default in which order they will execute by default in which order they execute in the same order.
+
+In whichever order we specified test login will execute first, then add item will execute and then
+
+logout will execute.
+
+Let me run this first I can say test underscore.
+
+This is ordering dot p y and same thing.
+
+So I'm just removing the group.
+
+So by default the test functions will be executed in the same order.
+
+Whichever way we specify first login executed then add item test executed then logout is executed.
+
+This is the default functionality.
+
+So most of the times we don't prefer ordering concept even in automation.
+
+Also because by default Pytest will execute all the test functions in proper order.
+
+But still, if you want to control the order of execution and also we can specify the dependency.
+
+Suppose if you want to execute this function before that, what is what should be executed.
+
+Logging should be executed right.
+
+So we can also specify the dependency.
+
+So in those cases we can control the order of execution.
+
+So to control order of execution we need to just there are multiple approaches.
+
+There are three approaches.
+
+Are there to control order of execution.
+
+So I'll show you the first approach.
+
+Now this is my first approach.
+
+So in the first approach.
+
+Okay test we can specify something called a position order test by position.
+
+Order test by position I'll tell you this.
+
+What is the position.
+
+So currently we have a three test functions right.
+
+So if you want to control the order you can specify another decorator called pi test dot same marker
+
+dot order.
+
+You need to use this order.
+
+And here we need to specify number the sequence number.
+
+So when this login function should execute first first right.
+
+You say one.
+
+And when this uh add item function should execute the second says two.
+
+Here numbering.
+
+We should just give this numbering.
+
+It's just like a priority number in testing.
+
+So here we should give a three.
+
+Even you can provide from zero also negative numbers also all numbers are accepted.
+
+Now if I look at here I have written these functions proper order only but also additionally provided
+
+this order okay.
+
+So when you run this let's go back to the console and run this.
+
+Now again same order.
+
+It is running login and add item and logout.
+
+But the advantage of specifying this order number is.
+
+Suppose I put this third method in the first place.
+
+Okay, now I'll put this first method in the last.
+
+Even though if you change the order of the test function, still it will follow the numbering.
+
+Okay, so what is the first test function here?
+
+Log out.
+
+But which will execute first log in will execute first.
+
+Now consider one more time.
+
+Now you can see the output here.
+
+See even though we have changed the arrangement still it is followed the proper order.
+
+So login test is one.
+
+So login test executed add item is two.
+
+Second time executed.
+
+So third time log out.
+
+So this is one approach by specifying this decorator pi test dot mark dot order and three.
+
+So when this order will work only if you install this pi test order, these things will work.
+
+Otherwise won't want by default by test will execute all test functions in proper order.
+
+So in whichever order we have written in the same order, the test will be executing all the test functions.
+
+So this is the one approach we can specify the number.
+
+We can give a number order number.
+
+Accordingly it will go and execute those test functions.
+
+This is the first approach.
+
+Now there is another approach.
+
+Approach to second approach.
+
+In the second approach we can specify before and after keyword same order we are using.
+
+Instead of numbering we can just we can specify the before or after keywords.
+
+We can use using before after using before and after.
+
+So I'll tell you how we can do this.
+
+Now I copied the same test.
+
+Now this time I don't want to pass any number.
+
+Right.
+
+So I can say again I'll put this login.
+
+So normal default order.
+
+So first login and then add item.
+
+And see this is adding item.
+
+Okay.
+
+So these are the three test functions we created.
+
+So we have not provided any order here.
+
+So don't provide any number any name.
+
+So by default we'll execute in the same order.
+
+Login add item logout.
+
+Now how we can specify the before and after.
+
+So first we need to think which one we want execute first.
+
+What is the test function we want execute first.
+
+The first method we have to decide first which one we have to execute.
+
+First login we have to execute first.
+
+The first function is to login, so only for that particular test function we just give one number.
+
+So whichever test function we want to execute first, for only that test functions, we have only that
+
+test function.
+
+We provide the number and rest of the test methods we use before and after, for example.
+
+So when we have to execute this add item add item.
+
+Then we have to execute this.
+
+Add item.
+
+Then we have to execute this either before logout or after login, before logout or after login.
+
+Anything is okay right?
+
+So when we have to execute this after login or before logout anything is fine.
+
+So here I'm.
+
+So I'm saying one keyword called before equal to before logout add item.
+
+So before logout.
+
+Login logout and before logout.
+
+So I can say before logout.
+
+So this time what will happen.
+
+This particular test functions first time login will execute first turn after login is got executed.
+
+Then the add item will be executed before logout and after.
+
+Also we can specify after.
+
+Also we can specify okay let me try to change the function name then okay.
+
+So I can say test login and test add item.
+
+I call it as a.
+
+Instead of logout I say checkout so that we can specify before and after also okay, so check out let's
+
+make it as a checkout.
+
+Okay.
+
+Now just observe.
+
+So which function we have to execute first login.
+
+So we specify number for login.
+
+We have given one number.
+
+Now when we have to use this add item before the checkout.
+
+After the login before the checkout after the login.
+
+So you can put anything here.
+
+So in the mark dot order you can specify before equal to specify the function.
+
+So what is the function name test underscore checkout test underscore checkout.
+
+So then what will happen.
+
+First time login will execute.
+
+After that it won't go to checkout because here we specified before checkout.
+
+We haven't execute this one.
+
+After that checkout should be executed okay.
+
+So when the checkout should be executed after add item is completed, then checkout should be executed
+
+after add item.
+
+So that also we can specify here after equal to.
+
+do.
+
+Here we can specify test add item.
+
+You can specify that.
+
+So this is basically called as a dependency.
+
+We can also specify dependent test functions.
+
+So when this checkout will be executed after add item is completed.
+
+So when add item will be executed before checkout okay.
+
+So this will be decided runtime.
+
+But first time which function will be executed.
+
+Only login will be executed.
+
+So if you specify like this.
+
+Now that we.
+
+Even though if you change the order still it will work in the as per our expectation.
+
+Now if I run this, can we have a multiple test in before and after list?
+
+No.
+
+At at the time you can specify only one test function here.
+
+So before this function or after test function, what should be because you cannot run multiple after
+
+one right.
+
+So after this what and after this before this what you need to specify before.
+
+After only one function you can specify okay.
+
+Now see this.
+
+I'm running test underscore ordering.
+
+So by default, uh, it is following the same order.
+
+Right.
+
+So login add item checkout.
+
+So that is a default behavior.
+
+You can see the login add item checkout.
+
+So now I will try to arrange them in different way.
+
+So I will put checkout before the login.
+
+And I'll put login at the end.
+
+So even though if we arrange this now you can look at this default order is not doesn't make any sense
+
+right.
+
+Checkout first add item login.
+
+If you execute this order, definitely our test should fail if I write real automation code in this
+
+right.
+
+But the decorators.
+
+The option which we provided will control the order of execution.
+
+Now even if we change the order still what will happen?
+
+It will properly follow the order.
+
+Now when I run this you can see this first login executed, then checkout executed, then add item test
+
+is executed.
+
+This is another approach.
+
+So by using after and before also we can control the order of execution.
+
+Okay.
+
+So when I say after and before you have to specify only one test function okay.
+
+So this is a one thing.
+
+But in testing we have multiple options.
+
+Their dependency method option is there for testing.
+
+But here we don't have like that.
+
+This is second approach.
+
+Now there is one more approach.
+
+So if you remove after for checkout here.
+
+What happens after for checkout.
+
+Where it is after for checkout okay.
+
+So if I remove this then what will happen.
+
+Now you tell me.
+
+So which one will execute first.
+
+Suppose I'm removing this.
+
+Now tell me which one will execute first?
+
+First?
+
+Will execute login or checkout.
+
+Which one will execute first?
+
+See this?
+
+Login is executed so according to the number login is executed.
+
+Then I add item test is got executed after login because why it is executed because before test checkout
+
+add item test is got executed and then checkout is executed.
+
+So checkout is executed at end, checkout is executed at the end.
+
+So first login is got executed.
+
+Then add item is got executed.
+
+Why?
+
+Because before test checkout I specified right?
+
+So that's the reason test checkout is executed after the item.
+
+It makes sense right.
+
+So we specified before test checkout.
+
+That's the reason checkout is executed not executed.
+
+So second add item is executed.
+
+Then finally test checkout is executed.
+
+This is a default even though we're not specified here, even though it's not specified after.
+
+Because anyway, we have only one test function after executing these two, right?
+
+So by default it is executed.
+
+If we remove before then sequence will change.
+
+Yeah, definitely.
+
+Suppose if I remove this one what will happen.
+
+First login will execute according to the number.
+
+Then checkout will execute and Additem will execute.
+
+So these two will go default order.
+
+If I don't if I remove everything okay.
+
+Again.
+
+Again py test default functionality will execute so that you need to understand okay.
+
+So you must specify this even though you don't specify according to this particular scenario that is
+
+fine.
+
+But if you have more number of test functions you have to specify that.
+
+All right.
+
+So now the third approach.
+
+The last one approach three.
+
+Here we can specify the string.
+
+Marker string.
+
+Using marker string.
+
+Again, string is a user defined here.
+
+String is a user defined.
+
+Okay.
+
+So let's see how we can achieve ordering by specifying the string.
+
+Okay.
+
+Now let's copy the same thing.
+
+Pre test.
+
+Remove the comment.
+
+So instead of log out I say test underscore checkout.
+
+Okay.
+
+Right.
+
+So I'm just removing this order numbers totally removing this order numbers I just.
+
+Okay.
+
+So now if I want to control this order.
+
+So first normally we will execute login.
+
+So default order.
+
+Okay, just a second.
+
+So normally the first item is what login we will execute.
+
+Specify that this is our login will execute first and then add item and then checkout.
+
+So if you run them default order will be followed according to the py test.
+
+So login add item to test and checkout default order.
+
+Now we want to control them.
+
+So which one.
+
+First we want execute login I want execute first.
+
+So in the bracket you can specify the string.
+
+Call it as a first.
+
+Okay.
+
+And here also this I want execute as a second second.
+
+Or which one we want execute last for example last.
+
+This is the last.
+
+So here I can put last.
+
+Asked.
+
+So all I can say one, two, three.
+
+Also by specifying these are user defined okay.
+
+These are the user defined.
+
+So you can say first second, third or you can say one, two, three strings.
+
+Also we can specify instead of numbers one two, three.
+
+You can also specify the numbers okay.
+
+Let us give a string.
+
+Let's say this is one.
+
+And here you can say two second second test function.
+
+And this is the third.
+
+For example I can give like this okay.
+
+So now let us see how we can run them.
+
+One two.
+
+This is the three I've given like this okay 123.
+
+So these are user defined strings.
+
+We created our own strings here okay.
+
+Let's run it and see.
+
+Yeah.
+
+Now by default uh in whichever order we have specified in the same order, they will execute.
+
+So now we can see it is giving a warning.
+
+Why it is giving an order.
+
+Why it is giving a warning here because we specified our user defined strings.
+
+So what we should do now, what we should do now whenever you are using user defined markers or user
+
+defined data here, we should add those things inside the Ini file to avoid these warnings.
+
+Okay.
+
+So what are the strings we have used here?
+
+123.
+
+Now go back to ini file.
+
+Just add them also here.
+
+Previously we have already added two markers.
+
+Now I'm adding 123 okay add it.
+
+Now close this.
+
+Now one more time I'm running this.
+
+So still we are getting the warning.
+
+Uh, why?
+
+Because, uh, we have already imported by test.
+
+One.
+
+Two.
+
+Three.
+
+Unknown order attribute.
+
+Just a moment.
+
+Okay.
+
+I think this is working with the previous version.
+
+Like we have said, beginning pi test, dot hyphen ordering that was there previously.
+
+That is outdated now.
+
+So here, instead of creating our own strings, you just put our keywords like we have only first and
+
+last first.
+
+This is login will execute first and the last one is what checkout is the last.
+
+So only these two keywords will be allowed.
+
+Only these two keywords will be allowed.
+
+So rest of them are not allowed.
+
+Let's run this.
+
+In the previous version it was there.
+
+Currently it is not supporting.
+
+Let's run this one again.
+
+Yes.
+
+Now you can see three items have been collected.
+
+First login test executed.
+
+AD item executed.
+
+Checkout is executed.
+
+Now let us change the order now.
+
+So I will put this before as a first test function.
+
+And this will I'll keep inside the last.
+
+Okay.
+
+Now this will execute first and this will execute last and the middle.
+
+The this particular thing will be only first and last.
+
+We can define the rest of the functions.
+
+We cannot define.
+
+Only by giving a number we can specify.
+
+We can define the order.
+
+And this is the new change guys.
+
+But previously uh that was scenario is different.
+
+So previously it is allowed our own string.
+
+And if you add those strings inside the destiny it is allowed.
+
+But now it is not allowing it.
+
+So when I run this, see even though if I change the order.
+
+So login test executed, first add item executed and the last checkout is got executed.
+
+So here the last and first are the keywords.
+
+Actually py Py.test is able to recognize them.
+
+So that is the reason in the Py.test ini we don't need to specify.
+
+So just removing them.
+
+Okay.
+
+We don't need to specify them.
+
+So this is a third approach.
+
+So as I said before like 123I mentioned right.
+
+That is also there.
+
+But that is there in the previous version of uh this version ordering concept.
+
+So as I said before, right.
+
+So there is another plugin called pip install pi test hyphen ordering.
+
+So this is actually deprecated.
+
+So in this version it was working earlier.
+
+If I say user defined.
+
+So now this is deprecated.
+
+So it won't work.
+
+Now only these are the three.
+
+This is the latest one py test order is the latest one.
+
+So first second and third approach only you can specify two keywords last and first okay then it will
+
+work.
+
+So this is how we can order the test functions.
+
+Either you can specify the numbers.
+
+As said in the first approach this is most easiest one.
+
+Or you can go with the strings.
+
+And again if you go with the strings only first and last you can specify.
+
+But rest of the functions you cannot specify.
+
+Just you need to pass again numbers.
+
+Okay.
+
+So this is how we can achieve ordering concept.
+
+So 123 it will take like this numbers.
+
+It is taking.
+
+But when you providing the strings right.
+
+So it is not allowing the strings 123.
+
+Yes.
+
+Only first and two are allowed.
+
+But numbers all the numbers are allowed.
+
+But when you specify the strings, only first and last will be allowed.
+
+Okay.
+
+So this is a concept of ordering.
+
+Ring.
+
+Okay, so can we move on to the next concept?
+
+These are just one time practice.
+
+Once we started our playwright.
+
+So again these all topics will be repeated once again.
+
+So we will achieve all these things along with the playwright.
+
+So then you will see exact scenarios.
+
+So how we can achieve all these things.
+
+But before getting to there.
+
+So we are trying to understand the concept here.
+
+Because if I directly jump into the playwright parallel testing or this ordering and all, you will
+
+be confused.
+
+So first you understand this concept.
+
+That will be very easy once you start our playwright concept.
+
+Okay, now the last final concept parallel testing.
+
+This is also one of the most important feature from the pie test how we can achieve the parallel testing.
+
+So let's go and create new module.
+
+And I will try to run multiple test functions parallelly.
+
+So I'll name it as a test underscore.
+
+Parallel okay.
+
+And here also for ordering we have installed a additional plugin.
+
+Right.
+
+So what is the name of the plugin?
+
+We have installed this one by test hyphen order.
+
+Similarly, if you want to achieve parallel testing, we also should install another plugin called Pytest.
+
+Hyphen.
+
+Exit list Pytest hyphen.
+
+Exit list.
+
+So we need this.
+
+We need to install this particular plugin on top of Pytest.
+
+So then we will able to achieve the parallel testing.
+
+Okay, so let us try to install this.
+
+Now this is one time job.
+
+Now I can say pip install Pytest hyphen exit list.
+
+So once we install this now it is successfully installed.
+
+So once it is installed now we will ready to run our test Parallely.
+
+So let's go and create few tests here.
+
+So I'm just going to create a simple test.
+
+I say test underscore one I'm going to show you parallel execution.
+
+Okay.
+
+Test one.
+
+Uh, here, I will just try to print something.
+
+This is running test one.
+
+This is one simple test.
+
+I also am putting some asset.
+
+Asset?
+
+True.
+
+Similarly, I'll create one more function.
+
+Def test two.
+
+Print.
+
+Running test two.
+
+Asset.
+
+True.
+
+And one more function.
+
+I'll create few more functions so that we can see parallel execution test underscore three.
+
+Print running test three.
+
+Okay.
+
+So this is the test three asset true.
+
+And also I create one more test.
+
+Def test underscore for.
+
+Print running.
+
+Test for.
+
+Okay so now I have four different tests created inside the module.
+
+Now when I run this by default it will follow the sequence order.
+
+So let us run this.
+
+Okay.
+
+So I can say.
+
+Test underscore parallel dot p y.
+
+Hyphen v.
+
+Hyphen s.
+
+So when you run this by default it will go to sequential order first test one got executed test two
+
+then test three and test four.
+
+This is the sequential order.
+
+Now I want to run them parallely.
+
+So to run them parallely, we can control it only through command line.
+
+Okay, so how we can do it?
+
+Simply go to the command prompt again to run them parallelly normal command only.
+
+But additionally we need to specify something called.
+
+Hyphen n.
+
+Hyphen n.
+
+Here we need to specify the number of workers.
+
+So number of workers.
+
+So number of workers are nothing but what each worker will execute one test one time.
+
+So let us try to understand the difference between serial execution and then parallel execution.
+
+It's very simple I'll show you now.
+
+So if it is a serial execution, by default one worker will be executed.
+
+So you can consider that as a thread in Java.
+
+But here we don't have a threading concept.
+
+Instead of that we use worker.
+
+So let us say I have multiple tests like this.
+
+By default one worker is assigned to run all the tests.
+
+So then what will happen?
+
+The same worker first will We'll execute the first test after completion.
+
+Then it will go to the next one.
+
+After completion of this, then go to next one, then next.
+
+This is sequential execution done by single worker.
+
+Suppose if you assign two workers again same for test.
+
+I have two workers.
+
+Now what will happen.
+
+First worker will execute these two and another worker will execute these two parallely.
+
+Okay.
+
+So like this.
+
+So if we increase the number of workers the execution will be faster.
+
+And there is a loophole also here if you put more number of workers again there will be slow performance
+
+okay.
+
+Because when increasing the number of workers it will grab the memory also.
+
+So that's the reason it will occupy more memory.
+
+Also.
+
+Obviously the processing speed will be reduced.
+
+So maximum don't go with more than five workers.
+
+Five is a maximum if you have 100, 200, 300 test cases.
+
+Also maximum five workers don't go beyond that.
+
+If you go beyond that, the performance will be reduced Obviously.
+
+Okay.
+
+So if you increase the number of workers.
+
+So these two workers will share the test runs and they will go parallelly.
+
+Now let us see how we can specify the number of workers only through command prompt.
+
+We can do that.
+
+So we once we given this command hyphen hyphen hyphen hyphen hyphen n is representing the number of
+
+workers space.
+
+Just specify the number of workers.
+
+I'm giving two here okay.
+
+Now execute.
+
+See this.
+
+Now it is executed parallelly.
+
+How?
+
+We will know that you can see this.
+
+Two workers we have allotted but four items are there.
+
+Okay.
+
+Now if I look at this test one and test three, one and three is taken and test three one is test one.
+
+These two tests are executed by one worker.
+
+You can see AW1W0.
+
+So workers number will start from zero itself zero one.
+
+So zero worker executed test one.
+
+First worker executed test three.
+
+So these two are executed by two workers.
+
+And here again four and two also executed by two workers.
+
+That means it is achieved parallel testing.
+
+So we're able to achieve the test parallelly.
+
+So two workers shared four different tests.
+
+Okay.
+
+So this is how we can do that.
+
+So the first worker if I look at the GW0 and w how many tests they are he is executed two test one executed,
+
+test two also executed by him.
+
+And three and four are executed by worker one.
+
+Okay, so this is how we can run the tests parallelly.
+
+So we can just specify the number of workers you can give space to.
+
+Or you can also give equal to two.
+
+This is also fine hyphen n equal to two.
+
+This will also do the same job.
+
+So when I run this parallel execution has happened.
+
+See this.
+
+So here test three and four, three and four are again executed by worker one and one, and two are
+
+executed by worker zero.
+
+Zero worker is a default actually.
+
+Okay.
+
+So this is how we can assign the number of workers.
+
+And we can achieve the parallel testing in Pytest by increasing the number of workers.
+
+And we no need to change anything inside the code.
+
+Only thing is we need to additionally install this plugin.
+
+And if you don't install this plugin, you cannot provide the number of workers that command won't work.
+
+Okay, so this is the additional plugin we required Pytest iPhone X distance.
+
+This is the plugin we need to install to achieve the parallel testing in Pytest.
+
+Okay so these are the concepts and different features supported in Pytest.
+
+So everything I provided in the documentation I can go with this.
+
+Can we ordering the workers or.
+
+No so that we don't have control.
+
+So we have control till we provide the number of workers.
+
+That's it.
+
+Okay.
+
+So we have seen how to skip the test functions.
+
+And then we have seen how to run the test Parallely.
+
+And also we have seen how to run test by providing order and also grouping.
+
+So these are the four important features from the Py test.
+
+Even in the upcoming sessions.
+
+Once we start our playwright we are going to use these features.
+
+Even playwright is also implemented these features by taking help of py test itself.
+
+So I will provide this document I already uploaded.
+
+So we can go through the document.
+
+And clearly given all the instructions from the yesterday class and today's class, both the sessions,
+
+the complete nodes provided in this document from the installation of Py test.
+
+So what are the features we can achieve this?
+
+Okay.
+
+And all commands I put inside the documentation itself.
+
+And also I put all the commands here.
+
+Also for each file I put all the commands can go to this okay writing test.
+
+And yesterday we have discussed about the fixtures concept, all examples.
+
+We have already covered this in the previous class and how to skip and grouping the test with grouping
+
+the test with markers and how to order the tests.
+
+Examples.
+
+Running the test Parallely okay and everything is given and accordingly you can just look at this command
+
+commands also given along with example and go through all this, all these notes and do one round of
+
+practice and you will able to familiar with this.
+
+So most of the commands I already written for every example.
+
+So every module under this module you can find all the commands okay.
+
+So for parallel execution also I will write this command below.
+
+You can check it.
+
+So this is the command we have to run to run the tests.
+
+Parallely.
+
+This is parallel execution.
+
+This is a command.
+
+Also, we can give space to.
+
+So to run the.
+
+S parallely.
+
+So run these two commands.
+
+Okay.
+
+So this is how you just need to practice it.
+
+And these topics are more than enough for playwright learning Python concepts and pi test concepts.
+
+And if there are any other things missing here I will cover in the playwright in parameterization is
+
+also supported.
+
+Supported in pi test.
+
+So parameterization also we will try to achieve and that will I'll cover in the playwright concepts.
+
+We will deal with the different files and internal parameterization concept is also there.
+
+We will cover in the as part of playwright.
+
+Okay.
+
+So that's all for today's class.
+
+I will stop here.
+
+We will continue in the next class.

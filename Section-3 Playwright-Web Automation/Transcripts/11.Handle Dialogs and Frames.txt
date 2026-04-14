@@ -1,0 +1,2663 @@
+Okay, so in today's class we'll see how we can handle dialogs and also frames how we can interact with
+
+the elements which are inside the frames which which is also called as eye frames.
+
+Okay.
+
+So first let us start with the dialogues.
+
+And we can also call them as alert boxes.
+
+So mainly there are three kinds of dialogs we can see on the web pages.
+
+So one is simple normal alert like this.
+
+And this is called normal dialogue.
+
+And this is confirmation alert or confirmation dialog.
+
+And we can see two buttons here.
+
+But if you if you look at a normal dialog we can see only one button okay button.
+
+And there is another dialog called as prompt dialog or prompt alert.
+
+So here you can see some small element.
+
+Here some input box is there.
+
+And we can pass some text here.
+
+Then we can press okay and cancel.
+
+So these are the three different type of dialogs in playwright we normally call them as a dialogues.
+
+In selenium we call them as a alerts or pop ups.
+
+Okay, so simple confirmation alert and prompt alert.
+
+Or we can say simple dialogue confirmation dialog on prompt dialog.
+
+Okay.
+
+So what how why we need to handle this dialogues.
+
+Because as soon as you click on it until unless you close this, you cannot do any further actions or
+
+further actions on the web page.
+
+And one more important thing is we cannot inspect or we cannot spy any elements in this particular dialog
+
+because this is not from the application actually.
+
+So this is written by the browser.
+
+So selenium or playwright or any other web automation tool is able to, uh, identify the elements which
+
+are present on the page only.
+
+But if I open this, this alert is thrown by this browser, actually.
+
+So this we cannot directly handle, uh, means what?
+
+We cannot locate any elements on this particular dialogs.
+
+luxe.
+
+Even if you look at the third one here, there is an input box.
+
+So if you want to pass some text inside this input box, we cannot inspect this element first of all.
+
+There is another methods which we can use to handle this.
+
+Okay.
+
+So let's see how we can handle this.
+
+Okay.
+
+So now let us see how we can handle this.
+
+And dialogues.
+
+So let's go to PyCharm.
+
+And now I'm creating a new directory.
+
+Day 28.
+
+And inside this new Python file.
+
+And here I'll name it as test underscore dialog.
+
+Okay test underscore dialog.
+
+So I have shown you three different type of dialogues.
+
+So we will see how to handle them one by one.
+
+And today I'm also going to introduce one new concept from Python which is called lambda function,
+
+which is important whenever you're working with the frames or dialogues.
+
+Lambda function.
+
+Especially for dialogues, we need to understand the lambda function.
+
+How to create a lambda function.
+
+What is the use of it?
+
+So I will also try to introduce that.
+
+So first of all let us import required things.
+
+And then I'm writing the test function.
+
+So test under test underscore I call it as a simple dialogue.
+
+And I'm getting the page right now we need to go to the page dot go to and go to the application.
+
+This is our application.
+
+And now.
+
+So as soon as you launch my application I'm just trying to wait for some time here so that we will see
+
+the entire page.
+
+And we're able to see whether it is opening a lightbox or not.
+
+So page dot timeout I'm just just giving the just 3000 seconds Milliseconds.
+
+Okay, so how to handle the dialog.
+
+First let us start with the simple alert or simple dialog.
+
+So when you click on this you will get this particular dialog box right.
+
+So what exactly happening here is and this particular dialog box are thrown by JavaScript.
+
+So because normally web pages are designed using HTML, JavaScript and CSS combination.
+
+Right.
+
+So these alerts are coming from the JavaScript actually.
+
+So JavaScript is thrown these alerts.
+
+So which is actually an event which is an actual event.
+
+Throwing an alert on the page or on the browser is an event.
+
+So to handle that this particular dialog we should able to handle the event.
+
+We need to register that event before clicking on this button okay.
+
+So before clicking on this button we need to register one event.
+
+That's a step number one.
+
+And then we have to click on this button.
+
+So normally what happens is let us inspect this element first.
+
+So if I inspect this there is a ID available.
+
+So I'm just taking this ID and page dot locator.
+
+And I'm directly perform the click action on this.
+
+So we'll see what will happen.
+
+So this opens the dialog window and it won't directly close.
+
+So let's go and run it.
+
+Edit mode apply okay.
+
+And then I'm running it.
+
+It will just open the dialog but it won't close because we haven't handled any event.
+
+Sorry this is ID right.
+
+So we have to specify the hash.
+
+CSS is not correct.
+
+Okay, so just look at this.
+
+Yes.
+
+Now it is just, uh, click on that one.
+
+But we are not able to see any alert window on the page.
+
+We are not able to see normally what happens if I click on this.
+
+We will able to see this alert box.
+
+Right.
+
+But what exactly happening when you perform the click here, we are not able to see the alert that is
+
+taking care.
+
+So in some pages you can see that.
+
+But some pages you won't see that okay.
+
+So here we are able to see when you click on this manually.
+
+But when you run this we are not able to see this.
+
+Let me run once again you can just clearly notice this.
+
+Actually it is clicking it but it is closing very faster.
+
+So I'll put some wait and then you will able to see that.
+
+So I will put this uh five seconds.
+
+And run it.
+
+You can notice here it is trying to click here.
+
+So even though it is clicked you won't see any dialogue here.
+
+You won't see any dialogue.
+
+But sometimes it will show.
+
+Sometimes it may not show, but actually it is successfully clicked on this button.
+
+It opens the dialog.
+
+But we need to handle that.
+
+So to handle the dialog uh, in playwright especially, we need to register one event.
+
+So there are two different approaches without lambda function.
+
+With lambda function also we can do that.
+
+So before clicking on this alert button.
+
+So what exactly here we are doing.
+
+We are clicking on the button.
+
+Clicking on the button which will open dialog which will open the dialog.
+
+So before clicking on the button.
+
+So we need to register one event.
+
+So how we can register event is we need to create one function called page dot on.
+
+So we need to call one method page dot on on is for rising the event.
+
+So inside this we need to pass two parameters.
+
+So one parameter is dialog.
+
+We have to pass.
+
+This is the keyword okay.
+
+This is not a user defined.
+
+This is a keyword page dot on dialog.
+
+And whenever this dialog is appeared.
+
+So what we have to do what we should do so that we have to specify as a second parameter okay.
+
+So normally we can say dialog dot accept like this.
+
+But here it is giving an error.
+
+So you can look at here there are two parameters we need to pass.
+
+So what this will do whenever you click on this button before clicking on the button we are started
+
+event.
+
+So as soon as we started here, once the button clicked it opens the window dialog.
+
+And this will take care.
+
+This event will automatically taking care of the alert window.
+
+So this is important.
+
+So this will actually for what registering an event.
+
+This is not like a selenium okay.
+
+Here there is a totally different process.
+
+Don't compare with the selenium okay.
+
+So this is the first step.
+
+And then we have to click on this.
+
+So we should not change the order okay.
+
+First we need to register an event.
+
+And after that we should click on the button.
+
+But again if you create an event it is giving an error actually.
+
+Why.
+
+Because this dialog dot accept right.
+
+This particular method we have to provide in the form of function in the form of user defined function.
+
+So how to create user defined function before registering an event.
+
+Here we need to create one user one user defined function.
+
+And in Python we can also create a function within another function.
+
+Nested functions are allowed.
+
+So here I'm creating one function def I just call it as a handle.
+
+You can give any name, so handle dialogue.
+
+And I'm passing one parameter called dialogue.
+
+And inside this function we need to pass this command.
+
+Okay.
+
+Now we need to pass this function here because this page dot on will accept two parameters.
+
+One is the dialogue which is one parameter.
+
+Second parameter is actually function.
+
+This is a function.
+
+So this function we have already declared here.
+
+So what this function will do whenever you call the function it will take the dialogue as a parameter.
+
+And internally it will accept.
+
+It means it will close the alert by using okay button.
+
+Because this is a simple alert.
+
+So we can see only one button called okay button.
+
+Okay.
+
+This is one approach.
+
+So let us see how exactly it will work.
+
+And after that I will show you another way.
+
+Let's run it.
+
+We can't see the dialogue every time.
+
+Now we can see it is went very fast.
+
+Before that we won't see.
+
+Now we are able to see the event.
+
+So I can put some more wait time here so that you can look at this.
+
+I remove here and here I will put.
+
+So that you can clearly see the dialog window.
+
+Yes.
+
+You can just notice here.
+
+Yes.
+
+Opens up and immediately closed.
+
+So this is how we can handle this okay I have closed intentionally the page.
+
+So it is got failed.
+
+Not a problem okay.
+
+So this is how we can handle the simple dialog.
+
+So the I'll show another approach.
+
+What we have done here is we have registered event here.
+
+Actually this process, this process is called register event.
+
+Registering an event.
+
+So how to registering this event?
+
+By writing a function we need to write a simple user defined function.
+
+We need to pass the dialogue and internal.
+
+This function like dialogue dot accept will handle it.
+
+And this function.
+
+Again we have to pass as a parameter inside the page dot on.
+
+So when we have to do this before clicking on the button.
+
+So this is one approach.
+
+This is one approach okay.
+
+Let me show you this.
+
+Actually this is not preferred one okay.
+
+So we can pass dialogue inside the first function.
+
+Now here this is a procedure.
+
+So page dot on this is one single parameter dialog which is actually keyword.
+
+This is the event representing an event.
+
+And the second parameter is a function call.
+
+Handle dialog is a function call which we have defined this before using page dot on.
+
+So now we are combining these two actually.
+
+So this is approach one.
+
+So I have written function separately and I'm calling I'm passing the function inside the page dot on.
+
+So instead of writing the function again one more function inside another function.
+
+We can simplify this by using lambda function.
+
+We can simplify this.
+
+So I'll show you this okay.
+
+So what I can do is I will keep this.
+
+Instead of disturbing this I can just create another function okay.
+
+So I'll just make it as a skip by test dot mark dot skip I can just skip it.
+
+Now here simple dialogue two second method.
+
+So we have seen approach one.
+
+So we have created one simple function.
+
+And that function we have called inside the page dot on.
+
+This is the first procedure.
+
+After that, we click on it.
+
+Now what I will do is same procedure.
+
+But here this function, whatever we have we can create this as a lambda function.
+
+So means what we have to use something called lambda keyword.
+
+I'll tell you how to do this.
+
+So here we have written the we are just calling the function right.
+
+Instead of calling the function we use something called lambda.
+
+This is a keyword in Python Lambda.
+
+Okay I will write the syntax first okay.
+
+So syntax of the lambda function is we need to write like this.
+
+First of all we need to write lambda R is a keyword.
+
+And then uh parameters parameters and then colon then expression.
+
+So this is actual syntax.
+
+Lambda is a keyword parameters and then expression.
+
+So lambda function always return only one value at a time.
+
+Remember this.
+
+Okay.
+
+Value.
+
+Only one expression is allowed.
+
+Normally the function inside the function we can write any number of statements, but in the lambda
+
+expression expression in the sense it is a body actually expression, in the sense it is a body of the
+
+function.
+
+So lambda parameters and expression and whatever this lambda function is written, if you want to store
+
+that in another variable you can create some variable like this okay.
+
+So I'll show you a simple example so that you can understand better okay.
+
+Let me create another simple Python file just to explain the lambda function.
+
+I give 1 or 2 examples so that you will be more clear on this.
+
+Then we will come back and understand.
+
+So lambda.
+
+Demo okay this is a Python file.
+
+Normal Python file.
+
+So this is the expression actually.
+
+So you can also refer to some materials in the internet.
+
+And there are so many things out there for lambda function.
+
+So I'll give 1 or 2 examples so that you will be more clear about this.
+
+Okay.
+
+So now normally uh, if you create a function let's say I'm creating one function.
+
+Uh some and this method will take one parameter.
+
+And here inside this I'm printing whatever parameter I'm getting.
+
+Print that parameter plus ten.
+
+So this simple function I have written.
+
+So what this function will do, it will take one parameter.
+
+And inside this whatever value you're passing here for that value it is additionally add ten and it
+
+will print how to call this function just by specifying the name of the function.
+
+And since this function is expecting some parameter, we'll pass some parameter, right?
+
+So how to run this simple we can just right click and run it.
+
+So now we got a 110.
+
+So this is a normal way.
+
+We will create a functions in Python.
+
+Now same thing I will write using Lambda.
+
+So how to do this.
+
+Use lambda keyword lambda.
+
+And what is the parameter we are passing into the function.
+
+A is a parameter.
+
+So just specify the a colon.
+
+And inside this body what we have written.
+
+Print a plus b.
+
+Just print a plus b sorry print a plus ten.
+
+So here a plus ten is actually what it is an expression.
+
+It is an expression.
+
+So here you said a plus ten lambda a colon a plus ten.
+
+So this is actually the lambda function.
+
+Okay.
+
+So we have to store this in a variable called sum x.
+
+We have to store this in a variable called x.
+
+And I'll comment this for now.
+
+And now here I will print the value of X.
+
+So here the lambda is not identified.
+
+Let us check why it is not identified.
+
+So for the lambda we have to import something.
+
+Okay.
+
+Spelling mistake.
+
+Guys.
+
+Sorry.
+
+This is a spelling mistake.
+
+This is not lambda.
+
+Lam bda lam dia.
+
+Okay, this is spelling mistake.
+
+So same thing.
+
+Whatever I have written with the normal function we have just created like this.
+
+So lambda is a keyword, a is a parameter.
+
+Colon expression means what?
+
+A plus ten.
+
+So this is returning some value.
+
+So the output of this function stored in x and we printed x.
+
+This is also doing the same thing.
+
+So when you run this this will also give the same output.
+
+So it is not giving correctly.
+
+So lambda a colon a plus ten and print.
+
+Sorry.
+
+Here we need to pass because here X is actually representing a function name.
+
+This is an anonymous function.
+
+So here we have to pass parameter.
+
+So here the way value we have to pass right.
+
+Let's say I pass 100 here.
+
+So now when I run this this will give you 110.
+
+So this is how we can write a lambda function.
+
+So normally this is a normal lambda function.
+
+Suppose I'll provide a few more parameters.
+
+Number of parameters.
+
+Then I can say lambda I'm passing three parameters.
+
+Now a comma b comma c three parameters.
+
+And inside this expression is what.
+
+Again I'm adding three numbers a plus b plus c.
+
+So whatever three parameters I'm passing here I'm adding those three parameters.
+
+And the result.
+
+And this is actually the lambda expression whole thing.
+
+And I'll representing with the name called Excel.
+
+So here x is a lambda function name.
+
+So how to call this function simply say x of three parameters.
+
+It is x accepting.
+
+So I can pass three parameters and it is also returning the output.
+
+So I'll just print that in a variable.
+
+So this is how we can implement a lambda function.
+
+So what we need to understand from this is the lambda function.
+
+We can pass n number of parameters.
+
+But we can put only one single expression one single expression.
+
+So this will actually return.
+
+This entire thing is representing with some variable.
+
+This is actually lambda function name x is a name of the lambda function okay.
+
+So these are few examples.
+
+Simple example.
+
+Just try to understand.
+
+Same thing I'll try to implement in the test.
+
+So here also lambda okay.
+
+I have not completed yet actually.
+
+Okay.
+
+Let me remove this for now.
+
+All right.
+
+Now look at the second example.
+
+So previously we have created this function.
+
+And after that function what we have done.
+
+So we have page dot on.
+
+So in this we have passed this function.
+
+And after that we click on the rest of the things are exactly the same.
+
+Right.
+
+So this is the code we have right now I'll try to replace this with the lambda function.
+
+This is approach two.
+
+Okay.
+
+So instead of writing this normal function I will write the lambda expression here itself okay.
+
+So to write the lambda expression here we have to use one keyword called lambda.
+
+So here I'm using.
+
+Lambda.
+
+And after that what is the parameter we have to pass.
+
+What is the parameter we are passing inside this dialog.
+
+Right.
+
+So same thing we have to pass in Lambda also dialog colon.
+
+And what is the body we have written inside this function dialog not accept same thing we have to write
+
+here.
+
+So in that case you don't need this function.
+
+So single statement we can finish it.
+
+So this is how we can write.
+
+So here we no need to write any variable because we are directly specifying the function.
+
+If you want to store this another variable then variable is needed in further usage.
+
+But here we don't need to do any usage further.
+
+So just written like this Lambda is a keyword, dialog is a parameter.
+
+And whatever parameter we are getting here, that parameter dot accept.
+
+So instead of writing our own user defined function and we can directly convert this into lambda function
+
+and pass that as a parameter inside the page.com.
+
+Okay.
+
+This is the procedure.
+
+So this is the most preferable way most of the times okay.
+
+In their official documentation.
+
+Also the playwright Python official documentation.
+
+Also they have used lambda expression like this okay now it will also do the same thing.
+
+Let me run it once again.
+
+Okay, so we have to run another one, right?
+
+This is our tester dot dialogue.
+
+So we can just look at it after clicking on this.
+
+It is immediately closed the alert window.
+
+Uh, I'll show you once again I'll put some wait time here also.
+
+So before clicking.
+
+Yes.
+
+Now it opens immediately closed.
+
+And after that few seconds, page is also successfully closed.
+
+So this is the procedure how we can handle the dialogue.
+
+So other dialogues also I will show you same approach, so same kind of a lambda expression.
+
+We have to write.
+
+And what is the method we have to use for raising the event page dot on.
+
+And when you have to write this before performing the click action on that button.
+
+And this will able to handle the dialog.
+
+Okay.
+
+This is also simple dialog.
+
+Now let us write another one.
+
+I will also skip this next one.
+
+Let's make another copy prompt dialog.
+
+So what is the prompt dialog.
+
+This is the one.
+
+So confirmation dialog sorry prompt is different confirmation alert or confirmation dialog.
+
+So when you click on this now this time you can see two buttons.
+
+So previously you can see only one button okay so we have used dialog dot accept.
+
+But this time we can see two buttons.
+
+We can close this by using cancel.
+
+Or we can close this by using okay.
+
+So when I close this by okay using okay.
+
+Now you can see you see some message here?
+
+You pressed.
+
+Okay.
+
+This is a validation we can do.
+
+And again, one more time.
+
+I'm closing this by using cancel.
+
+Now I can see you pressed cancel.
+
+So this message we can validate.
+
+So this based on this message we can confirm whether we clicked on okay or cancel.
+
+We use okay or cancel.
+
+But we cannot inspect this elements because this is raised by the browser not from our application okay.
+
+So let's see how we can handle confirmation alert or confirmation dialog.
+
+So this is confirmation dialog.
+
+So I just make another copy of it.
+
+Confirmation dialog.
+
+Same procedure I'm just launching the page same Lambda approach we follow.
+
+So this is the lambda function.
+
+And waiting here and then clicking on the button.
+
+So this time you have to click on some other button confirmation dialog.
+
+Inspect this element and the ID is confirm btn.
+
+Let us change this.
+
+Everything is same, but the only difference is here.
+
+So we are accepting the dialogue.
+
+Means what?
+
+It will close it using okay button.
+
+And we need to verify this message.
+
+Can we verify this message.
+
+Yes.
+
+So how we can verify that.
+
+Just capture this message and this ID is available.
+
+So by using this ID locator we can capture it after clicking on this page, dot locator ID of that message
+
+and how to capture the text from it.
+
+How to capture it.
+
+Dot inner text dot inner text.
+
+This will actually return this right.
+
+So I'm storing into the text.
+
+And then after that I am just printing it.
+
+We can also add a session on that.
+
+So here I just printing output.
+
+Text is what text.
+
+So actually based on this we will confirm whether we are closed.
+
+We have closed using okay or cancel button.
+
+Similarly, if you want to add a session simply you can say expect and whichever element we are locating.
+
+So the same element we have to use because we cannot put a session on the data, you can put a session
+
+only on the element.
+
+And here how we can verify that dot to have text.
+
+So what is the text we are expecting here.
+
+If we are using okay button this is the text we are using.
+
+You pressed okay.
+
+So specify that.
+
+So this is actual validation point.
+
+Everything is same.
+
+And dialog that accept is always close the dialog using okay button.
+
+And if you want to close the dialog using cancel button then you have to use dismiss method.
+
+Instead of accept you have to use dismiss.
+
+Okay I'll show you that.
+
+So let us run the test now.
+
+So I will also put some more time here.
+
+So wait time is not mandatory everywhere.
+
+So because the page is going very faster, I just want to show you how the execution is happening.
+
+Right.
+
+Let's run this once again.
+
+Okay.
+
+Confirmation alert.
+
+Perfect.
+
+Now it is successfully closed.
+
+Now we can just look at this.
+
+You pressed.
+
+Okay.
+
+That means we have closed confirmation alert using okay button.
+
+Now, let us try to change this.
+
+So instead of that I'll put dialog dot dismiss.
+
+So there is a method called dismiss.
+
+Okay.
+
+So this is a method same dialog.
+
+We this time we are using dismiss method okay.
+
+So same thing.
+
+But here what we are exactly expecting instead of you pressed okay.
+
+So this time we will get something different I'm just canceling it.
+
+So this time you can see this miss you pressed cancel and ID is also same, element is same, only message
+
+is different.
+
+So I can put message here okay.
+
+So now this time you pressed cancel.
+
+So we can put like this.
+
+Okay.
+
+So let us run this test now.
+
+Okay.
+
+It opens and as well as closed.
+
+Perfect.
+
+Now you can just look at this.
+
+You press the cancel.
+
+So this is the text we have captured from it.
+
+So this is the procedure.
+
+If you have a confirmation dialog you can close it by using accept or by using dismiss.
+
+So one of the method you can use okay this is the how validation.
+
+If you are using accept this is the output okay.
+
+So this is.
+
+So this is the output.
+
+For okay button.
+
+Okay.
+
+And this is the.
+
+Output for.
+
+Cancel button okay.
+
+So this is one example.
+
+Now let us go to another one.
+
+Prompt alert or prompt dialog.
+
+So here this is one element we can see.
+
+So we can pass some text here.
+
+Let's say I'm passing something called David.
+
+And I say okay now just observe the behavior.
+
+When I say pass some name say okay.
+
+Now you can see whatever name I have passed in the input box.
+
+It is appearing here.
+
+Hello, David, how are you today?
+
+Okay.
+
+Suppose even if you pass some text, if I say cancel user cancel the prompt because you haven't passed
+
+any text and we simply canceled it.
+
+So here.
+
+The thing is we need to pass some text and then we press okay.
+
+And the name also we can verify here.
+
+We can verify this text.
+
+So let us see how we can handle.
+
+So as I said these elements we cannot directly inspect.
+
+So we can directly pass some text to say okay.
+
+And then we can verify the name is present inside the text or not.
+
+Right.
+
+Same procedure Slight difference, I'll tell you.
+
+So just copy this and make another copy and skip the test.
+
+So this is a prompt dialog.
+
+Okay.
+
+So everything is same.
+
+So this I will add it later.
+
+Right now I have launched the page.
+
+And yeah this will be changed now.
+
+I'll remove this wait for some time.
+
+Okay.
+
+So we need to click on the button first.
+
+So let's go and inspect this element prompt alert ID available.
+
+So let's take this ID and change it here.
+
+So here we are actually clicking on the dialog.
+
+Before that we are registering the event.
+
+But this time we have to uh interact with the element.
+
+We have to pass some text.
+
+So how we can pass dialog dot dismiss means by default it will dismiss the dialog so that there is no
+
+difference.
+
+And this time we have to accept it.
+
+So what this will do.
+
+This will close the dialog without interacting with the input box.
+
+There is no value.
+
+So by default, whatever the data we have in this input box that will be taken.
+
+So by default some text is there.
+
+So without disturbing this it will just accept it and then same name.
+
+We will able to see in this text here.
+
+But I just want to pass some text here.
+
+So instead of doing this I'm just passing some my own text.
+
+And then I accept it.
+
+And then I want to check this name is present here or not.
+
+So to pass the text in the input box while accepting the dialog simply you can pass that parameter here.
+
+Single or double quote.
+
+You can just pass it.
+
+The accept method will also take the parameter like this.
+
+Okay, now this will handle the prompt Dialogue by passing this value.
+
+So after exiting then we have to verify it.
+
+So what we need to verify.
+
+So when say John here.
+
+So in the text we should able to expect the John here.
+
+Right.
+
+So if I look at this element this text element there is a demo ID.
+
+Let me go back and grab the element page dot locator dot.
+
+So how to get the text using inner text just for printing purpose.
+
+Text equal to.
+
+And then I'm printing output text is what.
+
+Simple text.
+
+Now if you want to put an assertion simple expect and whatever locator we captured just specify okay.
+
+So we can use to have we have we can use two contains the text to contains text means you can just pass
+
+only partial value.
+
+Just provide the name.
+
+That is enough if you don't want to complete.
+
+If you don't want to validate the complete text.
+
+But if you want to validate the complete text along with the name, then you can directly go to the
+
+to have text.
+
+So demo dot to have text.
+
+And what's the text you are expecting here is when you pass John here okay.
+
+And this is the text.
+
+Exactly.
+
+Or even if you have spaces or anything it won't work.
+
+So and if you want to pass or partial value let's say I want to pass only John I just want to check
+
+the John is present or not.
+
+You can use text contents.
+
+Text contains method okay.
+
+So this is the expectation.
+
+This is a validation.
+
+All right.
+
+So now let us look at this how it.
+
+I'm also printing the output so that it will come from run it.
+
+Okay, I think it is done.
+
+So.
+
+Hello, John.
+
+How are you today?
+
+So we got this output properly and it is trying to validate it first.
+
+Okay okay.
+
+So now we got some output I think we skipped it okay.
+
+So where it is got failed.
+
+Yeah.
+
+So page dot locator.
+
+Yeah we have missed a hash here.
+
+Actually this is the ID right.
+
+So we have to specify hash here also.
+
+We missed it Here also.
+
+We missed it.
+
+Yeah.
+
+So now run it once again.
+
+Yeah.
+
+Now it is done.
+
+So sometimes you may not be able to see the dialog box on the page, but still it is handled.
+
+Now you can see this actual text is printed and the same text we are verifying here.
+
+Okay.
+
+My test is got passed.
+
+Okay.
+
+So this is how we can handle a different type of dialog.
+
+Simple dialog and confirmation dialog and prompt dialog.
+
+So currently these are the three types of dialog supported by playwright.
+
+So windows are different okay.
+
+Window pop ups are different.
+
+So we will see that in the upcoming sessions.
+
+And this is all about only dialogs how we can handle the dialogs now.
+
+So let us move on to another one.
+
+Frames how we can handle the frames, which is also important.
+
+So let me show you what is a frame.
+
+Actually why we need to handle the frame.
+
+So go back to this page.
+
+And here you can see the different input boxes on the different frames.
+
+Actually what is the frame.
+
+Frame is a group of elements.
+
+We can also call it as a form.
+
+So one HTML page is embedded into another HTML page which is basically called as a frame or form.
+
+So if I look at this this is actually yellow box.
+
+You can see right the top yellow box.
+
+This is one specific HTML page.
+
+How we will know that if we inspect this element this is the URL actually.
+
+So I'm just copying this link and open that link in another page.
+
+Now you can see this.
+
+This is actual page.
+
+And this particular page is embedded into another page here Okay.
+
+Similarly, if I look at the frame to the frame, two is also having one URL.
+
+So if I link open this link another page, you can see that this is the actual HTML web page.
+
+And this is again embedded into single page like this.
+
+In one single HTML page there are multiple HTML pages are embedded here.
+
+So this is a frame one.
+
+This is a frame two.
+
+Frame three.
+
+Frame four.
+
+Frame five okay.
+
+Again inside the frame three there is another frame is there.
+
+This is inner frame a frame inside the another frame okay.
+
+So why we need to handle the frames.
+
+Because we cannot interact with the element directly which is inside the frame because this is actually
+
+external page.
+
+Right.
+
+It is not part of the current page.
+
+So if you want to interact with this particular element we need to go to this frame.
+
+First we need to get this entire frame either by specifying URL or by name or by locator.
+
+We have to capture this frame first, and from that particular frame we will able to interact with the
+
+element.
+
+And sometimes a one frame can also have another frame.
+
+Inner eye frames also you can see sometimes.
+
+Okay.
+
+So we'll see how we can handle this.
+
+So why we need to handle this.
+
+Because we cannot interact the elements if they are present inside the frame.
+
+So first we need to get the frame.
+
+And from that particular frame we can go and interact with the elements.
+
+That is a procedure now.
+
+So let us see step by step how we can handle the frames.
+
+I will also give assignment on this topic.
+
+Listen carefully.
+
+So test underscore frames.
+
+Imports are written and therefore test underscore frames.
+
+Test underscore frames.
+
+Sorry.
+
+Page and page.
+
+Very simple, very easy concept.
+
+But in selenium we have a switch to switch to methods.
+
+But here we don't have such type of things.
+
+We can easily handle them directly.
+
+No problem at all.
+
+So first of all let's go to the page.
+
+So this is the page I'm trying to use.
+
+Now before getting the frames one by one, I want to find out how many total number of frames are exist
+
+in this particular page.
+
+How many number of frames are exist in this page?
+
+To get that information, we have a method called page dot frames.
+
+Page dot frames.
+
+So this particular keyword will return the all the frames which are present inside the page.
+
+So I'm storing them in a variable called frame.
+
+So what is this frames.
+
+Actually this is a.
+
+uh.
+
+Still not.
+
+This is a list.
+
+Actual list of frame means what this frames contains are all the frame locators into one frame.
+
+This is actually list.
+
+So if it is a list, we can count how many are there.
+
+Right.
+
+So you can simply say print number off number of frames on a page.
+
+You can print how to get it, how to find number of frames using length not count Len of frames list
+
+function count is a playwright function.
+
+Assertion function count is assertion function.
+
+So here Len Len will return the length of the frames.
+
+Okay, we can simply count it.
+
+Okay, so let us run and see page dot wait for timeout.
+
+Just I'm saying right 5000 milliseconds.
+
+Just I'm running till here I will add a few more things.
+
+Hyphen.
+
+Hyphen.
+
+Header.
+
+Apply.
+
+Okay, then run it so we can find how many number of frames are exist on that particular page.
+
+So after five seconds it will automatically exit.
+
+Now total number of frames are what seven frames are there totally seven frames are there.
+
+Yes.
+
+By using locator also we can count for that what you need to do.
+
+You need to use count for the locator method.
+
+For expected function you have a count actually not here.
+
+So to add that assertion you can do like this.
+
+Expect the frames dot to have count.
+
+Sorry frames dot and do we have to have count Account seven.
+
+Let us see.
+
+Because yea frames is basically list collection which contains all the locators.
+
+Right?
+
+And we don't have count.
+
+Yeah.
+
+Here we have a count actually.
+
+Yeah.
+
+We can use like this.
+
+We'll see.
+
+I think it won't work like this.
+
+Okay.
+
+Let us check once.
+
+Okay.
+
+Yeah.
+
+So now you can see list dot count takes exactly one argument zero is given.
+
+So we cannot use count like this.
+
+So outside can we use frames dot count.
+
+Now here also it is not giving.
+
+So count.
+
+No because frames is a list.
+
+Actually if I say frames this is returning the list of frame frame object multiple frames objects in
+
+the list format.
+
+So here you can use only length.
+
+Okay.
+
+So now let us try this one.
+
+Frames dot two have count seven.
+
+Okay I think this is also not correct.
+
+So we cannot put this.
+
+Here we can pass only one single locator.
+
+But actually frames is what a list of locators.
+
+But expert will accept only one single frame locator.
+
+So that's the reason the validation not possible here.
+
+But we can do a different other type of validations okay.
+
+So this is the first just we counted how many frames are there.
+
+But my intention is I want to interact the elements within the frame okay.
+
+So first let us start with the frame one.
+
+Later I'll show you all other frames one by one.
+
+So in the frame one we have one element here.
+
+Input box.
+
+I want to pass some text inside the input box.
+
+Right.
+
+So if I inspect this element input element and name is available.
+
+Type is also available for this particular input element.
+
+And if I go back and see CSS is also available.
+
+You can see even selector hub is also clearly saying this element is inside the same origin iframes
+
+which to insert iframe to access it.
+
+It is giving some CSS.
+
+Right.
+
+So we can just use this.
+
+I've not switch to any frame, but I'm directly try to interact with element and see what is an error.
+
+You will get page dot locator, page dot locator and just say locator dot fill because it is a input
+
+box.
+
+I'm just using fill.
+
+Say some welcome.
+
+See here.
+
+I have not interacted with frame one.
+
+Actually I didn't get any frame one.
+
+I'm directly interacting with the element here, right?
+
+Let's see what is an error it will throw.
+
+And even it is not able to fill the text in the input box.
+
+Why?
+
+Because which is inside the frame.
+
+So playwright is not able to identify that element because it is inside the frame.
+
+So first we need to identify the frame.
+
+From that particular frame we will go to the element.
+
+So after five seconds it will automatically exit.
+
+It is still trying to interact with the element.
+
+Perfect.
+
+Now it is exited.
+
+See this is an error we got.
+
+This element is not there in the it is there in the inside the frame actually.
+
+So we got an error.
+
+Okay.
+
+So what we need to do now.
+
+So before interacting with this element we need to grab the frame.
+
+Okay.
+
+So to grab the frame we have two options are available.
+
+So we have three options.
+
+Actually three procedures are there to get the specific frame element okay.
+
+So frame is actually uh a specific element is also kind of an element.
+
+But we cannot use a locator method here.
+
+Okay.
+
+If it is a normal web element we can use locator method.
+
+And we can pass CSS directly.
+
+But here it is not a exact locator type okay.
+
+It is a different type of an object.
+
+So we have to use a different method called frame locator.
+
+So not a normal locator we have to use frame locator.
+
+That is page dot.
+
+We have a method called frame locator.
+
+This is the method okay.
+
+Normally use page dot locator.
+
+And then we will pass CSS or ID or whatever.
+
+But especially when you want to get the frame, we use this method frame locator.
+
+Inside this frame locator you can pass CSS or any locator.
+
+So if I go back and inspect the first frame, I'm identifying the first frame.
+
+Actually this is the frame frame tag you can see in the Dom.
+
+And do we have any attribute for this frame only src we have.
+
+Other than this we don't have any attribute right.
+
+So even selector have also given the same.
+
+So by using this CSS we can grab it.
+
+So this is the different guys.
+
+For the normal elements we can use locator method.
+
+But the frame type of element we use frame locator.
+
+And this is the CSS.
+
+So this will actually get the frame get the frame.
+
+And that we can store in another variable called frame I call it as a frame one okay.
+
+Now where is this input box present inside the frame one.
+
+So we have to use this particular frame one instead of page.
+
+We have to use frame one dot locator.
+
+Again chaining process I'm using because this particular element is a part of the frame one.
+
+So we have to get the frame one first.
+
+And from the frame one we extracted the element.
+
+This is the procedure okay.
+
+There is another method.
+
+We have to get the frame.
+
+This is the first approach.
+
+Another method is frame one equal to again page dot page dot.
+
+We have a method called frame just a frame.
+
+And inside this frame we can simply pass the URL of the frame.
+
+We have to pass one parameter called url equal to.
+
+In singular double quotations.
+
+We need to pass URL of the frame.
+
+For every frame there will be a URL.
+
+And if I look at this particular frame, uh, what is the URL of this frame?
+
+Actually this is the URL of the frame.
+
+You can see document http ui vision demo.
+
+Right?
+
+Right.
+
+Or else you can also get this frame underscore one dot HTML.
+
+Actually this is the full URL.
+
+This is a partial one.
+
+So this is the URL of the first frame.
+
+I'm just copying the link address.
+
+Go back and specify.
+
+So this is another procedure.
+
+This is also another way of get the frame.
+
+Get the frame by using URL.
+
+We can get the frame.
+
+So then frame one dot locator and fill.
+
+This is another option we have first option option one.
+
+And this is option two.
+
+And there is one more option frame one equal to here again same page dot frame.
+
+And here just specify the name of the frame.
+
+Name of the frame.
+
+And do we have any name for this frame here?
+
+Name.
+
+Name is an attribute just like an ID.
+
+Do we have a name attribute for this first frame?
+
+No, we don't have.
+
+If you have a name available so that you can directly specify here.
+
+So name of the frame you have to specify.
+
+But currently we don't have.
+
+So we cannot use this.
+
+So this is option three.
+
+So this is also get the frame.
+
+Using name.
+
+So here get the frame using URL of the frame here.
+
+Get the frame using CSS okay.
+
+So the third one we cannot use it here.
+
+Now we cannot use here since we do not have name for the frame one.
+
+Just commenting this, okay, just your understanding I'm giving this information and sometimes if you
+
+find name for the frame you can still use this name of the frame.
+
+Okay.
+
+So I just put this as a first low priority so we can use any one of them.
+
+So apart from these two we can use any one of them.
+
+So let me use this one right now.
+
+Let us try to execute and see whether it's filling the text or not.
+
+Also I'll try to add the validation immediately.
+
+So after passing the value.
+
+So in the input box I just want to verify the welcome messages typed or not here.
+
+So how we can verify using expert expect right.
+
+So what is the locator here.
+
+Okay.
+
+So what I will do is uh I will apply this function later.
+
+I will store that in a variable called input box.
+
+So whenever you want to do multiple activities, better to store it okay.
+
+So from the frame one I'm getting the input box I'm storing into a variable called input box.
+
+Now this input box dot fill I'm filling the text in the input box here I'm passing some text.
+
+Now in the expect also I'm using the same input box.
+
+Yeah.
+
+Now how we can verify the text inside the input box.
+
+How we how we can verify.
+
+Here verification.
+
+We already fill the value here.
+
+I'm not asking about the extraction.
+
+If you want again extract it.
+
+You have to use input value method.
+
+But here I want to verify that to have value dot to have a value.
+
+And what is the value we have passed same value.
+
+We can just pass it here okay.
+
+This is a assertion.
+
+So what we have done here we grab the frame and then from the frame we grab the element which is basically
+
+input box.
+
+And in the input box we fill the text.
+
+And after that I can expect this input box contains the same text whatever I have passed here.
+
+Okay.
+
+Let's run it now.
+
+Sometimes this page is very slow.
+
+So it is get failed.
+
+Let me check once again.
+
+Okay.
+
+Opening.
+
+Perfectly fine.
+
+Let me run once again.
+
+Yeah.
+
+So now it is open.
+
+Now you can see.
+
+Yeah.
+
+The text is got entered in the first input box in the first frame.
+
+And also validation is passed.
+
+Okay.
+
+So this is direct frame element.
+
+We just grab only one frame and we can interact with the element.
+
+Same thing you can repeat for frame two, frame three, frame four, frame three and frame five.
+
+All other frames are same exactly the same thing.
+
+You can repeat.
+
+First we need to grab the frame, grab the element from the frame and input the text.
+
+So now the major thing is nested frame.
+
+Suppose if I look at the frame three we have another frame here.
+
+So this is another frame.
+
+And inside this frame there are multiple elements.
+
+You can see there is radio buttons.
+
+Are there checkboxes Are there some drop down also here right.
+
+There are multiple elements are there.
+
+This is actually frame three contains a another frame.
+
+Even frame five is also having another frame.
+
+So in the frame five there is an input element.
+
+And there is one link also available here.
+
+So when you click on this link within the frame five it is opening another page.
+
+See this.
+
+This is another page which is opened actually.
+
+So there are multiple things are there.
+
+So let us see how to handle frame three.
+
+Inner frame.
+
+So frame three inside this there is another frame I try to interact with this element.
+
+I just want to select one checkbox one radio button.
+
+Then I want to select something from this dropdown and click on the next.
+
+And there are some more fields are there.
+
+Okay.
+
+So if I look at the Dom inspect this Dom and the Dom will be like this.
+
+So Frameset is a main tag.
+
+All the frames are embedded into one single tag called as a frameset.
+
+Now, if I expand the Frameset, you can see this is the one frame.
+
+And again another thing there is another frameset, another frame and expanded.
+
+This is the first frame and this is the fifth frame.
+
+And again inside the frameset we have a second and third two.
+
+Three are part of another frameset.
+
+So this is the doc Dom actually.
+
+So this is the fourth frame.
+
+Here it is started.
+
+And if I look at the frame five open this frame five.
+
+So currently this document right.
+
+If I inspect expand this another HTML.
+
+Here you can see body.
+
+Here you can see form.
+
+So you can see as soon as uh this is the external page.
+
+Right.
+
+So these elements won't be displayed in the current Dom.
+
+The whole frame has a one single element that is shown in the Dom here.
+
+But internally whatever elements are there inside this which we cannot see on the Dom here.
+
+And if you want to see these elements, for example here, there are some checkboxes right here you
+
+can see some checkboxes radio buttons.
+
+If you want to see these elements locators in the Dom, then what we should do is we need to first go
+
+to frame three okay.
+
+Where it is here it is okay.
+
+This is the frame three.
+
+Inside the frame three this is the actual link of the frame three right.
+
+So you need to copy this copy this link address.
+
+Go to the frame three.
+
+So here you can see this actual total page.
+
+Inside this there is another page.
+
+Now this page elements I want to see again.
+
+Right click on the frame three inspect.
+
+And here you can see the complete URL of the iframe.
+
+This is inner frame actually.
+
+And get this URL.
+
+Copy this link and open another tab.
+
+And here you can see this element.
+
+This is the actual page which is embedded into another frame right.
+
+So now if I inspect this you can inspect these elements.
+
+Now if I look at this radio button you can look at this.
+
+This is the radio button actually.
+
+So which is there in the div tag.
+
+Similarly all other elements also you can look at this.
+
+So you don't see input like every time okay.
+
+So by using label we can interact with this element.
+
+Labels are there even the dropdown.
+
+Also you can inspect the dropdown.
+
+This is again bootstrap dropdown.
+
+So dynamically these elements will be displayed.
+
+Okay.
+
+So this is how we can see the Dom.
+
+So all pages Doms we get a Dom cannot see in one single Dom.
+
+Yeah.
+
+So there is a slight difference between frame and iframe actually.
+
+So frame is nothing.
+
+But this is the developer has got created this frame.
+
+And these are all part of the frame set which is contains a group of elements.
+
+iFrame is nothing.
+
+But this is also a kind of a frame, but this is come from the Google form.
+
+Actually, if I look at this is the form which is come from the Google.
+
+This is called as a form and frame and form.
+
+So frame is nothing.
+
+But this is the one.
+
+So you can see everything, every tag inside the Dom here.
+
+But if I look at iframe in iframe the iframe elements you cannot see in the Dom directly if if it is
+
+embedded, but if it is not embedded, if you directly open iframe then you can see these elements in
+
+the Dom.
+
+But if embedded this iframe inside this page here in this Dom you cannot see the elements.
+
+That is the difference.
+
+But the frame elements you can see.
+
+Suppose this is the input box.
+
+I can see this element Dom here.
+
+So even though this frame two input box part of the frame two you can inspect this element happily you
+
+can see input element.
+
+But if you want to inspect this particular radio button or checkboxes or label you cannot see that here.
+
+You can see this here.
+
+I'm a I'm a human.
+
+It is just displaying this.
+
+But we cannot directly go here because this is the external iframe actually external iframe embedded
+
+into this current frame.
+
+So frame three is actual frame.
+
+Inside this iframe is embedded.
+
+But in the previous technologies normally we call them as a window based applications.
+
+We call them as frames.
+
+But internet based or web based applications we call as a iframes.
+
+Especially I is representing the inner frame iframe okay, that's the only difference.
+
+So if you look at the frame tag name as a frame or iframe, you have to deal in a similar way, no difference
+
+at the time of dealing the frames you can look at sometime iframe, or sometimes you can see only frame
+
+tag, but the handling of iframe and frame are exactly same.
+
+Okay, fine.
+
+So now let us try to interact with the inner iframe.
+
+So this is important thing.
+
+Challenging thing.
+
+And where exactly this inner eye frame present inside the frame three.
+
+So which frame you have to grab?
+
+Now you have to grab the eye frame three.
+
+Frame three.
+
+We have to grab first.
+
+Once we grab frame three then we can grab the eye frame which is the part of frame three.
+
+Right.
+
+So uh, I will create.
+
+I can create another example.
+
+So test underscore inner frames.
+
+Sorry the name is not correct.
+
+Test underscore inner frames.
+
+Okay.
+
+So I just copy the same thing.
+
+Inner underscore frames here I'm dealing with the frame three okay.
+
+So I just remove all these things?
+
+I launch the page directly.
+
+I'm dealing with the frame three.
+
+So first we need to grab the frame three.
+
+So let me remove all these things.
+
+So inside the frame three we have a inner frame actually.
+
+Right.
+
+So let's grab the frame three.
+
+So how to grab it.
+
+Here it is.
+
+So inspect the frame three.
+
+And uh you can look at this.
+
+So this is actually frame three.
+
+So by using src or by using URL whichever way you want to capture.
+
+So this time let us try to use locator.
+
+This is the one.
+
+So page dot.
+
+Okay.
+
+So to get the frame we have to use either frame locator or frame.
+
+If I use frame you have to provide the URL equal to URL of the frame.
+
+But if you want to use frame locator you need to provide the CSS.
+
+So this will return the frame actually third frame.
+
+So I put double quotes and I'm storing into frame three.
+
+So what this will do it will grab the frame three.
+
+Okay.
+
+Now we got a frame three.
+
+Now from the frame three I want to get I want to fill the text first in the frame three we have some
+
+input box right.
+
+Let's grab that element.
+
+So this is the input element.
+
+And this is a CSS for that input element which is present inside the frame three.
+
+All right.
+
+Right.
+
+Let me run it.
+
+How to grab the element from the frame three frame three dot locator.
+
+And this is our locator.
+
+And you can directly fill the text right dot.
+
+Fill it.
+
+And I'm passing some text.
+
+Welcome.
+
+So I grabbed the frame three first from the frame three I grabbed the input box and then filling the
+
+text.
+
+Get the input box from frame three and provide the text.
+
+Okay, basic thing I have done.
+
+So I just get the frame three and interacted with the input element.
+
+Now inner frame.
+
+So before interacting with the inner frame, we can also count how many inner frames are there in the
+
+main frame.
+
+So sometimes here you can see only one inner frame.
+
+Sometimes you may have multiple frames.
+
+Multiple inner frames also possible.
+
+Or we can say child frames.
+
+One main frame contains a multiple child frames.
+
+So currently we have only one frame.
+
+But you may have multiple frames also sometimes so you can count them.
+
+So to count the number of frames from the main frame.
+
+So what is the main frame here.
+
+Frame three is a main frame.
+
+So frame three dot.
+
+There is a method called child frames.
+
+Child underscore frames.
+
+So this will actually give the all child frames that I can store in the child underscore frames.
+
+And again how we can count this is basically again list list collection.
+
+So we can happily print this print number of child frames inside the inside the frame three.
+
+Len of child frames.
+
+Okay.
+
+So this is how we can just get the number of child frames.
+
+Okay.
+
+So let us see how many number of frames are there for now.
+
+So I can say go to inner frames parsing hyphen hyphen headed apply and then close.
+
+Let's run this now.
+
+So text is got entered.
+
+Now let's see what is an error.
+
+We will get changed.
+
+Three uh frame three dot changed underscore frames.
+
+It is not identifying child underscore frame three dot child underscore frames okay here it is giving
+
+an error actually just a moment.
+
+We use frame locator.
+
+Okay.
+
+This is filling the text.
+
+But it is not able to get the child frames frame three dot.
+
+So it should populate here actually.
+
+Okay.
+
+It is not populating actually it should give okay.
+
+We'll do one thing.
+
+So instead of this one frame locator we will try to use another approach.
+
+We'll see that.
+
+So instead of this, I'm just passing the URL okay.
+
+Because certain methods are not available.
+
+So I'm trying to grab the frame three using URL.
+
+So go to the Dom and this is the frame three.
+
+Actually the URL is.
+
+This is a one frame three underscore HTML copy link address and pass this.
+
+This is also exactly the same okay so page dot install frame locator.
+
+We just use only frame.
+
+Right.
+
+Frame three dot.
+
+Yeah.
+
+Now we are getting frames.
+
+So better to try to use this one guys every time because certain methods are not coming.
+
+When I use frame locator it is just getting a specific frame.
+
+But it is.
+
+This is still valid.
+
+But if you want to find child frames right especially then better to go with this one.
+
+So now I got the child frames and see how many child frames are present inside this.
+
+Okay, now text is successfully entered.
+
+Now it is just finding out the number of frames.
+
+So how many are there?
+
+Just only one frame.
+
+There is only one frame.
+
+So Len function count will start from one itself.
+
+Okay.
+
+But if you want to extract the value from the list index, start from zero.
+
+Right?
+
+When I use Len, this method will find the number of elements from the list from one itself one, two,
+
+three, four.
+
+It will count, but if you want extract the content or data from the list collection, we have to pass
+
+index from zero.
+
+So from the child frames currently we have only one frame.
+
+But again this is the returning the list collection actually.
+
+Right.
+
+So from this we have to extract the frame from the list.
+
+We have to extract the frame whichever currently available in zero position.
+
+Right.
+
+So how to extract it?
+
+How to extract the particular frame.
+
+Child frames of 00D.
+
+So you can interact with the elements now.
+
+So this is actually representing the inner frame okay.
+
+So or else you can put another variable.
+
+So I can say this is inner frame right.
+
+So zero is inner frame.
+
+So now you take this element.
+
+So inner frame dot you can interact with whichever element you want.
+
+So here there are multiple elements are there.
+
+Now I want to interact with one of the radiobutton.
+
+So this is the radio button I'm in human.
+
+So I want to grab this element so we can use this label.
+
+Because we don't have any input element for this.
+
+By using this label I can grab this element.
+
+So I can use playwright locator here better.
+
+So inner frame dot not only the locator method you can also use playwright methods.
+
+In the playwright method.
+
+We have a get by label method.
+
+Right.
+
+So I'm trying to use because there's a label actually.
+
+So I'm just passing this label.
+
+So from the inner frame getting this radio button and what I should do on this, we need to check it.
+
+Right.
+
+So dot check it again if you want to add validation.
+
+Better to store in another variable.
+
+So this is a radio button.
+
+Now I want to this radio button actually right.
+
+We want to check it.
+
+How to check it.
+
+You can use either click method or you can use a check method.
+
+Both are allowed.
+
+And after checking you can verify whether it is checked or not.
+
+How we can verify again expect of this particular same radio button.
+
+Dot.
+
+Yeah.
+
+What is the method to be checked?
+
+This should be verified right.
+
+So this is the validation for Radio button.
+
+Similarly, you can also interact with other element checkboxes.
+
+Drop down and after drop down again, you can click on the next button, and after that you can see
+
+some text boxes.
+
+You can interact with this element.
+
+Then you can do submit.
+
+So all elements you can directly interact by using this inner frame inner frame dot locators you can
+
+use locator also.
+
+So I'm just giving only one element.
+
+You can try rest of them.
+
+So I'm just running it now.
+
+Now you can just observe here.
+
+Now you can see I am human.
+
+The radio button is successfully selected.
+
+And my validation is also passed.
+
+So this is how suppose if I have a multiple channel frame.
+
+So this is a zero frame.
+
+Currently we have.
+
+If you want to interact with some other frame then you can access by using index 0123 like this okay
+
+so this is how we can work with the frames and inner frames.
+
+So based on that I will give one assignment you guys can try in the same frame web page.
+
+So I will provide the solution later.
+
+So you need to handle all the frames first.
+
+Go to the first frame.
+
+Enter the text.
+
+So I already shown you that.
+
+And after that go to the second frame.
+
+Enter the text and after that go to the third frame.
+
+Enter the text and fill all the details.
+
+Just enter all the details in the form.
+
+Select one of the checkbox radio buttons, one of the checkbox or multiple checkboxes.
+
+Then select option from this.
+
+Drop down like this and then click on the next button and then provide some input here short text,
+
+long text.
+
+And after that click on the submit.
+
+So after completion of this in the frame three and then go to the frame five.
+
+In the frame five enter the text.
+
+So after entering the text in the frame file then click on this link.
+
+This link is also part of the frame file.
+
+Okay, so once you click on the link it will open another page.
+
+So in this page you need to check this logo presence or not.
+
+This is not the frame.
+
+Actually this is also part of the frame five itself.
+
+Okay.
+
+Frame five itself.
+
+This is the link available.
+
+So once we get this frame then you need to check this logo.
+
+Present or not visible or not.
+
+So this is your assignment.
+
+Frame one frame to frame three.
+
+Even frame four.
+
+Also you can pass the text and then frame five is important.
+
+Three and five is important.
+
+Okay.
+
+So you try this as an assignment.
+
+And the rest of the things we will discuss in the tomorrow's class.
+
+I will provide the solution for this entire frame.
+
+And later you can explore it.
+
+Okay.
+
+So that's all for today's class.
+
+We'll stop it here.
+
+We will continue tomorrow.

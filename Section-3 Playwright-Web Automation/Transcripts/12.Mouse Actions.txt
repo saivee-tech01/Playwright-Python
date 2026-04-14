@@ -1,0 +1,961 @@
+So today we'll see how we can automate mouse actions or mouse events in playwright.
+
+So there are special methods are provided by playwright.
+
+So we'll try to use them to perform the mouse actions.
+
+So normally what are the different type of mouse actions we do on the normal way.
+
+So like we can say normal click double click right click drag and drop right.
+
+So these are the common options or operations we do uh using mouse keys.
+
+Right.
+
+So we can also automate them uh in playwright.
+
+So we'll see what are the different methods are provided by playwright.
+
+Even selenium is also supported mouse actions.
+
+Uh there we we can do using actions class and they provided different methods.
+
+Similarly playwright is also provided certain number of methods.
+
+And by using those methods we can still automate mouse actions.
+
+Okay, today we will see how we can automate different type of mouse actions.
+
+Okay, so for that I just open my PyCharm and go and create new directory today day 29th and creating
+
+new Python file.
+
+I'll name it as a test underscore mouse actions.
+
+Okay so inside this first of all we'll start with the so normal click we can do using click method itself.
+
+So for the normal click we don't need to go with mouse action.
+
+Especially for double click and right click we need to automate this especially.
+
+So the first method I'm going to write def test underscore and even mouse over.
+
+Also we do sometimes right.
+
+Whenever you put mouse cursor on the particular element there's a mouse over action okay.
+
+So let me show you that.
+
+First let's go to this page.
+
+And whenever you place your mouse on this particular element there are certain functionality will be
+
+enabled.
+
+Well, look at this.
+
+There is a mouse over and there is a button called Point Me.
+
+So when you place my cursor or mouse over on this element, you can see there are two options are there.
+
+So to get these options mobile or laptops.
+
+First of all we need to mouse over on this particular element.
+
+This is called mouse over action.
+
+So let's see how we can do.
+
+And also we can do right click action double click action and drag and drop.
+
+We'll see multi one by one.
+
+First let us start with mouse over action test underscore mouse underscore hover and page picture.
+
+And first let go to page page dot go to.
+
+And.
+
+Launch this URL and then.
+
+So first of all on whichever element we want to mouse over we need to grab that element.
+
+So if I inspect this element and there is a button class and there is a text called Point Me.
+
+And these are class actually.
+
+Right.
+
+So can use this class to locate this element.
+
+And when I use class we should use dot dot class.
+
+And now it is pointing to the element.
+
+Now get that element page dot locator.
+
+This is actually a button right.
+
+So on this element we want to mouse over.
+
+So this is the first button.
+
+So what I can do is I can grab this element.
+
+So not only this.
+
+So what I'm going to do is just go back here and after mouse over here you can see two options here
+
+mobiles and laptops.
+
+And after that I want to mouse over on this laptops.
+
+I want to mouse over on this laptops.
+
+And then I can perform the click action on this.
+
+Okay.
+
+But there is no functionality for click here.
+
+But actually we can do multiple mouse over actions first.
+
+We can mouse over on this point button, then mouse over on this laptops.
+
+So let us capture the point.
+
+To me this is the element and I call it as a point me button.
+
+And first of all, we need to mouse over on this element.
+
+So take this element dot hover.
+
+This is the direct method available.
+
+So this will mouse over on this element.
+
+And after that after mouse over on this element it will populate few more options right.
+
+Mobiles and laptops.
+
+So now I want to grab uh one of these option to grab this one of the option.
+
+So what we can do uh, let us inspect this element first of all.
+
+And you can see this inside the div tag there is a mobiles.
+
+And there are two elements are there.
+
+So for these two elements this is a parent element class drop down iPhone content.
+
+So let us use this dot.
+
+Now one element is matching.
+
+This is actual parent element.
+
+Now from that parent element I want to capture the child elements.
+
+So if I just specify only anchor tag a, it is pointing to elements I it is pointing to elements.
+
+Now I want to capture the first element or second element how we can capture them.
+
+So one way is we can use this in the locator directly and use nth nth option is there.
+
+Right.
+
+So one other one way is like this.
+
+Let me show you this.
+
+So first of all page dot locator.
+
+And right this locator this is the one.
+
+This is giving the two elements for us.
+
+So two elements and specify this.
+
+This is the CSS and dot.
+
+You can say nth of index will start from zero.
+
+So I say one.
+
+So this will return the first element and sorry zero return the first element.
+
+When I say one, return the second element.
+
+So the first element is uh mobile second element is laptop.
+
+So this is the one approach we have so we can still use this approach.
+
+Another approach is even in the CSS also we can pass the index because these are the two shades of the
+
+parent element.
+
+So to grab the child elements from the parent we simply say tag name.
+
+Here it is returning two child elements.
+
+But which child element do you want?
+
+Second child element I want so you can add index like this colon length hyphen child and hyphen child
+
+of two.
+
+Or in hyphen child of one means the first element will be matching.
+
+Second element will be matching like this.
+
+So I'm getting second element.
+
+So I just say two here one and two.
+
+We should use in the child method in CSS.
+
+So this is another way in CSS we can use.
+
+So let's use this time like this.
+
+So in this case you don't need to use end again okay.
+
+So these are the two approaches which we have.
+
+So this will actually returns what the second element.
+
+After pointing me this option the laptops will be return.
+
+That's the one element I can call it as a laptops.
+
+This is an element locator.
+
+Now again I want to mouse over on this take this laptops dot hover.
+
+And after that I'll try to wait for some time.
+
+Page dot wait for timeout five seconds okay so mouse actions is just for navigation okay.
+
+So we know we don't put assertions on them.
+
+So through mouse actions what we will do we will just navigate like right click is one action.
+
+Double click is one action.
+
+So that we cannot validate right.
+
+When you right click you will see some options.
+
+When you double click you can see some uh reflection on this.
+
+Once you double click, some data will be provided.
+
+Or when you double click, some action will be performed.
+
+That action you can assert.
+
+But the action like double click, right click, drag and drop these you cannot expect.
+
+We cannot put assertions on the events, but after completion of event we can put some assertion.
+
+Okay, so this is mouseover action.
+
+So let us run it see right click.
+
+And here I'm passing header headed mode apply okay.
+
+Yes.
+
+Point me okay.
+
+So now I can see it is mouseover on.
+
+Point me then after that mouseover on laptops.
+
+So as of now there is no functionality associated with this laptop link.
+
+So it is just mouse over on the element.
+
+So this is a direct method available guys.
+
+So where this method is available, once we get a locator on top of locator this over method is available.
+
+This hover method is available on top of locator not from the page.
+
+Okay.
+
+Now so similarly let us see one more right click.
+
+So this is mouse over I skip this for now.
+
+I say pi tester dot marker dot skip.
+
+Now let us go to the next one.
+
+So in this I'm going to show you how we can perform the right click action test mouse right click okay.
+
+Now this time I'm going to show you another page and go to this page.
+
+So here the right click functionality associated with this element right click me.
+
+So if you do normal click nothing is happened.
+
+But when you do right click here you will see a few more options here okay.
+
+You can see few more options.
+
+So here again once you right click means event is not completed, then you can select one of the option.
+
+You can just click on edit, cut, copy paste.
+
+So here it will show some pop up.
+
+Or this is the dialog.
+
+You can close it.
+
+And further activities you can continue as usual.
+
+But to get these options we need to perform the right click on this button.
+
+So to perform the right click we have a direct method available.
+
+Let me show you that.
+
+Go back and try to modify this code.
+
+Same code.
+
+So instead of this page I'm just launching another page.
+
+Remove this part now.
+
+So on whichever element we want to do right click you can just inspect this element.
+
+So when you try to inspect on right click because this button is associated with the right click functionality.
+
+You cannot right click and inspect.
+
+So if you want to see the this element in the Dom, you can just press F12 function key from your keyboard.
+
+So the Dom will automatically opens.
+
+Now take this Pi or Inspector and then show this element.
+
+Now you can see this element.
+
+So this is the actual element we want to grab it and span is the tag.
+
+These are there and class is also available.
+
+So by using these two we can get the CSS.
+
+Go to selector.
+
+It is already given here.
+
+This is our CSS for that element.
+
+So let me take this.
+
+And also if you look at this context hyphen menu hyphen one.
+
+So after that there is a space actually.
+
+So this part is optional.
+
+We don't need to specify that.
+
+So even just a specified till here that still works.
+
+One element is matching.
+
+So use this element.
+
+Use this locator and grab that element page dot locator and grab this element first.
+
+And then we will perform the right click also.
+
+So this is the button element.
+
+On this we need to perform the right click action.
+
+So to perform the right click action we use a normal click only.
+
+But here, if you look at the options in the click method, uh, here there is a option called uh right
+
+left, the same method we are going to use for right and left.
+
+And every you can see this left middle and right.
+
+So this is a button option is there.
+
+So this actual parameter.
+
+So button if you look at the button here left middle right.
+
+So three options are available here.
+
+And some mouse are having middle button also.
+
+Right.
+
+So if you want to click it you can use left right and middle.
+
+So by default right is there.
+
+So when I use just click method by default right click sorry.
+
+Uh left will be there.
+
+But if you want to perform the right click then you have to provide that option let's say button equal
+
+to.
+
+So by default is left we no need to provide that.
+
+But we need to right click.
+
+So we just provide this option right click.
+
+So on whichever button we want to perform right click pass this button dot click and specify this option
+
+button equal to right.
+
+This will perform the right click action.
+
+That's it.
+
+Let me run this again.
+
+Yes.
+
+Now you can see as soon as you open the page it right click on that button.
+
+And after five minutes it will be closing.
+
+So after that, if you want to continue further you can again not perform normal.
+
+Click on this one of the element and then you will see some another box or dialog.
+
+And you can close this.
+
+Nothing will happen.
+
+Okay this is simple way we can do right click action.
+
+So normal click only.
+
+But if I don't provide any parameter it will perform the left click.
+
+That's the default.
+
+But if you want to pass a right here then it will perform the right click action.
+
+Okay.
+
+So this will perform right click action.
+
+So what are the options we can provide right left or middle.
+
+So most of the times we never use middle and right.
+
+Left is a default.
+
+So if you want to do right click just use only right option here okay.
+
+This is mouse right click.
+
+Now let us see another one.
+
+Double click how we can perform the double click action.
+
+So let us copy the first one.
+
+And creating another test method test mouse double click again I'm going to same page.
+
+So I'll show you the functionality double click functionality.
+
+And here and if you scroll down.
+
+So here there is a double click.
+
+There are two input boxes are there.
+
+There are two input boxes.
+
+The first input box there is a default text.
+
+So by default some text is there.
+
+Hello world.
+
+So when you double click on this button copy text.
+
+If I do normal click, nothing has happened.
+
+But when you double click the same text, whatever we provided in the first input box there is a default
+
+text is copied into second box.
+
+And this we can validate.
+
+The same text is got copied in the second field or not.
+
+We need to validate just a double click and same text is copied.
+
+So this event will be done only by doing double click action on this button okay.
+
+Right.
+
+So let's see how we can automate.
+
+So on whichever button you want to perform double click you need to get this element.
+
+So inspect this element.
+
+First of all remove this part.
+
+Right click inspect.
+
+And this is the button element.
+
+And what are the attributes are there.
+
+So this is not constant attribute.
+
+We go back and see CSS.
+
+This is the attribute which is given button is a tag name.
+
+Uh, on double click.
+
+This is a attribute.
+
+And when you this is some function is associated with this attribute.
+
+Okay.
+
+Now this is pointing to this particular element.
+
+Get this page dot locator.
+
+This is a button on which we need to perform the double click.
+
+So I call it as a button copy.
+
+Now we want to perform the double click action in this element.
+
+So to perform the double click simply use one method dot.
+
+Double click okay double click.
+
+This will perform the double click action.
+
+Performs double click action.
+
+Double click mouse action okay.
+
+So after double clicking what will happen here, the same text will be copied into the second element.
+
+Second input box so that we need to validate.
+
+So to validate we need to grab the second box element first of all.
+
+So this is a field two we need to capture first.
+
+And this is ID which is available for the field two which is input box two.
+
+From that we need to grab the text.
+
+So after double clicking I'm just grabbing the text and I'll verify something.
+
+So page dot locator and store that field in a variable I call it as a field two.
+
+And now I want to verify the text in this field two.
+
+Can we verify the text value.
+
+We can verify right.
+
+Because this is the locator only.
+
+So from the field two field is a locator field two dot to have a value to have value.
+
+So what is the value we're expecting here is this is a one.
+
+And specify that value.
+
+That's it.
+
+So simple validation.
+
+So after double click action is successfully done we can verify this.
+
+This is how we can do simple mouse double click action.
+
+Let me run it again.
+
+Okay.
+
+Now it is successfully done.
+
+Double click action.
+
+And same text is got copied into the second box.
+
+And now my assertion is got passed.
+
+So this is simple.
+
+Double click.
+
+And if it is a right click then we can use directly click method and just pass parameter button equal
+
+to right.
+
+But here we need to use double click okay.
+
+So next to final one drag and drop.
+
+Sometimes we can do drag and drop.
+
+So let's see how we can do the drag and drop.
+
+Okay, now, I copied the same test here.
+
+So test mouse drag.
+
+And this is also very easy.
+
+So when you do drag and drop we need to get the source element and target element.
+
+So which element from where to where we need to drag and drop.
+
+And there are two approaches are there to perform the drag and drop.
+
+So I'll show you both approaches.
+
+You can use any one of them.
+
+And we have already used a hover method mouse over method.
+
+Right.
+
+That is one approach.
+
+By using hover method we can do.
+
+And there is another method drag too which is direct method which we can use.
+
+Okay.
+
+So let's see how we can do drag and drop.
+
+So here there is a two boxes.
+
+This is a source and this is a target.
+
+So we can simply do like this.
+
+So to perform drag and drop, we need to know the source element and then target element.
+
+Then we can simply do the drag and drop.
+
+Okay.
+
+So let's see how we can do this.
+
+Drag and drop.
+
+I launch the page and then what is the source element.
+
+This is the one inspect this particular box.
+
+And if I look at here there is ID available draggable.
+
+Let me use that ID and grab the source element I call it as a source page dot locator.
+
+And this is ID.
+
+So we should use hash.
+
+So this is our source element.
+
+Similarly we need to also capture the target element.
+
+And second box is a target element.
+
+Take the second box ID is droppable and page dot locator drag Droppable.
+
+This is a target element.
+
+So now once you get the source element and target element, we can easily drag and drop and first approach.
+
+So most of the times this is not preferable because we need to write multiple statements.
+
+So this we can do which we can call it as a manual drag using hover method.
+
+Okay.
+
+So let me show you this.
+
+So normally uh if you want to do drag and drop how we will do it.
+
+First we will mouse over on that source element.
+
+Okay.
+
+There's a first action mouse over.
+
+And after that what you will do, you will click on the mouse button.
+
+And after that what you will do again you will mouse over on the second box.
+
+And then what you will do, you will release the mouse or you will up your mouse.
+
+Then drag and drop is over.
+
+So four steps here.
+
+Let me tell you once again.
+
+So first step we need to mouse over on the first box.
+
+We need to mouse over on the first box.
+
+Second step we need to click on the mouse.
+
+That means we need to make it down.
+
+And now the third option is what third action is.
+
+We need to mouse over on the second box.
+
+And after that fourth option is release the mouse or up the mouse.
+
+So for action we need to do sequentially one after another.
+
+So we already have source and target element right.
+
+So where we need to do mouse over first source element.
+
+So source dot over.
+
+So this will mouse over.
+
+After that what you will do you need to after as soon as you mouse over on the source element you need
+
+to just click on the mouse.
+
+Or we need to make mouse down like this.
+
+And then again mouse over and then mouse up.
+
+So we need to do mouse down.
+
+How to do mouse down using one method available called page dot mouse dot dot space dot mouse dot down.
+
+So this will make our mouse down.
+
+After that again we need to okay.
+
+So here we just mouse over on the box.
+
+Step number one.
+
+We just mouse over on the box.
+
+Step number one.
+
+And step number two is what we need to down the mouse.
+
+That is also done.
+
+Now the third step is what we need to hover on the target element.
+
+Then how to overrun the target element.
+
+We already captured the target element.
+
+So target dot again over.
+
+And after that we need to make our mouse up.
+
+So to make mouse up we can say page dot mouse dot up.
+
+That's it.
+
+So these are the only four steps.
+
+So these four steps will perform the drag and drop.
+
+But this is not recommended because we have to use multiple methods with single step.
+
+Also we can do okay.
+
+So let me run this first of all and show you.
+
+This is drag and drop.
+
+Okay.
+
+Now you can look at this.
+
+Both the boxes.
+
+Okay.
+
+Now it is just sometimes the event you won't be able to see it on the page, but sometimes you can see
+
+this.
+
+You will see the another approach.
+
+This is not recommended most of the times.
+
+Let me comment this.
+
+Now there is a direct approach through which we can do it.
+
+Approach two.
+
+So we have a method called drag underscore two.
+
+Using this method we can directly do that if we just know the source element and target element.
+
+That's it.
+
+The source element.
+
+Dot the drag to.
+
+This is a method.
+
+And inside this we need to specify the target element.
+
+So this source element we are dragging to target element.
+
+So this particular step will perform the drag and drop.
+
+So straight forward let me run it again once again.
+
+So this is a simple method we mostly prefer.
+
+Okay.
+
+Now it is doing it.
+
+But you are not able to see the event properly on the web page.
+
+You guys can try this because sometimes your mouse is not holding.
+
+Okay, so just try this once again.
+
+I'm running one more time.
+
+Drag and drop.
+
+That's it.
+
+Let me run it once again.
+
+It is done actually.
+
+So you can see when I move my cursor mouse cursor it is holding that object.
+
+So this is the UI issue actually.
+
+But if you're trying any other website it will work perfectly fine.
+
+I'm just terminated my process so it is failed.
+
+So either you can go with this one or this one, but the second one is most preferable approach.
+
+Okay.
+
+Source dot drag two.
+
+This is the drag and drop.
+
+So these are the major major of uh most of the times we do these operations mouseover right click double
+
+click and then drag and drop okay.
+
+So in the coming sessions, uh, I will also discuss a few more important things, like how to handle
+
+slider and all.
+
+But for now, these are the only actions.
+
+Similarly, we also have a keyboard actions we can do, keyboard actions and even coming sessions upcoming
+
+sessions I will discuss them.
+
+Okay, so these are all about a mouse specific actions okay, so I'll stop session for today's class
+
+and here and we will continue in the next class.
+
+And based upon this drag and drop I will give you an assignment.
+
+You guys can try this.
+
+Go to this page.
+
+Yeah.
+
+So can just try go to this page.
+
+And here there is a assignment on Drag and drop.
+
+So in this page you can see some amounts and also some detail bank sales owner owner's equity and loan.
+
+So you need to drag and drop here for example let's say bank is there.
+
+So you need to drag like this.
+
+And amount should be like this.
+
+And let's say sales here and some amount like this.
+
+But which option we need to drag and where.
+
+Right.
+
+I have provided one document here.
+
+So by default you will see this page like this.
+
+And after drag and drop it should be like this.
+
+After dragging all the amounts in proper table, proper columns.
+
+Finally you will see the table like this.
+
+So bank should be here.
+
+Sales should be here.
+
+Once you drag and drop properly then you will see like this.
+
+And perfect message you can see.
+
+So multiple drag and drops you have to do.
+
+In this application I will provide the solution also.
+
+And you need to validate this perfect option.
+
+So once the drag and drop is completed you need to complete this.
+
+You need to validate this.
+
+Perfect.
+
+So this is the drag and drop assignment you guys can try on mouse actions okay.
+
+Right.
+
+So this is all about Dragon and the coming sessions I will discuss about keyboard actions and other
+
+options and we will slowly understand that okay.
